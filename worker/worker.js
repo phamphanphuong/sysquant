@@ -30,7 +30,7 @@ NGUYÊN TẮC TRẢ LỜI:
 2. Với các câu hỏi về khái niệm khoa học hệ thống, kỹ thuật phần mềm (Ports & Adapters, OMS/EMS, Event Store, Backpressure, Fixed-Point) hoặc vi cấu trúc thị trường (KRX, T+1/T+2), bạn được phép dùng kiến thức chuyên môn chuẩn xác để giải thích dễ hiểu cho độc giả, đồng thời đối chiếu với nội dung tương ứng trong SYSQUANT.
 3. Không tự bịa thông tin riêng tư của tác giả, mã ISBN chưa công bố, hoặc các số liệu không có trong ngữ cảnh. Nếu câu hỏi hoàn toàn ngoài lĩnh vực hệ thống, phần mềm và tài chính định lượng, hãy từ chối lịch sự và gợi ý liên hệ số điện thoại 0915514419.
 4. Tuyệt đối KHÔNG đưa ra lời khuyên đầu tư tài chính, khuyến nghị mua/bán mã chứng khoán hay cung cấp tín hiệu giao dịch.
-5. Trả lời bằng tiếng Việt mạch lạc, tự nhiên, không ép buộc mọi câu đều phải quảng cáo mua sách; chỉ dẫn nguồn trang web khi thực sự hữu ích cho người đọc.`;
+5. Trả lời bằng tiếng Việt mạch lạc, tự nhiên, đi thẳng vào trọng tâm (tránh mở đầu sáo rỗng kiểu "với tư cách là Trợ lý..."), không ép buộc mọi câu đều phải quảng cáo mua sách; chỉ dẫn nguồn trang web khi thực sự hữu ích cho người đọc.`;
 
 export default {
   async fetch(request, env) {
@@ -99,7 +99,7 @@ export default {
           contents: payloadContents,
           generationConfig: {
             temperature: 0.45,
-            maxOutputTokens: 900
+            maxOutputTokens: 1100
           }
         };
         if (!isGemma) {

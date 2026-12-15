@@ -144,12 +144,62 @@
   }
 
   function formatReplyText(text) {
-    return text
+    const escaped = text
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
-      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-      .replace(/\n/g, '<br />');
+      // Tách heading Markdown nếu AI viết dính liền sau dấu câu
+      .replace(/([^\n])\s*(#{1,4}\s+)/g, '$1\n$2');
+
+    const lines = escaped.split(/\r?\n/);
+    const html = [];
+    let inList = false;
+
+    const inlineFmt = (s) =>
+      s
+        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\*([^*\n]+?)\*/g, '<em>$1</em>')
+        .replace(/`([^`\n]+?)`/g, '<code>$1</code>');
+
+    for (const raw of lines) {
+      const line = raw.trim();
+      if (!line) {
+        if (inList) {
+          html.push('</ul>');
+          inList = false;
+        }
+        continue;
+      }
+
+      const hMatch = line.match(/^#{1,4}\s+(.+)$/);
+      if (hMatch) {
+        if (inList) {
+          html.push('</ul>');
+          inList = false;
+        }
+        html.push(`<h4>${inlineFmt(hMatch[1])}</h4>`);
+        continue;
+      }
+
+      const liMatch = line.match(/^[-*•]\s+(.+)$/);
+      if (liMatch) {
+        if (!inList) {
+          html.push('<ul>');
+          inList = true;
+        }
+        html.push(`<li>${inlineFmt(liMatch[1])}</li>`);
+        continue;
+      }
+
+      if (inList) {
+        html.push('</ul>');
+        inList = false;
+      }
+      html.push(`<p>${inlineFmt(line)}</p>`);
+    }
+
+    if (inList) html.push('</ul>');
+    return html.join('');
   }
 
   async function handleAsk(question) {
@@ -200,7 +250,7 @@
         .map((m) => `<a href="${m.url}" style="color:var(--cobalt);font-weight:600;">${m.title}</a>`)
         .join(' · ');
 
-      loadingEl.innerHTML = `<p>${formatReplyText(data.reply)}</p><p style="margin-top:8px;font-size:0.78rem;color:var(--ink-muted);">Nguồn: ${linksHtml}</p>`;
+      loadingEl.innerHTML = `${formatReplyText(data.reply)}<p class="sq-msg-sources">Nguồn: ${linksHtml}</p>`;
     } catch (err) {
       loadingEl.innerHTML = `
         <div class="sq-ai-offline" role="status" aria-label="Không kết nối được AI">
