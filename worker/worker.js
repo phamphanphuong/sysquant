@@ -9,11 +9,19 @@ const ALLOWED_ORIGINS = new Set([
   'https://sysquant.io.vn',
   'http://www.sysquant.io.vn',
   'http://sysquant.io.vn',
-  'http://localhost:5500',
-  'http://127.0.0.1:5500',
-  'http://localhost:8080',
-  'http://127.0.0.1:8080'
+  'https://phamphanphuong.github.io'
 ]);
+
+function corsHeaders(origin) {
+  const isLocal = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
+  const allowOrigin = (ALLOWED_ORIGINS.has(origin) || isLocal) ? origin : 'https://www.sysquant.io.vn';
+  return {
+    'Access-Control-Allow-Origin': allowOrigin,
+    'Access-Control-Allow-Methods': 'POST, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type',
+    'Vary': 'Origin'
+  };
+}
 
 const SYSTEM_INSTRUCTION = `Bạn là Trợ lý Học thuật & Tri thức của SYSQUANT (Knowledge & Research Press) — nền tảng xuất bản sách chuyên khảo và nghiên cứu về Tư duy Hệ thống, Kiến trúc Phần mềm Chịu lỗi và Tài chính Định lượng của tác giả Phạm Phan Phương.
 
@@ -23,16 +31,6 @@ NGUYÊN TẮC TRẢ LỜI:
 3. Không tự bịa thông tin riêng tư của tác giả, mã ISBN chưa công bố, hoặc các số liệu không có trong ngữ cảnh. Nếu câu hỏi hoàn toàn ngoài lĩnh vực hệ thống, phần mềm và tài chính định lượng, hãy từ chối lịch sự và gợi ý liên hệ research@sysquant.vn.
 4. Tuyệt đối KHÔNG đưa ra lời khuyên đầu tư tài chính, khuyến nghị mua/bán mã chứng khoán hay cung cấp tín hiệu giao dịch.
 5. Trả lời bằng tiếng Việt mạch lạc, tự nhiên, không ép buộc mọi câu đều phải quảng cáo mua sách; chỉ dẫn nguồn trang web khi thực sự hữu ích cho người đọc.`;
-
-function corsHeaders(origin) {
-  const allowOrigin = ALLOWED_ORIGINS.has(origin) ? origin : 'https://www.sysquant.io.vn';
-  return {
-    'Access-Control-Allow-Origin': allowOrigin,
-    'Access-Control-Allow-Methods': 'POST, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type',
-    'Vary': 'Origin'
-  };
-}
 
 export default {
   async fetch(request, env) {
