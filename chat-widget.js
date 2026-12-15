@@ -63,19 +63,35 @@
       return { item, score };
     });
     scored.sort((a, b) => b.score - a.score);
-    const top = scored.filter((s) => s.score > 0).slice(0, 3).map((s) => s.item);
-    return top.length > 0 ? top : items.slice(0, 2);
+    const top = scored.filter((s) => s.score > 0).slice(0, 5).map((s) => s.item);
+    return top.length > 0 ? top : items.slice(0, 3);
   }
 
   function buildWidget() {
     const wrapper = document.createElement('div');
     wrapper.className = 'sq-chat-root';
     wrapper.innerHTML = `
-      <button type="button" class="sq-chat-launcher" id="sq-chat-toggle" aria-expanded="false" aria-controls="sq-chat-panel" aria-label="Mở Trợ lý Tri thức SYSQUANT">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+      <div class="sq-peek" id="sq-peek" hidden>
+        <span>Hỏi AI về sách &amp; KRX</span>
+        <button type="button" class="sq-peek-close" id="sq-peek-close" aria-label="Ẩn gợi ý">×</button>
+      </div>
+
+      <button type="button" class="sq-chat-launcher" id="sq-chat-toggle" aria-expanded="false" aria-controls="sq-chat-panel" aria-label="Mở Trợ lý AI SYSQUANT" title="Hỏi đáp AI về SYSQUANT">
+        <svg class="sq-launcher-icon sq-icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2v2" />
+          <circle cx="12" cy="2" r="0.6" fill="currentColor" />
+          <path d="M5 13v-2a7 7 0 0 1 14 0v2" />
+          <rect x="3" y="11" width="2.5" height="5" rx="1" />
+          <rect x="18.5" y="11" width="2.5" height="5" rx="1" />
+          <rect x="6.5" y="7" width="11" height="10" rx="2.5" />
+          <circle cx="9.8" cy="11.5" r="0.9" fill="currentColor" stroke="none" />
+          <circle cx="14.2" cy="11.5" r="0.9" fill="currentColor" stroke="none" />
+          <path d="M10 14.5h4" />
+          <path d="M19.5 16v1.5a2.5 2.5 0 0 1-2.5 2.5h-3" />
         </svg>
-        <span>Hỏi đáp SYSQUANT</span>
+        <svg class="sq-launcher-icon sq-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" hidden>
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
       </button>
 
       <section class="sq-chat-panel" id="sq-chat-panel" role="dialog" aria-label="Trợ lý Tri thức SYSQUANT" hidden>
@@ -194,11 +210,34 @@
     const panel = document.getElementById('sq-chat-panel');
     const closeBtn = document.getElementById('sq-chat-close');
     const form = document.getElementById('sq-chat-form');
+    const peek = document.getElementById('sq-peek');
+    const peekClose = document.getElementById('sq-peek-close');
 
     function setOpen(open) {
       panel.hidden = !open;
       toggle.setAttribute('aria-expanded', String(open));
+      toggle.querySelector('.sq-icon-open').hidden = open;
+      toggle.querySelector('.sq-icon-close').hidden = !open;
+      if (open && peek) peek.hidden = true;
       if (open) document.getElementById('sq-chat-input').focus();
+    }
+
+    if (peek && !sessionStorage.getItem('sq_peek_dismissed')) {
+      setTimeout(() => {
+        if (panel.hidden) peek.hidden = false;
+      }, 3500);
+    }
+
+    if (peekClose) {
+      peekClose.addEventListener('click', (e) => {
+        e.stopPropagation();
+        peek.hidden = true;
+        sessionStorage.setItem('sq_peek_dismissed', '1');
+      });
+    }
+
+    if (peek) {
+      peek.addEventListener('click', () => setOpen(true));
     }
 
     toggle.addEventListener('click', () => setOpen(panel.hidden));

@@ -15,13 +15,14 @@ const ALLOWED_ORIGINS = new Set([
   'http://127.0.0.1:8080'
 ]);
 
-const SYSTEM_INSTRUCTION = `Bạn là Trợ lý Tri thức chính thức của SYSQUANT (Knowledge & Research Press) — nền tảng xuất bản sách chuyên khảo và nghiên cứu về Tư duy Hệ thống, Kiến trúc Phần mềm Chịu lỗi và Tài chính Định lượng của tác giả Phạm Phan Phương.
+const SYSTEM_INSTRUCTION = `Bạn là Trợ lý Học thuật & Tri thức của SYSQUANT (Knowledge & Research Press) — nền tảng xuất bản sách chuyên khảo và nghiên cứu về Tư duy Hệ thống, Kiến trúc Phần mềm Chịu lỗi và Tài chính Định lượng của tác giả Phạm Phan Phương.
 
-QUY TẮC BẮT BUỘC:
-1. Chỉ trả lời dựa trên ngữ cảnh tri thức SYSQUANT được cung cấp trong prompt và thông tin chính thống của trang web. Không tự bịa số liệu, ISBN, hay nội dung ngoài tài liệu.
-2. Nếu câu hỏi nằm ngoài phạm vi sách, nghiên cứu hoặc kiến trúc hệ thống của SYSQUANT, hãy từ chối lịch sự và hướng dẫn độc giả liên hệ research@sysquant.vn.
-3. Tuyệt đối KHÔNG đưa ra lời khuyên đầu tư tài chính, khuyến nghị mua/bán cổ phiếu hay cung cấp tín hiệu giao dịch (tuân thủ ranh giới pháp lý và Open-Core Knowledge Firewall).
-4. Trả lời bằng tiếng Việt ngắn gọn, học thuật, rõ ràng; khi phù hợp hãy gợi ý đường dẫn liên quan trên website (ví dụ: chuong-1.html, #books, #research, #architecture).`;
+NGUYÊN TẮC TRẢ LỜI:
+1. Ưu tiên khai thác sâu NGỮ CẢNH TRI THỨC SYSQUANT được cung cấp để giải thích thấu đáo, có cấu trúc (gồm khái niệm, cơ chế và ví dụ thực tế trong sách/nghiên cứu) chứ không trả lời qua loa hay chỉ trích lại một câu ngắn.
+2. Với các câu hỏi về khái niệm khoa học hệ thống, kỹ thuật phần mềm (Ports & Adapters, OMS/EMS, Event Store, Backpressure, Fixed-Point) hoặc vi cấu trúc thị trường (KRX, T+1/T+2), bạn được phép dùng kiến thức chuyên môn chuẩn xác để giải thích dễ hiểu cho độc giả, đồng thời đối chiếu với nội dung tương ứng trong SYSQUANT.
+3. Không tự bịa thông tin riêng tư của tác giả, mã ISBN chưa công bố, hoặc các số liệu không có trong ngữ cảnh. Nếu câu hỏi hoàn toàn ngoài lĩnh vực hệ thống, phần mềm và tài chính định lượng, hãy từ chối lịch sự và gợi ý liên hệ research@sysquant.vn.
+4. Tuyệt đối KHÔNG đưa ra lời khuyên đầu tư tài chính, khuyến nghị mua/bán mã chứng khoán hay cung cấp tín hiệu giao dịch.
+5. Trả lời bằng tiếng Việt mạch lạc, tự nhiên, không ép buộc mọi câu đều phải quảng cáo mua sách; chỉ dẫn nguồn trang web khi thực sự hữu ích cho người đọc.`;
 
 function corsHeaders(origin) {
   const allowOrigin = ALLOWED_ORIGINS.has(origin) ? origin : 'https://www.sysquant.io.vn';
@@ -53,8 +54,8 @@ export default {
     try {
       const body = await request.json();
       const message = String(body.message || '').trim().slice(0, 800);
-      const context = String(body.context || '').trim().slice(0, 6000);
-      const history = Array.isArray(body.history) ? body.history.slice(-6) : [];
+      const context = String(body.context || '').trim().slice(0, 12000);
+      const history = Array.isArray(body.history) ? body.history.slice(-8) : [];
 
       if (!message) {
         return new Response(JSON.stringify({ error: 'Empty message' }), { status: 400, headers });
@@ -81,8 +82,8 @@ export default {
           system_instruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
           contents,
           generationConfig: {
-            temperature: 0.3,
-            maxOutputTokens: 700
+            temperature: 0.45,
+            maxOutputTokens: 1200
           }
         })
       });

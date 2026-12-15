@@ -1695,23 +1695,84 @@ a {
   right: 16px;
   bottom: 16px;
   z-index: 50;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  background-color: var(--cobalt);
+  color: #ffffff;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  min-height: 46px;
-  padding: 0 16px;
-  border: 1px solid var(--ink);
-  border-radius: var(--radius-xs);
-  background-color: var(--ink);
-  color: #ffffff;
-  font-size: 0.86rem;
-  font-weight: 600;
-  box-shadow: 0 10px 24px rgba(11, 18, 32, 0.22);
+  justify-content: center;
+  box-shadow: 0 10px 26px rgba(11, 18, 32, 0.24), 0 2px 6px rgba(11, 18, 32, 0.12);
+  transition: transform var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
 }
 
 .sq-chat-launcher:hover {
-  background-color: var(--cobalt);
-  border-color: var(--cobalt);
+  transform: translateY(-2px) scale(1.04);
+  background-color: var(--navy);
+  box-shadow: 0 14px 30px rgba(15, 76, 129, 0.3);
+}
+
+.sq-chat-launcher:active {
+  transform: scale(0.96);
+}
+
+.sq-chat-launcher[aria-expanded="true"] {
+  background-color: var(--ink);
+  width: 46px;
+  height: 46px;
+}
+
+.sq-launcher-icon {
+  width: 26px;
+  height: 26px;
+}
+
+.sq-launcher-icon[hidden] {
+  display: none;
+}
+
+.sq-icon-close {
+  width: 20px;
+  height: 20px;
+}
+
+.sq-peek {
+  position: fixed;
+  right: 78px;
+  bottom: 22px;
+  z-index: 49;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background-color: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-xs);
+  box-shadow: 0 8px 20px rgba(11, 18, 32, 0.14);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sq-peek[hidden] {
+  display: none;
+}
+
+.sq-peek-close {
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 1rem;
+  line-height: 1;
+  padding: 0 2px;
+}
+
+.sq-peek-close:hover {
+  color: var(--ink);
 }
 
 .sq-chat-panel {
@@ -1859,6 +1920,11 @@ a {
   .sq-chat-launcher {
     right: 24px;
     bottom: 24px;
+  }
+
+  .sq-peek {
+    right: 88px;
+    bottom: 30px;
   }
 
   .sq-chat-panel {
