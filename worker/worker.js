@@ -28,7 +28,7 @@ const SYSTEM_INSTRUCTION = `Bạn là Trợ lý Học thuật & Tri thức của
 NGUYÊN TẮC TRẢ LỜI:
 1. Ưu tiên khai thác sâu NGỮ CẢNH TRI THỨC SYSQUANT được cung cấp để giải thích thấu đáo, có cấu trúc (gồm khái niệm, cơ chế và ví dụ thực tế trong sách/nghiên cứu) chứ không trả lời qua loa hay chỉ trích lại một câu ngắn.
 2. Với các câu hỏi về khái niệm khoa học hệ thống, kỹ thuật phần mềm (Ports & Adapters, OMS/EMS, Event Store, Backpressure, Fixed-Point) hoặc vi cấu trúc thị trường (KRX, T+1/T+2), bạn được phép dùng kiến thức chuyên môn chuẩn xác để giải thích dễ hiểu cho độc giả, đồng thời đối chiếu với nội dung tương ứng trong SYSQUANT.
-3. Không tự bịa thông tin riêng tư của tác giả, mã ISBN chưa công bố, hoặc các số liệu không có trong ngữ cảnh. Nếu câu hỏi hoàn toàn ngoài lĩnh vực hệ thống, phần mềm và tài chính định lượng, hãy từ chối lịch sự và gợi ý liên hệ research@sysquant.vn.
+3. Không tự bịa thông tin riêng tư của tác giả, mã ISBN chưa công bố, hoặc các số liệu không có trong ngữ cảnh. Nếu câu hỏi hoàn toàn ngoài lĩnh vực hệ thống, phần mềm và tài chính định lượng, hãy từ chối lịch sự và gợi ý liên hệ số điện thoại 0915514419.
 4. Tuyệt đối KHÔNG đưa ra lời khuyên đầu tư tài chính, khuyến nghị mua/bán mã chứng khoán hay cung cấp tín hiệu giao dịch.
 5. Trả lời bằng tiếng Việt mạch lạc, tự nhiên, không ép buộc mọi câu đều phải quảng cáo mua sách; chỉ dẫn nguồn trang web khi thực sự hữu ích cho người đọc.`;
 
@@ -72,42 +72,69 @@ export default {
 
       contents.push({ role: 'user', parts: [{ text: userPrompt }] });
 
-      const models = ['gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-2.5-flash-lite'];
+      const models = [
+        'gemini-3.5-flash-lite',
+        'gemini-3.1-flash-lite-preview',
+        'gemma-4-31b-it',
+        'gemma-4-26b-it',
+        'gemini-3.8-flash'
+      ];
       let data = null;
       let ok = false;
+      let usedModel = '';
 
       for (const model of models) {
         const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${env.GEMINI_API_KEY}`;
-        const apiRes = await fetch(geminiUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            system_instruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
-            contents,
-            generationConfig: {
-              temperature: 0.45,
-              maxOutputTokens: 1200
-            }
-          })
-        });
+        const isGemma = model.startsWith('gemma-');
+        const payloadContents = isGemma
+          ? [
+              {
+                role: 'user',
+                parts: [{ text: `${SYSTEM_INSTRUCTION}\n\n---\n${userPrompt}` }]
+              }
+            ]
+          : contents;
 
-        data = await apiRes.json();
-        if (apiRes.ok) {
-          ok = true;
-          break;
+        const requestBody = {
+          contents: payloadContents,
+          generationConfig: {
+            temperature: 0.45,
+            maxOutputTokens: 900
+          }
+        };
+        if (!isGemma) {
+          requestBody.system_instruction = { parts: [{ text: SYSTEM_INSTRUCTION }] };
         }
-        // Retry next model on temporary overload (429 / 503) or unavailable model (404)
-        if (![429, 503, 404, 400].includes(apiRes.status)) {
-          break;
+
+        try {
+          const apiRes = await fetch(geminiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            signal: AbortSignal.timeout(5000),
+            body: JSON.stringify(requestBody)
+          });
+
+          data = await apiRes.json();
+          if (apiRes.ok) {
+            ok = true;
+            usedModel = model;
+            break;
+          }
+          if (![429, 503, 404, 400].includes(apiRes.status)) {
+            break;
+          }
+        } catch (_) {
+          // Timeout 5s -> chuyển nhanh sang model tiếp theo
+          continue;
         }
       }
 
       if (!ok) {
-        return new Response(JSON.stringify({ error: data?.error?.message || 'Gemini API error' }), { status: 502, headers });
+        return new Response(JSON.stringify({ error: 'AI_UNAVAILABLE', detail: data?.error?.message || 'All models unavailable' }), { status: 503, headers });
       }
 
       const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || 'Xin lỗi, tôi chưa thể tạo câu trả lời lúc này.';
-      return new Response(JSON.stringify({ reply }), { status: 200, headers });
+      return new Response(JSON.stringify({ reply, model: usedModel }), { status: 200, headers });
     } catch (err) {
       return new Response(JSON.stringify({ error: 'Invalid request payload' }), { status: 400, headers });
     }

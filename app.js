@@ -798,16 +798,16 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('newsletter-form').addEventListener('submit', (e) => {
     e.preventDefault();
     const name = document.getElementById('nl-name').value.trim();
-    const email = document.getElementById('nl-email').value.trim();
+    const phone = document.getElementById('nl-phone').value.replace(/\s+/g, '');
     const fb = document.getElementById('nl-feedback');
 
-    if (!name || !email.includes('@')) {
-      fb.textContent = 'Vui lòng nhập đầy đủ họ tên và địa chỉ email hợp lệ.';
+    if (!name || phone.length < 9) {
+      fb.textContent = 'Vui lòng nhập đầy đủ họ tên và số điện thoại hợp lệ.';
       fb.className = 'form-feedback is-error';
       return;
     }
 
-    fb.textContent = `Đã ghi nhận đăng ký cho ${name}. Chương mẫu sẽ được gửi tới ${email}.`;
+    fb.textContent = `Đã ghi nhận đăng ký cho ${name}. Chương mẫu sẽ được gửi qua Zalo/SĐT ${phone} (hoặc liên hệ 0915 514 419).`;
     fb.className = 'form-feedback is-success';
     e.target.reset();
   });
@@ -815,7 +815,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('checkout-form').addEventListener('submit', (e) => {
     e.preventDefault();
     const fb = document.getElementById('checkout-feedback');
-    const email = document.getElementById('order-email').value.trim();
+    const phone = document.getElementById('order-phone').value.replace(/\s+/g, '');
 
     if (state.cart.length === 0) {
       fb.textContent = 'Giỏ sách đang trống. Vui lòng chọn ít nhất 1 ấn phẩm.';
@@ -823,15 +823,15 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    if (!email.includes('@')) {
-      fb.textContent = 'Vui lòng nhập email hợp lệ để nhận xác nhận đơn hàng.';
+    if (phone.length < 9) {
+      fb.textContent = 'Vui lòng nhập số điện thoại hợp lệ để xác nhận đơn hàng.';
       fb.className = 'form-feedback is-error';
       return;
     }
 
     const total = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
     const code = 'SQ-' + Math.floor(100000 + Math.random() * 900000);
-    fb.textContent = `Đã tạo yêu cầu đặt sách #${code} (${formatVND(total)}). Hướng dẫn thanh toán đã được ghi nhận cho ${email}.`;
+    fb.textContent = `Đã tạo yêu cầu đặt sách #${code} (${formatVND(total)}) cho SĐT ${phone}. Liên hệ hỗ trợ: 0915 514 419.`;
     fb.className = 'form-feedback is-success';
     state.cart = [];
     renderCart();

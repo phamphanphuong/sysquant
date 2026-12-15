@@ -63,8 +63,8 @@
       return { item, score };
     });
     scored.sort((a, b) => b.score - a.score);
-    const top = scored.filter((s) => s.score > 0).slice(0, 5).map((s) => s.item);
-    return top.length > 0 ? top : items.slice(0, 3);
+    const top = scored.filter((s) => s.score > 0).slice(0, 3).map((s) => s.item);
+    return top.length > 0 ? top : items.slice(0, 2);
   }
 
   function buildWidget() {
@@ -177,7 +177,7 @@
       const best = matched[0];
       loadingEl.innerHTML = best
         ? `<p><strong>${best.title}:</strong> ${best.content}</p><p style="margin-top:8px;font-size:0.8rem;"><a href="${best.url}" style="color:var(--cobalt);font-weight:600;">Xem chi tiết tại đây →</a></p>`
-        : '<p>Tôi chưa tìm thấy nội dung khớp trực tiếp với câu hỏi này. Bạn có thể đọc <a href="chuong-1.html" style="color:var(--cobalt);font-weight:600;">Chương 1</a>, xem <a href="index.html#books" style="color:var(--cobalt);font-weight:600;">Tủ sách</a> hoặc liên hệ <code>research@sysquant.vn</code> để được hỗ trợ.</p>';
+        : '<p>Tôi chưa tìm thấy nội dung khớp trực tiếp với câu hỏi này. Bạn có thể đọc <a href="chuong-1.html" style="color:var(--cobalt);font-weight:600;">Chương 1</a>, xem <a href="index.html#books" style="color:var(--cobalt);font-weight:600;">Tủ sách</a> hoặc liên hệ số điện thoại <code>0915514419</code> để được hỗ trợ.</p>';
       sendBtn.disabled = false;
       return;
     }
@@ -186,10 +186,11 @@
       const res = await fetch(WORKER_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        signal: AbortSignal.timeout(22000),
         body: JSON.stringify({ message: q, context: contextText, history: chatHistory })
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Lỗi kết nối AI');
+      if (!res.ok) throw new Error(data.error || 'AI_UNAVAILABLE');
 
       chatHistory.push({ role: 'user', text: q }, { role: 'model', text: data.reply });
       if (chatHistory.length > 8) chatHistory.splice(0, 2);
@@ -201,10 +202,17 @@
 
       loadingEl.innerHTML = `<p>${formatReplyText(data.reply)}</p><p style="margin-top:8px;font-size:0.78rem;color:var(--ink-muted);">Nguồn: ${linksHtml}</p>`;
     } catch (err) {
-      const fallback = matched[0];
-      loadingEl.innerHTML = fallback
-        ? `<p><strong>${fallback.title}:</strong> ${fallback.content}</p><p style="margin-top:8px;font-size:0.8rem;"><a href="${fallback.url}" style="color:var(--cobalt);font-weight:600;">Xem chi tiết tại đây →</a></p>`
-        : '<p>Hiện chưa thể kết nối trợ lý AI. Bạn có thể tham khảo <a href="chuong-1.html" style="color:var(--cobalt);font-weight:600;">Chương 1</a> hoặc liên hệ <code>research@sysquant.vn</code>.</p>';
+      loadingEl.innerHTML = `
+        <div class="sq-ai-offline" role="status" aria-label="Không kết nối được AI">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2v2" />
+            <rect x="5" y="7" width="14" height="11" rx="2" />
+            <path d="M9 12l2 2m0-2l-2 2M15 12h.01" />
+            <path d="M2 2l20 20" />
+          </svg>
+          <span>Không gọi được AI lúc này. Vui lòng thử lại sau.</span>
+        </div>
+      `;
     } finally {
       sendBtn.disabled = false;
     }

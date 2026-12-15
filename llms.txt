@@ -7,7 +7,7 @@
 - **Bản đọc thử Chương 1:** https://www.sysquant.io.vn/chuong-1.html
 - **Mã nguồn & Lưu trữ:** https://github.com/phamphanphuong/sysquant
 - **Ngôn ngữ chính:** Tiếng Việt (`vi-VN`)
-- **Liên hệ học thuật:** research@sysquant.vn
+- **Điện thoại / Zalo liên hệ:** 0915514419
 
 ## Triết lý Cốt lõi: Open-Core Knowledge Firewall
 - **Tầng 1 (Open-Core — Công khai):** Phương pháp luận Động lực học Hệ thống (Donella Meadows), Điều khiển học (Conant–Ashby), Hệ thống Thích nghi Phức hợp (John Holland), Định luật Gall & Conway, vi cấu trúc thị trường KRX (05/05/2025), FTSE Russell (21/09/2026), kiến trúc Ports & Adapters, và 7 phân hệ OMS/EMS/Risk Hard-Blocks.
