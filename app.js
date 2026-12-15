@@ -5,6 +5,8 @@
 const THEORIES = {
   meadows: {
     title: 'Động lực học Hệ thống & 12 Điểm Đòn bẩy (Donella Meadows)',
+    image: 'assets/chapters/ch01_system_dynamics.png',
+    caption: 'Minh họa Chương 01 — Kho dự trữ (Stocks), Dòng chảy (Flows) và Vòng phản hồi có độ trễ τ.',
     summary:
       'Mọi hệ thống phức tạp đều vận hành qua Kho dự trữ (Stocks), Dòng chảy (Flows), Độ trễ (Delays) và các vòng phản hồi âm/dương. Can thiệp vào tham số bề mặt (#12) gần như không tạo ra thay đổi bền vững nếu bỏ qua cấu trúc luồng thông tin (#6) và luật chơi cứng (#5).',
     failure:
@@ -16,6 +18,8 @@ const THEORIES = {
   },
   ashby: {
     title: 'Điều khiển học & Định lý Bộ điều tiết Tốt (Conant–Ashby)',
+    image: 'assets/chapters/ch02_cybernetics_conant_ashby.png',
+    caption: 'Minh họa Chương 02 — Tính đồng cấu (Isomorphism) giữa Bộ điều tiết nội tại và Thị trường.',
     summary:
       'Năm 1970, Roger Conant và W. Ross Ashby chứng minh toán học rằng: mọi bộ điều tiết tối ưu của một hệ thống phải chứa một mô hình đồng cấu (isomorphic model) với chính hệ thống bị điều tiết.',
     failure:
@@ -27,6 +31,8 @@ const THEORIES = {
   },
   holland: {
     title: 'Hệ thống Thích nghi Phức hợp (CAS — John Holland)',
+    image: 'assets/chapters/ch03_complex_adaptive_systems.png',
+    caption: 'Minh họa Chương 03 — Tác nhân tự chủ, tương tác phi tuyến và sóng thanh khoản quanh sổ lệnh.',
     summary:
       'Thị trường chứng khoán không phải cỗ máy cơ khí tĩnh mà là Hệ thống Thích nghi Phức hợp với 4 đặc tính (kết tập, phi tuyến, dòng chảy, đa dạng) và 3 cơ chế (nhãn, mô hình nội tại, khối xây dựng).',
     failure:
@@ -38,6 +44,8 @@ const THEORIES = {
   },
   gall: {
     title: 'Quy luật Kỹ thuật–Xã hội: Định luật Gall & Định luật Conway',
+    image: 'assets/chapters/ch05_08_ports_adapters_oms_ems.png',
+    caption: 'Minh họa Chương 05–08 — Tiến hóa từ nhân xác định đơn luồng đến kiến trúc Ports & Adapters.',
     summary:
       'Một hệ thống phức tạp vận hành tốt luôn tiến hóa từ một hệ thống đơn giản từng chạy ổn (Gall). Đồng thời, kiến trúc phần mềm luôn phản ánh cấu trúc giao tiếp của tổ chức tạo ra nó (Conway).',
     failure:
@@ -54,7 +62,7 @@ const BOOKS = [
     id: 'monograph-2027',
     featured: true,
     category: 'monograph',
-    tag: 'Sách Chuyên khảo · Bản thảo 2027',
+    tag: 'Sách Chuyên khảo · Ấn bản 2027',
     year: 'Phạm Phan Phương · 12 Chương',
     title: 'SYSQUANT: Tư duy Hệ thống và Ứng dụng Định lượng trong Thị trường Tài chính Hiện đại',
     desc: 'Công trình nền tảng kết nối Động lực học Hệ thống, Điều khiển học, Vi cấu trúc Thị trường hậu KRX (05/05/2025) & FTSE Russell (21/09/2026) với Kiến trúc OMS/EMS xác định đơn luồng.',
@@ -63,7 +71,7 @@ const BOOKS = [
     coverImage: 'assets/book-cover.png',
     coverAlt: 'Bìa sách SYSQUANT — Tư duy Hệ thống và Ứng dụng Định lượng trong Thị trường Tài chính Hiện đại',
     toc: [
-      'Chương 01 [DRAFT]: Tư duy Hệ thống & 12 Điểm Đòn bẩy (Mục 1.1–1.5)',
+      'Chương 01: Tư duy Hệ thống & 12 Điểm Đòn bẩy (Đã phát hành đọc thử)',
       'Chương 02: Điều khiển học, Định lý Conant–Ashby & Tính đồng cấu',
       'Chương 03: Hệ thống Thích nghi Phức hợp (CAS) & Hiện tượng suy giảm Alpha',
       'Chương 04: Vi cấu trúc Thị trường Việt Nam hậu KRX & Nâng hạng FTSE Russell',
@@ -334,6 +342,10 @@ function renderTheory() {
   document.getElementById('theory-panel').innerHTML = `
     <h3>${t.title}</h3>
     <p class="theory-summary">${t.summary}</p>
+    <figure class="theory-plate">
+      <img src="${t.image}" alt="${t.caption}" loading="lazy" />
+      <figcaption>${t.caption}</figcaption>
+    </figure>
     <div class="diagram-card" style="padding: 12px; margin-bottom: 18px;">
       ${getTheoryDiagram(state.selectedTheory)}
     </div>
@@ -349,6 +361,49 @@ function renderTheory() {
     </div>
     <div class="theory-risk-note">${t.failure}</div>
   `;
+}
+
+const CHAPTER_PLATES = [
+  {
+    code: 'CHƯƠNG 01',
+    title: 'Động lực học Hệ thống & 12 Điểm Đòn bẩy',
+    image: 'assets/chapters/ch01_system_dynamics.png',
+    desc: 'Mô hình Kho dự trữ (Stocks), Dòng chảy (Flows) và Vòng phản hồi có độ trễ τ trong hệ thống phần mềm và sổ lệnh.'
+  },
+  {
+    code: 'CHƯƠNG 02',
+    title: 'Điều khiển học & Định lý Conant–Ashby',
+    image: 'assets/chapters/ch02_cybernetics_conant_ashby.png',
+    desc: 'Yêu cầu đồng cấu (isomorphism) giữa bộ mô phỏng backtest/OMS và cơ chế khớp lệnh thực tế trên sàn.'
+  },
+  {
+    code: 'CHƯƠNG 03',
+    title: 'Hệ thống Thích nghi Phức hợp (CAS)',
+    image: 'assets/chapters/ch03_complex_adaptive_systems.png',
+    desc: 'Tương tác phi tuyến giữa các tác nhân tự chủ và hiện tượng rút cạn thanh khoản đột ngột.'
+  },
+  {
+    code: 'CHƯƠNG 04',
+    title: 'Vi cấu trúc Thị trường KRX & Kỷ nguyên T+1',
+    image: 'assets/chapters/ch04_krx_microstructure_t1.png',
+    desc: 'Chuẩn hóa độ sâu sổ lệnh giới hạn (Limit Order Book) và quy trình đối soát tự động theo chu kỳ thanh toán rút ngắn.'
+  }
+];
+
+function renderChapterPlates() {
+  const el = document.getElementById('chapter-plates-grid');
+  if (!el) return;
+  el.innerHTML = CHAPTER_PLATES.map(
+    (p, idx) => `
+    <button type="button" class="plate-thumb" data-open-plate="${idx}">
+      <img src="${p.image}" alt="${p.code}: ${p.title}" loading="lazy" />
+      <div class="plate-thumb-meta">
+        <strong>${p.code}</strong>
+        <span>${p.title}</span>
+      </div>
+    </button>
+  `
+  ).join('');
 }
 
 function renderEditionSelector(book) {
@@ -390,7 +445,7 @@ function renderBooks() {
           ${renderEditionSelector(featured)}
           <div class="book-row-actions">
             <button type="button" class="btn btn-primary" data-add-book="${featured.id}">Thêm vào giỏ sách</button>
-            <button type="button" class="btn btn-outline" data-preview-book="${featured.id}">Đọc thử Chương 1</button>
+            <a href="chuong-1.html" class="btn btn-outline">Đọc trọn vẹn Chương 1</a>
           </div>
         </div>
       </article>
@@ -598,6 +653,7 @@ window.__sysquantAdd = (id, ed) => {
 document.addEventListener('DOMContentLoaded', () => {
   renderTheory();
   renderBooks();
+  renderChapterPlates();
   renderPapers();
   renderArchInspector();
   renderCart();
@@ -681,6 +737,19 @@ document.addEventListener('DOMContentLoaded', () => {
     const paperBtn = e.target.closest('[data-read-paper]');
     if (paperBtn) {
       readPaper(paperBtn.dataset.readPaper);
+      return;
+    }
+
+    const plateBtn = e.target.closest('[data-open-plate]');
+    if (plateBtn) {
+      const p = CHAPTER_PLATES[Number(plateBtn.dataset.openPlate)];
+      if (p) {
+        openModal(
+          `${p.code} — ${p.title}`,
+          `<img src="${p.image}" alt="${p.title}" style="width: 100%; border: 1px solid var(--rule); margin-bottom: 16px;" />
+           <p>${p.desc}</p>`
+        );
+      }
       return;
     }
 

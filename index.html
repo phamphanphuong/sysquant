@@ -188,13 +188,13 @@
           </p>
 
           <div class="hero-actions">
-            <button type="button" class="btn btn-primary" data-preview-book="monograph-2027">
+            <a href="chuong-1.html" class="btn btn-primary">
               <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
                 <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
               </svg>
               Đọc thử Chương 1
-            </button>
+            </a>
             <a href="#books" class="btn btn-outline">
               <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="m16 6 4 14M12 6v14M8 8v12M4 4v16" />
@@ -209,7 +209,7 @@
                 <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" /></svg>
                 Ấn phẩm Trọng tâm
               </dt>
-              <dd>12 Chương · Bản thảo 2027</dd>
+              <dd>12 Chương · Ấn bản 2027</dd>
             </div>
             <div class="ledger-cell">
               <dt>
@@ -235,7 +235,7 @@
             </div>
             <figcaption class="monograph-caption">
               <strong>SYSQUANT · Ấn bản Chuyên khảo</strong>
-              <span class="tabular">DRAFT 12/2026</span>
+              <span class="tabular">XUẤT BẢN 2027</span>
             </figcaption>
           </figure>
         </div>
@@ -359,6 +359,16 @@
         <div id="books-catalog">
           <!-- Populated by app.js -->
         </div>
+
+        <div class="plates-gallery">
+          <div class="plates-gallery-head">
+            <h3>Hệ thống Minh họa Các Chương Sách</h3>
+            <span>Bấm vào từng hình để xem khổ lớn</span>
+          </div>
+          <div class="plates-grid" id="chapter-plates-grid">
+            <!-- Populated by app.js -->
+          </div>
+        </div>
       </div>
     </section>
 
@@ -393,9 +403,9 @@
           </div>
 
           <figure class="research-aside">
-            <img src="assets/research-microstructure.jpg" alt="Minh họa vi cấu trúc sổ lệnh giới hạn và vòng phản hồi hệ thống thích nghi phức hợp" loading="lazy" />
+            <img src="assets/chapters/ch04_krx_microstructure_t1.png" alt="Minh họa vi cấu trúc sổ lệnh giới hạn KRX và dòng thời gian thanh toán T+1" loading="lazy" />
             <figcaption>
-              <strong>Mô hình hóa Sổ lệnh Giới hạn (Limit Order Book):</strong> Phân tách giữa <em>Kho dự trữ</em> (độ sâu thanh khoản thực) và <em>Dòng chảy</em> (khối lượng khớp lệnh) để phát hiện trạng thái cạn kiệt thanh khoản phi tuyến.
+              <strong>Minh họa Chương 04 — Vi cấu trúc KRX &amp; T+1:</strong> Phân tách giữa <em>Kho dự trữ</em> (độ sâu thanh khoản trên sổ lệnh) và <em>Dòng chảy</em> (khối lượng khớp lệnh) trong kỷ nguyên thanh toán rút ngắn.
             </figcaption>
           </figure>
         </div>
@@ -427,7 +437,7 @@
         <div class="arch-layout">
           <div class="arch-left">
             <div class="arch-visual-frame">
-              <img src="assets/research-systems-architecture.jpg" alt="Sơ đồ kiến trúc luồng sự kiện xác định của SYSQUANT" loading="lazy" />
+              <img src="assets/chapters/ch05_08_ports_adapters_oms_ems.png" alt="Sơ đồ kiến trúc Ports & Adapters, Risk Hard-Blocks và OMS/EMS của SYSQUANT" loading="lazy" />
             </div>
             <div class="arch-pipeline" role="group" aria-label="Các phân hệ lõi của hệ thống giao dịch">
               <button type="button" class="arch-node is-active" data-arch="adapters">
@@ -604,7 +614,7 @@
         <form id="checkout-form" novalidate>
           <div class="form-group">
             <label for="order-email">Email nhận Ebook / Xác nhận đơn hàng</label>
-            <input class="form-control" id="order-email" type="email" placeholder="email@example.com" required />
+            <input class="form-control" id="order-email" type="email" placeholder="ten@domain.vn" required />
           </div>
           <div class="form-group">
             <label for="order-phone">Số điện thoại liên hệ (nếu đặt bản in)</label>
@@ -618,5 +628,6 @@
   </div>
 
   <script src="app.js"></script>
+  <script src="chat-widget.js"></script>
 </body>
 </html>

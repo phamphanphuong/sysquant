@@ -1,0 +1,58 @@
+[
+  {
+    "id": "overview",
+    "title": "Giới thiệu SYSQUANT & Tác giả Phạm Phan Phương",
+    "url": "index.html#author",
+    "keywords": ["sysquant", "tác giả", "phạm phan phương", "là gì", "giới thiệu", "học thuật", "open-core", "firewall", "pháp lý"],
+    "content": "SYSQUANT là nền tảng xuất bản sách chuyên khảo và nghiên cứu liên ngành về Tư duy Hệ thống, Kiến trúc Phần mềm Chịu lỗi và Tài chính Định lượng do tác giả Phạm Phan Phương sáng lập. Nền tảng tuân thủ Chiến lược Open-Core Knowledge Firewall: công khai triệt để phương pháp luận, vi cấu trúc thị trường KRX và kiến trúc OMS/EMS ở Tầng 1 để phục vụ học thuật, đồng thời khoanh vùng tách biệt hoàn toàn tầng tín hiệu Alpha sống ở Tầng 2. Mọi nội dung phục vụ nghiên cứu và giáo dục, không cấu thành tư vấn đầu tư tài chính."
+  },
+  {
+    "id": "books",
+    "title": "Tủ sách Chuyên khảo & Giá bán",
+    "url": "index.html#books",
+    "keywords": ["sách", "mua sách", "giá", "bìa cứng", "ebook", "chuyên khảo", "knight capital", "krx", "t+1", "đặt mua"],
+    "content": "Tủ sách SYSQUANT gồm 3 ấn phẩm: (1) SYSQUANT: Tư duy Hệ thống và Ứng dụng Định lượng trong Thị trường Tài chính Hiện đại (12 chương, Ấn bản 2027 — Bìa cứng 480.000đ, Ebook 240.000đ); (2) Giải phẫu Sự sụp đổ: 45 Phút Bốc hơi 460 Triệu Đô & Risk Hard-Blocks (180 trang — Bìa cứng 290.000đ, Ebook 150.000đ); (3) Kiến trúc Giao dịch Xác định cho Thị trường KRX & Kỷ nguyên T+1 (290 trang — Bìa cứng 360.000đ, Ebook 190.000đ)."
+  },
+  {
+    "id": "ch01-intro",
+    "title": "Chương 1: Nghịch lý tham số & Bối cảnh KRX – FTSE Russell",
+    "url": "chuong-1.html",
+    "keywords": ["chương 1", "krx", "ftse", "nâng hạng", "t+1", "t+2", "ccp", "non-prefunding", "05/05/2025", "21/09/2026", "đọc thử"],
+    "content": "Chương 1 phân tích nghịch lý 'Tinh chỉnh tham số nhưng hệ thống vẫn sụp đổ' ở cả cụm máy chủ phần mềm lẫn chiến lược giao dịch. Tại Việt Nam, hạ tầng KRX vận hành chính thức từ 05/05/2025 (thay đổi 6 cơ chế: ưu tiên ATO/ATC, hiển thị 3 mức giá, sửa giá hoặc khối lượng LO, lệnh MTL, trừ room ngoại tức thời, phí VN30F) khiến mọi backtester trước 5/2025 mất tính đồng cấu. FTSE Russell nâng hạng Việt Nam hiệu lực 21/09/2026 (giải ngân 4 đợt đến 09/2027). Thông tư 08/2026/TT-BTC siết chặt lệnh đối ứng Non-Prefunding, trong khi cổ phiếu cơ sở vẫn áp dụng T+2 và CCP dự kiến Q1/2027."
+  },
+  {
+    "id": "ch01-stock-flow",
+    "title": "Kho dự trữ (Stock), Dòng chảy (Flow) và Độ trễ (Delay τ)",
+    "url": "chuong-1.html#sec-6",
+    "keywords": ["kho dự trữ", "stock", "dòng chảy", "flow", "độ trễ", "delay", "dao động", "overshoot", "quán tính", "công thức"],
+    "content": "Theo Động lực học Hệ thống, trạng thái Kho dự trữ S(t) tuân theo phương trình sai phân S[t] = S[t-1] + (Flow_in[t] - Flow_out[t]) × Δt. Bộ đệm (buffer) giúp tách ghép và giảm xóc nhưng bộ đệm quá lớn sẽ che giấu sự cố trước khi gây tràn bộ nhớ. Độ trễ τ gồm Độ trễ Vật lý (như T+2, khởi động máy ảo) và Độ trễ Thông tin (polling REST vs push WebSocket). Khi bộ điều khiển hành động nhanh hơn độ trễ phản hồi τ, hệ thống sẽ sinh ra Dao động Quá đà (Overshoot & Oscillation)."
+  },
+  {
+    "id": "ch01-feedback-leverage",
+    "title": "Vòng phản hồi (CLD) & 12 Điểm Đòn bẩy của Donella Meadows",
+    "url": "chuong-1.html#sec-14",
+    "keywords": ["vòng phản hồi", "cld", "phản hồi âm", "phản hồi dương", "12 điểm đòn bẩy", "meadows", "bất biến"],
+    "content": "Sơ đồ Vòng nhân quả (CLD): số liên kết dấu (-) lẻ tạo Vòng phản hồi âm (B — tự ổn định như Circuit Breaker, Backpressure, Hard Blocks); số dấu (-) chẵn tạo Vòng phản hồi dương (R — khuếch đại như Retry Storm hay bán tháo dây chuyền). Thang đo 12 Điểm Đòn bẩy của Meadows chỉ ra tham số (#12) là điểm yếu nhất; kiến trúc sư cần tập trung vào Độ trễ (#9), Vòng phản hồi âm (#8), Luồng thông tin (#6 — Observability, Reconciliation) và Luật chơi cứng (#5 — Pre-Trade Hard Blocks, Kill Switch)."
+  },
+  {
+    "id": "theories",
+    "title": "Bốn Trụ cột Học thuyết Hệ thống",
+    "url": "index.html#philosophy",
+    "keywords": ["học thuyết", "điều khiển học", "conant", "ashby", "holland", "cas", "gall", "conway", "đồng cấu"],
+    "content": "SYSQUANT đứng trên 4 trụ cột: (1) Động lực học Hệ thống (Meadows); (2) Định lý Bộ điều tiết Tốt (Conant–Ashby): bộ điều tiết tối ưu phải chứa mô hình đồng cấu với thị trường; (3) Hệ thống Thích nghi Phức hợp (CAS — John Holland): thị trường phi tuyến, đồng tiến hóa và suy giảm Alpha; (4) Định luật Gall & Conway: tiến hóa từ nhân đơn giản chạy ổn và kiến trúc phản ánh cấu trúc giao tiếp."
+  },
+  {
+    "id": "research-papers",
+    "title": "Thư viện Nghiên cứu & Case Studies (WP-2026-01 đến 04)",
+    "url": "index.html#research",
+    "keywords": ["nghiên cứu", "case study", "knight capital", "460 triệu", "45 phút", "fixed-point", "crash-only", "time-travel"],
+    "content": "Thư viện gồm 4 Working Papers: WP-2026-01 phân tích sự cố Knight Capital mất 460 triệu USD trong 45 phút do thiếu Pre-Trade Risk Hard-Blocks (SEC 15c3-5); WP-2026-02 phân tích vi cấu trúc KRX & FTSE Russell; WP-2026-03 về Đơn luồng Xác định & Time-Travel Debugging trong Ports & Adapters; WP-2026-04 về Số nguyên Dấu phẩy Cố định (Fixed-Point 64/128-bit) và Thiết kế Chỉ-Sập (Crash-Only Design)."
+  },
+  {
+    "id": "architecture",
+    "title": "Kiến trúc End-to-End 7 Phân hệ Chuẩn Sản xuất",
+    "url": "index.html#architecture",
+    "keywords": ["kiến trúc", "adapters", "dataengine", "strategy", "risk engine", "oms", "ems", "kill switch", "event store"],
+    "content": "Chuỗi luồng sự kiện khép kín gồm: (1) Venue & Broker Adapters (giữ nhân lõi bất biến giữa SimulatedExchange và Live API); (2) Feed Handler & DataEngine (WebSocket push, gap detection); (3) Strategy Engine (tách biệt mạng); (4) Pre-Trade Risk Engine (hard-blocks: fat-finger, rate limit, lỗ ngày); (5) OMS (System of Record duy nhất, FSM); (6) EMS (TWAP/VWAP/Iceberg, không retry vô hạn); (7) Safety Plane (Event Store, Reconciliation Loop, Independent Kill Switch)."
+  }
+]

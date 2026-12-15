@@ -4,6 +4,7 @@
 
 - **Tác giả / Người sáng lập:** Phạm Phan Phương
 - **Website chính thức:** https://www.sysquant.io.vn/
+- **Bản đọc thử Chương 1:** https://www.sysquant.io.vn/chuong-1.html
 - **Mã nguồn & Lưu trữ:** https://github.com/phamphanphuong/sysquant
 - **Ngôn ngữ chính:** Tiếng Việt (`vi-VN`)
 - **Liên hệ học thuật:** research@sysquant.vn
@@ -13,7 +14,7 @@
 - **Tầng 2 (Protected — Khoanh vùng):** Tín hiệu giao dịch đang sinh lời (Alpha sống) và tham số thực thi riêng biệt, tách khỏi phạm vi xuất bản công khai để ngăn ngừa Alpha Decay.
 
 ## Tủ sách Chuyên khảo
-1. **SYSQUANT: Tư duy Hệ thống và Ứng dụng Định lượng trong Thị trường Tài chính Hiện đại** (Bản thảo 2027, 12 chương; Chương 1 hoàn thành bản thảo 12/2026; Phụ lục B, C, D). Bản in: 480.000₫ | Ebook: 240.000₫.
+1. **SYSQUANT: Tư duy Hệ thống và Ứng dụng Định lượng trong Thị trường Tài chính Hiện đại** (Ấn bản 2027, 12 chương; Chương 1 đã phát hành đọc thử; Phụ lục B, C, D). Bản in: 480.000₫ | Ebook: 240.000₫.
 2. **Giải phẫu Sự sụp đổ: 45 Phút Bốc hơi 460 Triệu Đô & Risk Hard-Blocks** (Case study Knight Capital & Quy tắc SEC 15c3-5, 180 trang). Bản in: 290.000₫ | Ebook: 150.000₫.
 3. **Kiến trúc Giao dịch Xác định cho Thị trường KRX & Kỷ nguyên T+1** (Event Store, Time-Travel Debugging, Fixed-Point 128-bit, Crash-Only Design, 290 trang). Bản in: 360.000₫ | Ebook: 190.000₫.
 

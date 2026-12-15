@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chương 1: Tư duy Hệ thống và 12 Điểm Đòn bẩy — Sách SYSQUANT</title>
+  <meta name="description" content="Đọc thử trọn vẹn Chương 1 sách SYSQUANT (Phạm Phan Phương): Tư duy Hệ thống, Kho dự trữ – Dòng chảy – Độ trễ, Vòng phản hồi và 12 Điểm Đòn bẩy trong thị trường KRX." />
+  <meta name="author" content="Phạm Phan Phương" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://www.sysquant.io.vn/chuong-1.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:title" content="Chương 1: Tư duy Hệ thống và 12 Điểm Đòn bẩy — Sách SYSQUANT" />
+  <meta property="og:description" content="Bản đọc thử chính thức Chương 1 sách chuyên khảo SYSQUANT của tác giả Phạm Phan Phương." />
+  <meta property="og:url" content="https://www.sysquant.io.vn/chuong-1.html" />
+  <meta property="og:image" content="https://www.sysquant.io.vn/assets/chapters/ch01_system_dynamics.png" />
+  <link rel="icon" type="image/png" href="assets/sysquant-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .progress-bar-wrap { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 60; background: transparent; }
+    .progress-bar-fill { height: 100%; width: 0%; background: var(--cobalt); transition: width 80ms linear; }
+    .reader-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .reader-controls { display: inline-flex; border: 1px solid var(--rule); background: var(--surface); }
+    .reader-ctrl-btn { min-height: 38px; padding: 0 12px; border: none; background: transparent; font-size: 0.8rem; font-weight: 600; color: var(--ink-body); }
+    .reader-ctrl-btn + .reader-ctrl-btn { border-left: 1px solid var(--rule); }
+    .reader-ctrl-btn.is-active { background: var(--ink); color: #fff; }
+    .chapter-hero { padding-block: 36px 28px; border-bottom: 1px solid var(--rule); background: var(--surface); }
+    .chapter-part { font-family: var(--font-mono); font-size: 0.76rem; letter-spacing: 0.08em; color: var(--ochre); font-weight: 600; margin-bottom: 8px; }
+    .chapter-title { font-family: var(--font-serif); font-size: clamp(1.65rem, 2.2vw + 1rem, 2.45rem); line-height: 1.18; letter-spacing: -0.02em; margin: 0 0 14px; color: var(--ink); }
+    .chapter-meta { display: flex; flex-wrap: wrap; gap: 16px; font-family: var(--font-mono); font-size: 0.76rem; color: var(--ink-muted); }
+    .reader-shell { display: grid; grid-template-columns: 1fr; gap: 32px; padding-block: 36px 72px; }
+    .toc-box { border: 1px solid var(--rule); background: var(--surface); padding: 18px; }
+    .toc-box h2 { font-family: var(--font-mono); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-muted); margin: 0 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--rule); }
+    .toc-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+    .toc-list a { font-size: 0.86rem; color: var(--ink-body); line-height: 1.45; display: block; padding: 4px 0; }
+    .toc-list a:hover, .toc-list a.is-current { color: var(--cobalt); font-weight: 600; }
+    .book-prose { max-width: 68ch; font-size: 1.02rem; line-height: 1.78; color: var(--ink-body); }
+    .book-prose.size-lg { font-size: 1.14rem; }
+    .book-prose h2 { font-family: var(--font-serif); font-size: clamp(1.32rem, 1.4vw + 0.9rem, 1.65rem); color: var(--ink); margin: 42px 0 14px; padding-top: 20px; border-top: 1px solid var(--rule); line-height: 1.28; }
+    .book-prose h2:first-child { margin-top: 0; padding-top: 0; border-top: none; }
+    .book-prose h3 { font-family: var(--font-serif); font-size: 1.16rem; color: var(--navy); margin: 28px 0 10px; line-height: 1.34; }
+    .book-prose h4 { font-family: var(--font-sans); font-size: 1rem; font-weight: 700; color: var(--ink); margin: 22px 0 8px; }
+    .book-prose p { margin: 0 0 16px; }
+    .book-prose ul, .book-prose ol { margin: 0 0 18px; padding-left: 22px; }
+    .book-prose li { margin-bottom: 8px; }
+    .formula-block { font-family: var(--font-mono); font-size: 0.92rem; padding: 14px 18px; background: var(--surface); border: 1px solid var(--rule); margin: 18px 0; color: var(--ink); overflow-x: auto; }
+    .table-scroll { width: 100%; overflow-x: auto; margin: 20px 0 24px; border: 1px solid var(--rule); background: var(--surface); }
+    .book-table { width: 100%; min-width: 620px; border-collapse: collapse; font-size: 0.88rem; line-height: 1.55; }
+    .book-table th { text-align: left; padding: 12px 14px; background: var(--paper); border-bottom: 1px solid var(--rule-strong); font-family: var(--font-mono); font-size: 0.76rem; color: var(--ink); }
+    .book-table td { padding: 12px 14px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+    .chapter-end-cta { margin-top: 48px; padding: 28px; border: 1px solid var(--rule-strong); background: var(--surface); }
+    .chapter-end-cta h3 { font-family: var(--font-serif); font-size: 1.32rem; margin: 0 0 10px; color: var(--ink); }
+    body.theme-night { background: #0b1220; color: #e2e8f0; }
+    body.theme-night .site-header, body.theme-night .chapter-hero, body.theme-night .toc-box, body.theme-night .table-scroll, body.theme-night .formula-block, body.theme-night .chapter-end-cta { background: #111827; border-color: rgba(255,255,255,0.14); color: #e2e8f0; }
+    body.theme-night .chapter-title, body.theme-night .book-prose h2, body.theme-night .book-prose h3, body.theme-night .book-prose h4, body.theme-night .chapter-end-cta h3, body.theme-night .book-table th { color: #ffffff; }
+    body.theme-night .book-prose, body.theme-night .toc-list a { color: #cbd5e1; }
+    body.theme-night .book-table th { background: #0b1220; }
+    body.theme-night .book-table td { border-color: rgba(255,255,255,0.1); }
+    @media (min-width: 1024px) {
+      .reader-shell { grid-template-columns: 280px 1fr; gap: 48px; align-items: start; }
+      .toc-box { position: sticky; top: 88px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar-wrap" aria-hidden="true"><div class="progress-bar-fill" id="reading-progress"></div></div>
+
+  <header class="site-header">
+    <div class="container nav-inner reader-toolbar">
+      <a href="index.html" class="btn-text" style="gap: 6px;">
+        <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
+        Trang chủ SYSQUANT
+      </a>
+
+      <div class="reader-controls" role="group" aria-label="Tùy chỉnh chế độ đọc">
+        <button type="button" class="reader-ctrl-btn is-active" id="font-md">Chữ vừa</button>
+        <button type="button" class="reader-ctrl-btn" id="font-lg">Chữ lớn</button>
+        <button type="button" class="reader-ctrl-btn" id="theme-toggle">Nền tối</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="chapter-hero">
+    <div class="container">
+      <div class="chapter-part">PHẦN I: NỀN TẢNG KHOA HỌC HỆ THỐNG · BẢN ĐỌC THỬ CHÍNH THỨC</div>
+      <h1 class="chapter-title">Chương 1: Tư duy Hệ thống và 12 Điểm Đòn bẩy</h1>
+      <div class="chapter-meta">
+        <span>Tác giả: Phạm Phan Phương</span>
+        <span>·</span>
+        <span>Sách SYSQUANT (12 Chương)</span>
+        <span>·</span>
+        <span>Cập nhật: Tháng 12/2026</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="container reader-shell">
+    <aside class="toc-box" aria-label="Mục lục Chương 1">
+      <h2>Mục lục Chương 1</h2>
+      <ul class="toc-list" id="toc-list">
+        <li><a href="#sec-1">Mục tiêu Học tập (Learning Objectives)</a></li>
+<li><a href="#sec-2">1.1. Dẫn nhập thực chứng: Nghịch lý &quot;Tinh chỉnh tham số nhưng hệ thống vẫn sụp đổ&quot; và Bức tranh tái cấu trúc thị trường vốn 2025–2026</a></li>
+<li><a href="#sec-8">1.2. Giải phẫu cấu trúc hệ thống: Kho dự trữ, Dòng chảy và Độ trễ</a></li>
+<li><a href="#sec-14">1.3. Động lực học của Vòng phản hồi: Vòng phản hồi âm và Vòng phản hồi dương</a></li>
+<li><a href="#sec-20">1.4. Thang đo 12 Điểm đòn bẩy của Donella Meadows</a></li>
+<li><a href="#sec-26">1.5. Khung Bản địa hóa Việt Nam, Bất biến Hệ thống &amp; Bài tập 3 cấp độ</a></li>
+      </ul>
+    </aside>
+
+    <article class="book-prose" id="book-prose">
+      <figure class="theory-plate" style="margin-bottom: 28px;">
+        <img src="assets/chapters/ch01_system_dynamics.png" alt="Minh họa Chương 1: Tư duy Hệ thống, Kho dự trữ, Dòng chảy và 12 Điểm Đòn bẩy" />
+        <figcaption>Hình 1.0 — Động lực học Hệ thống: Kho dự trữ (Stocks), Dòng chảy (Flows) và Độ trễ phản hồi (τ).</figcaption>
+      </figure>
+
+      <h2 id="sec-1">Mục tiêu Học tập (Learning Objectives)</h2>
+<p>Sau khi hoàn thành Chương 1, người đọc có khả năng:</p>
+<ul>
+<li><strong>Phân tích</strong> nguyên nhân cấu trúc khiến các hệ thống phần mềm và hệ thống giao dịch thất bại dù các tham số cục bộ đã được tối ưu hóa kỹ lưỡng.</li>
+</ul>
+<ul>
+<li><strong>Mô hình hóa</strong> đồng nhất một hệ thống kỹ thuật và một sổ lệnh chứng khoán thông qua ba phần tử nền tảng: Kho dự trữ (Stock), Dòng chảy (Flow) và Độ trễ (Delay).</li>
+</ul>
+<ul>
+<li><strong>Phân biệt</strong> vai trò và động lực học của Vòng phản hồi âm (Balancing/Negative Feedback Loop) với Vòng phản hồi dương (Reinforcing/Positive Feedback Loop) trong các kịch bản quá tải và sụp đổ dây chuyền.</li>
+</ul>
+<ul>
+<li><strong>Đánh giá</strong> và ưu tiên nguồn lực thiết kế theo thang đo 12 Điểm đòn bẩy (Leverage Points) của Donella Meadows nhằm dịch chuyển trọng tâm từ tinh chỉnh tham số (#12) sang thiết kế luồng thông tin (#6) và luật chơi cứng (#5).</li>
+</ul>
+<h2 id="sec-2">1.1. Dẫn nhập thực chứng: Nghịch lý &quot;Tinh chỉnh tham số nhưng hệ thống vẫn sụp đổ&quot; và Bức tranh tái cấu trúc thị trường vốn 2025–2026</h2>
+<h3 id="sec-3">1.1.1. Nghịch lý ở hai mặt trận: Từ cụm máy chủ đến sàn giao dịch</h3>
+<p>Một kỹ sư phần mềm nhận thấy độ trễ đuôi (Tail Latency — p99) của dịch vụ đặt lệnh tăng vọt trong giờ mở cửa. Phản xạ quen thuộc nhất là điều chỉnh các hằng số cấu hình: tăng kích thước nhóm luồng xử lý (thread pool), nới rộng ngưỡng chờ quá hạn (timeout) hoặc tăng số lần thử lại tự động (retry). Kết quả thường đi ngược trực giác: tải đẩy xuống cơ sở dữ liệu tăng gấp bội, hàng đợi phình to không kịp giải phóng và toàn bộ dịch vụ rơi vào trạng thái tê liệt kéo dài ngay cả khi lưu lượng người dùng bên ngoài đã hạ nhiệt.</p>
+<p>Một nhà giao dịch định lượng đối mặt với tình huống tương tự ở tầng chiến lược. Khi hiệu suất thực tế sụt giảm so với kết quả mô phỏng lịch sử (backtest), phản xạ đầu tiên gần như luôn là quay lại tối ưu hóa các tham số bề mặt: đổi chu kỳ đường trung bình động, nới ngưỡng cắt lỗ từ 5% lên 7%, hoặc thêm một bộ lọc chỉ báo mới. Kết quả ngoài mẫu (out-of-sample) không những không bền vững hơn mà còn làm gia tăng nguy cơ Quá khớp (Overfitting), khiến chiến lược gãy đổ nặng hơn khi chế độ thanh khoản của thị trường dịch chuyển.</p>
+<p>Điểm chung của hai thất bại tưởng chừng thuộc về hai ngành nghề khác biệt nằm ở một sai lầm nhận thức chung: <strong>nhầm lẫn giữa việc điều chỉnh tham số bề mặt với việc kiểm soát cấu trúc động lực học của hệ thống</strong>. Một bài phân tích vận dụng học thuyết Động lực học Hệ thống (System Dynamics) của Donella Meadows từng ước lượng theo kinh nghiệm thực hành rằng con người dồn phần lớn nỗ lực can thiệp vào việc tranh cãi và tinh chỉnh các hằng số , dù đó chính là điểm đòn bẩy yếu nhất trong toàn bộ hệ thống. Kiến trúc phần mềm xuất sắc không tự sinh ra lợi nhuận vượt trội (alpha), nhưng kiến trúc yếu kém và tư tư duy tuyến tính chắc chắn sẽ triệt tiêu mọi lợi thế giao dịch thông qua chi phí tác động thị trường, sai lệch khớp lệnh, lỗi đồng bộ trạng thái hoặc sự cố giải ngân mất kiểm soát.</p>
+<h3 id="sec-4">1.1.2. Áp lực tăng tốc hạ tầng toàn cầu và bài toán tự động hóa (2024–2027)</h3>
+<p>Trên bình diện quốc tế, hạ tầng thị trường vốn đang đồng loạt rút ngắn vòng quay thanh toán, thu hẹp đáng kể biên độ sai sót cho các quy trình thủ công:</p>
+<ul>
+<li><strong>Khu vực Bắc Mỹ và Mỹ Latinh:</strong> Hoa Kỳ (theo quy tắc sửa đổi SEC Rule 15c6-1), Canada, Mexico và Argentina đã chính thức chuyển sang chu kỳ thanh toán <strong>T+1</strong> từ ngày 27–28/05/2024.</li>
+</ul>
+<ul>
+<li><strong>Ấn Độ:</strong> Hoàn tất chuyển đổi T+1 từ đầu năm 2023 và bắt đầu thí điểm cơ chế thanh toán <strong>T+0</strong> tự nguyện từ tháng 03/2024.</li>
+</ul>
+<ul>
+<li><strong>Châu Âu:</strong> Liên minh châu Âu (EU), Vương quốc Anh và Thụy Sĩ đã thống nhất lộ trình chuyển đổi sang T+1 dự kiến vào tháng 10/2027.</li>
+</ul>
+<p>Theo báo cáo phân tích của Swift Institute, việc rút ngắn chu kỳ từ T+2 xuống T+1 làm giảm khoảng 80% quỹ thời gian xử lý hậu kiểm xuyên biên giới do chênh lệch múi giờ và thanh toán ngoại hối. Khi độ trễ cho phép bị nén chặt, mọi quy trình đối soát thủ công vốn tồn tại hàng thập kỷ đều trở thành nút cổ chai cấu trúc, buộc các định chế tài chính phải chuyển dịch sang kiến trúc giao dịch và đối soát tự động có độ tin cậy cao.</p>
+<h3 id="sec-5">1.1.3. Cột mốc KRX – FTSE Russell tại Việt Nam (2025–2026): Phép thử thực chứng cho tư duy phi tuyến</h3>
+<p>Tại Việt Nam, giai đoạn 2025–2026 đánh dấu cuộc tái cấu trúc hạ tầng và dòng vốn sâu rộng nhất kể từ khi thị trường chứng khoán đi vào hoạt động. Tính đến tháng 12/2026, bức tranh thực tế buộc người thiết kế hệ thống phải phân tách rạch ròi giữa <strong>các cột mốc đã có hiệu lực</strong> và <strong>các cấu phần đang trong lộ trình dự kiến</strong>:</p>
+<figure class="theory-plate" style="margin: 24px 0;"><img src="assets/chapters/ch01-figs/image1.png" alt="Sơ đồ minh họa Tổng quan Hệ sinh thái Giao dịch KRX tại Việt Nam. Thể hiện luồng kết nối giữa Cơ quan Quản lý &amp; Giám sát (UBCKNN, Bộ Tài chính), các Sở Giao dịch Chứng khoán (HOSE, HNX, UPCOM), Hệ thống lõi KRX (Matching Engine, Clearing &amp; Settlement, Market Data Broadcast, Surveillance Engine, API &amp; FIX Gateways), Tổng công ty Lưu ký và Bù trừ Chứng khoán Việt Nam (VSDC - mô hình CCP) và các Thành viên thị trường (Công ty Chứng khoán, Quỹ đầu tư Quant, Nhà đầu tư cá nhân &amp; tổ chức)." loading="lazy" /></figure>
+<p>Hình 1.1: Tổng quan hệ sinh thái giao dịch KRX tại Việt Nam , Vị trí của hệ thống lõi KRX và luồng kết nối giữa Cơ quan quản lý, Sở Giao dịch, VSDC (CCP) và Thành viên thị trường.</p>
+<p><em>Sơ đồ kết nối tổng thể giữa Cơ quan quản lý &amp; giám sát (UBCKNN, Bộ Tài chính), Sở Giao dịch Chứng khoán (HOSE / HNX / UPCOM), Hệ thống lõi KRX (Matching Engine, Clearing &amp; Settlement, Market Data Broadcast, Surveillance Engine, API &amp; FIX Gateways), Tổng công ty Lưu ký và Bù trừ Chứng khoán Việt Nam (VSDC , mô hình CCP) và các Thành viên thị trường (Công ty chứng khoán, Nhà đầu tư định lượng / Quant Funds, Nhà đầu tư cá nhân &amp; tổ chức).</em></p>
+<p><em>Bảng 1.1: Bức tranh tái cấu trúc hạ tầng và dòng vốn thị trường chứng khoán Việt Nam (tính đến tháng 12/2026)</em></p>
+<div class="table-scroll"><table class="book-table"><thead><tr>
+<th>Trục chuyển dịch</th>
+<th>Trạng thái tính đến tháng 12/2026</th>
+<th>Mốc thời gian &amp; Đặc điểm cốt lõi</th>
+<th>Hệ quả trực tiếp đối với thiết kế hệ thống</th>
+</tr></thead><tbody>
+<tr><td><strong>Hạ tầng giao dịch KRX</strong></td><td>Đã vận hành chính thức</td><td>Hiệu lực từ <strong>05/05/2025</strong> trên HOSE (STO), HNX (STX), UPCOM (UPX) và VSDC.</td><td>Thay đổi 6 cơ chế vi cấu trúc cốt lõi (ưu tiên ATO/ATC, hiển thị 3 mức giá còn lại, sửa giá HOẶC khối lượng LO, lệnh MTL thay MP, trừ room ngoại tức thời, phí bù trừ VN30F). Mọi bộ mô phỏng khớp lệnh viết trước tháng 5/2025 đều mất tính đồng cấu.</td></tr>
+<tr><td><strong>Nâng hạng FTSE Russell</strong></td><td>Đã có hiệu lực chính thức</td><td>Hiệu lực từ <strong>21/09/2026</strong> (lên Thị trường Mới nổi Thứ cấp); lộ trình giải ngân theo 4 đợt (10%–20%–35%–35%) hoàn tất tháng 09/2027.</td><td>Dòng vốn thụ động giai đoạn đầu (ước tính từ 1,5 tỷ USD theo tổng hợp của Dragon Capital) tập trung vào rổ 27 cổ phiếu theo dõi FTSE Global All Cap, không dàn đều toàn thị trường. MSCI tính đến kỳ tháng 06/2026 vẫn giữ Việt Nam ở nhóm Cận biên.</td></tr>
+<tr><td><strong>Cơ chế Non-Prefunding</strong></td><td>Đã có hiệu lực</td><td>Thiết lập qua Thông tư 68/2024/TT-BTC và hoàn thiện tại Thông tư 08/2026/TT-BTC (hiệu lực 03/02/2026).</td><td>Yêu cầu công ty chứng khoán và hệ thống giao dịch kiểm soát chặt quy định không đặt lệnh đối ứng mua,bán trong cùng đợt khớp lệnh định kỳ.</td></tr>
+<tr><td><strong>Chu kỳ thanh toán cơ sở &amp; CCP</strong></td><td>Đang áp dụng T+2; CCP là lộ trình dự kiến</td><td>Cổ phiếu cơ sở vẫn áp dụng <strong>T+2</strong> (chậm nhất 13h00 ngày T+2). Mô hình Đối tác bù trừ trung tâm (CCP) dự kiến vận hành từ <strong>Quý I/2027</strong>.</td><td>Kiến trúc quản lý vị thế (OMS) phải giữ chặt ràng buộc khóa tồn kho T+2 cho cổ phiếu cơ sở (trong khi phái sinh VN30F đã giao dịch T+0 hai chiều), đồng thời thiết kế mở để nâng cấp đón đầu CCP và T+1/T+0.</td></tr>
+</tbody></table></div>
+<p>Diễn biến thị trường ngay sau ngày 21/09/2026 là một bằng chứng thực chứng đắt giá bác bỏ lối suy luận tuyến tính kiểu &quot;nâng hạng thành công thì thị trường chắc chắn tăng ngay&quot;. Thực tế ghi nhận trên báo chí tài chính giai đoạn tháng 9–10/2026 cho thấy ngay sau mốc nâng hạng chính thức, thị trường chứng khoán Việt Nam từng trải qua nhịp điều chỉnh giảm vốn hóa gần 200.000 tỷ đồng trong tuần đầu và chịu áp lực bán ròng của khối ngoại khoảng 24.000 tỷ đồng trong giai đoạn đánh giá tháng 10/2026 do kỳ vọng đã phản ánh vào giá từ trước và dòng vốn chủ động cơ cấu lại danh mục. Dưới lăng kính khoa học hệ thống, đây không phải là &quot;bất thường khó hiểu&quot;, mà là biểu hiện tự nhiên của độ trễ truyền tin, tính phản xạ và tương tác phi tuyến giữa nhiều nhóm tác nhân có mục tiêu trái ngược nhau.</p>
+<h3 id="sec-6">1.1.4. Luận điểm dẫn đường cho toàn cuốn sách</h3>
+<p>Từ hai mặt trận kỹ thuật phần mềm và thị trường vốn hậu KRX,FTSE, cuốn sách này đặt ra một luận điểm trục xuyên suốt: <strong>Hệ thống giao dịch chứng khoán là một hệ thống điều khiển hồi tiếp phức hợp chạy trên hạ tầng phần mềm phân tán.</strong> Đánh đổi cốt lõi mà người kỹ sư và nhà nghiên cứu phải đối mặt không phải là làm sao dự báo tương lai chính xác tuyệt đối, mà là đánh đổi giữa tốc độ mở rộng tính năng với tính kỷ luật của kiến trúc phòng thủ, giữa việc tinh chỉnh tham số cục bộ với việc củng cố cấu trúc phản hồi và tính đồng cấu của mô hình. Các tiểu mục tiếp theo của Chương 1 sẽ giải phẫu các phần tử cơ bản cấu thành mọi hệ thống phức tạp để chuẩn bị ngôn ngữ chung cho toàn bộ 11 chương còn lại.</p>
+<h3 id="sec-7">Câu hỏi phản biện và kiểm tra nhận thức (Mục 1.1)</h3>
+<ol>
+<li><strong>Mức độ Hiểu khái niệm:</strong> Vì sao việc nới rộng ngưỡng timeout hoặc tăng số lần retry trên một dịch vụ đặt lệnh đang chậm lại thường không giải quyết được sự cố mà còn có thể đẩy hệ thống vào trạng thái tê liệt kéo dài?</li>
+</ol>
+<ol>
+<li><strong>Mức độ Thiết kế/Mô hình hóa:</strong> Dựa trên bảng chuyển dịch hạ tầng Việt Nam tính đến tháng 12/2026, hãy chỉ ra ít nhất ba giả định của một bộ mô phỏng giao dịch (backtester) viết năm 2024 sẽ trở nên sai lệch nghiêm trọng khi chạy trên dữ liệu HOSE sau ngày 05/05/2025.</li>
+</ol>
+<ol>
+<li><strong>Mức độ Phản biện sự cố:</strong> Hiện tượng thị trường điều chỉnh mạnh ngay sau mốc nâng hạng FTSE Russell ngày 21/09/2026 cho thấy lỗ hổng nào của các mô hình giao dịch dựa trên suy luận tuyến tính theo tin tức vĩ mô?</li>
+</ol>
+<h2 id="sec-8">1.2. Giải phẫu cấu trúc hệ thống: Kho dự trữ, Dòng chảy và Độ trễ</h2>
+<h3 id="sec-9">1.2.1. Kho dự trữ (Stock): &quot;Trí nhớ&quot; và trạng thái tích lũy của hệ thống</h3>
+<p>Trong Động lực học Hệ thống (System Dynamics) do Jay Forrester khởi xướng và Donella Meadows hệ thống hóa, <strong>Kho dự trữ (Stock)</strong> là phần tử nền tảng cấu thành nên trạng thái quan sát được của mọi hệ thống tại một thời điểm xác định. Nếu ta chụp một bức ảnh cắt ngang toàn bộ hệ thống tại đúng thời khắc t (đóng băng thời gian), mọi đại lượng vẫn có thể đo đếm được đều là Kho dự trữ: lượng nước trong bể, số lượng yêu cầu đang nằm trong hàng đợi tin nhắn (message queue), dung lượng bộ nhớ RAM đang bị chiếm dụng, số lượng cổ phiếu đang treo trên sổ lệnh giới hạn (Limit Order Book), hay số dư tiền mặt và cổ phiếu khả dụng trong tài khoản giao dịch.</p>
+<p>Về mặt toán học, trạng thái S(t) của một Kho dự trữ tại thời điểm t là tích phân theo thời gian của hiệu số giữa tổng Dòng chảy vào (Inflow) và tổng Dòng chảy ra (Outflow), tính từ trạng thái ban đầu S(t_0). Trong các hệ thống phần mềm và mô phỏng rời rạc theo bước thời gian Δt, quan hệ tích lũy này được biểu diễn trực tiếp dưới dạng phương trình sai phân:</p>
+<div class="formula-block">S[t] = S[t − 1] + (Inflow[t] − Outflow[t]) × Δt</div>
+<p>Chính bản chất tích lũy này mang lại cho Kho dự trữ hai đặc tính động lực học quyết định sự sống còn của cả hạ tầng phần mềm lẫn hệ thống giao dịch:</p>
+<ul>
+<li><strong>Quán tính (Inertia) và Trí nhớ lịch sử:</strong> Kho dự trữ không thể thay đổi tức thời. Ngay cả khi ta đóng hoàn toàn van cấp nước hoặc dừng tức thì luồng lệnh mới, lượng nước trong bể hay hàng đợi tồn đọng trong cơ sở dữ liệu vẫn tiếp tục tồn tại cho đến khi dòng chảy ra tiêu thụ hết. Vì vậy, Kho dự trữ đóng vai trò là &quot;trí nhớ vật lý&quot; lưu giữ toàn bộ lịch sử chênh lệch giữa đầu vào và đầu ra trong quá khứ.</li>
+</ul>
+<ul>
+<li><strong>Tách ghép (Decoupling) và Giảm xóc (Buffering):</strong> Kho dự trữ cho phép dòng chảy vào và dòng chảy ra vận hành với tốc độ khác nhau trong ngắn hạn mà không làm hệ thống đứt gãy ngay lập tức. Một bộ đệm hàng đợi (buffer) đủ lớn giúp dịch vụ nhận dữ liệu thị trường hấp thụ các đợt tăng đột biến lưu lượng (burst traffic) đầu phiên mở cửa; một kho tiền mặt dự phòng giúp tài khoản phái sinh chịu được nhịp biến động ký quỹ mà không bị giải chấp cưỡng bức (force sell).</li>
+</ul>
+<p>Tuy nhiên, chính đặc tính giảm xóc này lại ẩn chứa một đánh đổi kiến trúc (trade-off) nguy hiểm: <strong>bộ đệm càng lớn thì hệ thống càng chậm bộc lộ sự cố và càng khó phanh kịp khi đã vượt ngưỡng ổn định</strong>. Một hàng đợi không giới hạn kích thước (unbounded queue) sẽ che giấu tình trạng suy giảm tốc độ xử lý của cơ sở dữ liệu trong nhiều phút trước khi gây tràn bộ nhớ (Out-of-Memory) và làm sập toàn bộ tiến trình. Tương tự, một danh mục giữ quá nhiều vị thế mở trên các cổ phiếu thanh khoản kém sẽ mang quán tính khổng lồ , khi cần thoát hàng trong phiên biến động mạnh, thời gian xả tồn kho sẽ kéo dài qua nhiều phiên và khuếch đại thiệt hại.</p>
+<h3 id="sec-10">1.2.2. Dòng chảy (Flow): Động cơ biến đổi trạng thái và ảo giác về &quot;trạng thái tĩnh&quot;</h3>
+<p>Nếu Kho dự trữ là đại lượng đo tại một thời điểm (snapshot), thì <strong>Dòng chảy (Flow)</strong> là tốc độ làm thay đổi Kho dự trữ trên một đơn vị thời gian: số truy vấn/giây (QPS), số gói tin thị trường/mili-giây, tốc độ đẩy lệnh vào sổ lệnh (cổ phiếu/phút), hay tốc độ giải ngân và rút ròng của dòng vốn ngoại (tỷ VNĐ/phiên). Mọi thay đổi của Kho dự trữ đều chỉ có thể diễn ra thông qua việc điều chỉnh Dòng chảy vào hoặc Dòng chảy ra.</p>
+<p>Một hiểu lầm phổ biến trong cả kỹ nghệ phần mềm lẫn phân tích tài chính là đánh đồng <strong>trạng thái cân bằng động (Dynamic Equilibrium)</strong> với sự tĩnh lặng. Khi Inflow = Outflow, mức của Kho dự trữ S(t) giữ nguyên không đổi, nhưng hệ thống bên trong vẫn có thể đang vận hành ở cường độ cực cao. Một cụm máy chủ nhận 1.000 yêu cầu/giây và xử lý xong 1.000 yêu cầu/giây sẽ duy trì độ sâu hàng đợi ổn định; nhưng chỉ cần tốc độ xử lý tụt xuống 950 yêu cầu/giây (chênh lệch chỉ 5%), hàng đợi sẽ lập tức tích lũy thêm 50 yêu cầu mỗi giây và sớm chạm ngưỡng bão hòa.</p>
+<p>Trong vi cấu trúc thị trường chứng khoán, việc không phân biệt rạch ròi giữa Kho dự trữ (độ sâu thanh khoản trên sổ lệnh) và Dòng chảy (khối lượng khớp lệnh) là nguyên nhân trực tiếp dẫn đến sai lầm đánh giá rủi ro. Như bài học từ thảm họa Flash Crash ngày 06/05/2010 sẽ được giải phẫu sâu ở Chương 5, <strong>khối lượng giao dịch (Dòng chảy) tăng vọt hoàn toàn có thể song hành với sự cạn kiệt gần như tuyệt đối của thanh khoản thực (Kho dự trữ trên sổ lệnh)</strong> khi các thuật toán tần suất cao chuyền đi chuyền lại cùng một lượng hợp đồng nhỏ trong vài giây.</p>
+<h3 id="sec-11">1.2.3. Ánh xạ đồng nhất liên ngành: Tự nhiên , Kiến trúc Phần mềm , Hệ thống Giao dịch Việt Nam</h3>
+<p>Sức mạnh của khoa học hệ thống nằm ở khả năng sử dụng duy nhất một ngôn ngữ cấu trúc để giải phẫu đồng thời các bài toán kỹ thuật phần mềm và bài toán vi cấu trúc tài chính. Bảng 1.2 dưới đây ánh xạ ba phần tử Kho dự trữ, Dòng chảy và Độ trễ sang các thành phần thực chiến mà kỹ sư hệ thống giao dịch phải thiết kế tại thị trường chứng khoán Việt Nam hậu KRX.</p>
+<p><em>Bảng 1.2: Ánh xạ cấu trúc Kho dự trữ , Dòng chảy , Độ trễ giữa Phần mềm Phân tán và Hệ thống Giao dịch tại Việt Nam (tính đến tháng 12/2026)</em></p>
+<div class="table-scroll"><table class="book-table"><thead><tr>
+<th>Thành phần hệ thống</th>
+<th>Kho dự trữ (Stock)</th>
+<th>Dòng chảy vào / ra (Inflow / Outflow)</th>
+<th>Độ trễ đặc trưng (τ)</th>
+<th>Dạng thất bại khi mất kiểm soát</th>
+</tr></thead><tbody>
+<tr><td><strong>Hàng đợi xử lý lệnh (OMS / Message Queue)</strong></td><td>Số lệnh chờ định tuyến hoặc chờ xác nhận khớp</td><td>Vào: Tốc độ phát ý định giao dịch từ Strategy Engine. Ra: Tốc độ phản hồi của Broker API</td><td>Độ trễ mạng, độ trễ xử lý tại gateway CTCK, thời gian chờ timeout</td><td>Tràn hàng đợi, tăng đột biến độ trễ đuôi (p99), kích hoạt Bão thử lại (Retry Storm)</td></tr>
+<tr><td><strong>Hạn mức gọi API (Rate Limit Bucket)</strong></td><td>Số lượt gọi API còn lại (X-RATELIMIT-REMAINING)</td><td>Vào: Tốc độ nạp lại token theo cửa sổ thời gian. Ra: Số lệnh đặt/sửa/hủy gửi qua REST/WebSocket</td><td>Cửa sổ đặt lại hạn mức (X-RATELIMIT-RESET)</td><td>Bị chặn kết nối (HTTP 429), mất quyền hủy lệnh treo trong lúc thị trường biến động mạnh</td></tr>
+<tr><td><strong>Sổ lệnh giới hạn (Limit Order Book — KRX)</strong></td><td>Tổng khối lượng lệnh chờ mua/bán ở các mức giá</td><td>Vào: Lệnh LO mới, lệnh MTL phần dư chuyển thành LO. Ra: Khớp lệnh, lệnh hủy, lệnh sửa giảm khối lượng</td><td>Độ trễ truyền dữ liệu sổ lệnh (Feed Latency) và thứ tự ưu tiên giá–thời gian</td><td>Mất vị trí hàng đợi khi sửa tăng khối lượng/sửa giá trên HOSE; trượt giá do quét cạn sổ lệnh mỏng</td></tr>
+<tr><td><strong>Tồn kho cổ phiếu &amp; tiền mặt cơ sở (HOSE/HNX/UPCOM)</strong></td><td>Cổ phiếu khả dụng, cổ phiếu chờ về, sức mua tiền mặt trong OMS</td><td>Vào: Lệnh mua khớp, tiền bán về. Ra: Lệnh bán khớp, phong tỏa ký quỹ/tiền mua</td><td>Chu kỳ thanh toán T+2 (về tài khoản chậm nhất 13h00 ngày T+2)</td><td>Kẹt thanh khoản trong phiên đảo chiều; vi phạm bán khống ngoài ý muốn nếu OMS không tách rõ trạng thái chờ về</td></tr>
+<tr><td><strong>Room khối ngoại trên hệ thống KRX</strong></td><td>Khối lượng room ngoại còn lại của một mã cổ phiếu</td><td>Vào: Lệnh mua của NĐT nước ngoài bị hủy hoặc lệnh bán khớp. Ra: Lệnh mua của NĐT nước ngoài vừa đẩy vào sàn</td><td>Giảm trừ tức thời ngay khi đẩy lệnh (không chờ khớp) kể từ 05/05/2025</td><td>Bộ mô phỏng cũ đọc sai tín hiệu dòng lệnh (Order Flow) nếu vẫn giả định room chỉ thay đổi sau khi khớp</td></tr>
+<tr><td><strong>Vị thế Phái sinh VN30F (HNX)</strong></td><td>Số hợp đồng Long/Short ròng và số dư ký quỹ VSDC</td><td>Vào/Ra: Khớp lệnh Long/Short hai chiều T+0; phí bù trừ 2.550đ/HĐ ngay khi khớp</td><td>Thanh toán lãi lỗ biến động trong ngày; rút ký quỹ sau T+1; lệnh không tự giải tỏa sau 14h45</td><td>Chạm trần 500 HĐ/lệnh hoặc 5.000 HĐ cá nhân; phát sinh vị thế ngoài ý muốn nếu bỏ sót trạng thái lệnh sau 14h45</td></tr>
+</tbody></table></div>
+<p>Từ Bảng 1.2, một quy tắc thiết kế bất biến lập tức lộ diện: <strong>mọi Kho dự trữ trọng yếu trong hệ thống giao dịch (vị thế, tiền mặt, hạn mức API, trạng thái lệnh) đều phải có đúng một Nguồn sự thật duy nhất (Single Source of Truth)</strong>. Nếu cả Strategy Engine lẫn OMS cùng tự tính nhẩm Kho dự trữ vị thế từ các luồng sự kiện có độ trễ khác nhau, hai kho này chắc chắn sẽ phân kỳ khi xuất hiện khớp lệnh một phần hoặc rớt gói tin.</p>
+<figure class="theory-plate" style="margin: 24px 0;"><img src="assets/chapters/ch01-figs/image2.png" alt="Sơ đồ phân tầng Kiến trúc Kỹ thuật Lõi của Hệ thống KRX và Luồng dữ liệu xử lý giao dịch. Thể hiện kết nối từ Cổng giao tiếp (FIX Gateway, API Gateway, Colocation &amp; DMA) xuống Phân hệ Giao dịch Lõi (Order Book, Matching Engine FIFO / Price-Time Priority), Phân hệ Thông tin Thị trường (Tick-by-Tick Data Feed, Order Book Depth L2/L3, Multicast UDP / ITCH) và Phân hệ Bù trừ &amp; Thanh toán (CCP, Quản lý rủi ro ký quỹ thời gian thực, Netting &amp; VSDC), kèm lớp Giám sát &amp; Quản trị hệ thống." loading="lazy" /></figure>
+<p>Hình 1.2: Kiến trúc kỹ thuật lõi của hệ thống KRX , Các phân hệ chức năng và luồng dữ liệu xử lý giao dịch từ Cổng kết nối tới Matching Engine, Market Data và CCP.</p>
+<p><em>Sơ đồ phân tầng kỹ thuật từ Cổng giao tiếp &amp; kết nối (FIX Gateway, API Gateway, Colocation &amp; DMA) xuống ba phân hệ lõi: Phân hệ Giao dịch lõi (Order Book, Matching Engine FIFO / Price-Time Priority, các loại lệnh LO, MTL, PLO, ATO, ATC), Phân hệ Thông tin thị trường (Tick-by-Tick Data Feed, Order Book Depth L2/L3, Multicast UDP / ITCH) và Phân hệ Bù trừ &amp; Thanh toán (CCP, Quản lý rủi ro ký quỹ thời gian thực, Netting &amp; VSDC), cùng lớp Giám sát &amp; Quản trị bên dưới.</em></p>
+<h3 id="sec-12">1.2.4. Độ trễ (Delay , τ) và Hiện tượng Dao động Quá đà (Oscillation &amp; Overshoot)</h3>
+<p>Trong mọi hệ thống điều khiển hồi tiếp, <strong>Độ trễ (Delay , ký hiệu τ)</strong> là khoảng thời gian trôi qua giữa lúc một biến cố xảy ra và lúc tác động của nó được ghi nhận hoặc được phản hồi đầy đủ. Độ trễ là nguyên nhân hàng đầu khiến các hệ thống phức tạp hành xử phản trực giác và rơi vào dao động mất kiểm soát. Để thiết kế kiến trúc phòng thủ chính xác, ta phải phân tách rạch ròi hai nhóm độ trễ có bản chất hoàn toàn khác nhau:</p>
+<ol>
+<li><strong>Độ trễ Vật lý / Thực thi (Material &amp; Execution Delay):</strong> Khoảng thời gian không thể xóa bỏ hoàn toàn để vật chất, dữ liệu hoặc quyền sở hữu chuyển trạng thái trong thực tế. Ví dụ: thời gian khởi động một máy ảo mới khi tự động mở rộng hạ tầng (autoscaling, thường mất 3–5 phút), thời gian truyền gói tin qua mạng tới gateway của công ty chứng khoán, hay ràng buộc thanh toán T+2 của cổ phiếu cơ sở tại Việt Nam.</li>
+</ol>
+<ol>
+<li><strong>Độ trễ Thông tin / Nhận thức (Information &amp; Perception Delay):</strong> Khoảng thời gian giữa lúc trạng thái thực tế của Kho dự trữ thay đổi và lúc bộ điều khiển <em>biết</em> về sự thay đổi đó. Ví dụ: việc dùng cơ chế hỏi định kỳ (polling REST API) thay vì nhận dữ liệu đẩy (WebSocket) tạo ra độ trễ mù giữa hai chu kỳ hỏi; độ trễ công bố báo cáo tài chính (thường 60–90 ngày cho báo cáo quý và 90–180 ngày cho báo cáo năm) khiến dữ liệu kế toán luôn phản ánh quá khứ; hay độ trễ thực thi tính năng tự động hủy lệnh khi mất kết nối (Cancel-on-Disconnect) ở phía sàn , theo tài liệu kỹ thuật của hệ thống BISTECH (Borsa Istanbul), tổng độ trễ vô hiệu hóa lệnh kéo dài tới 55–96 giây tùy cổng kết nối.</li>
+</ol>
+<p>Cơ chế gây sụp đổ của độ trễ tuân theo một quy luật điều khiển học trực tiếp: <strong>khi bộ điều khiển ra quyết định hành động với tần suất nhanh hơn độ trễ phản hồi τ của hệ thống, nó sẽ liên tục hành động dựa trên thông tin lỗi thời và tạo ra Dao động Quá đà (Overshoot &amp; Oscillation)</strong>. Một cụm máy chủ thấy tải cao và ra lệnh khởi động thêm máy mới liên tục trong khi lô máy đầu tiên vẫn đang chờ 5 phút để khởi động sẽ dẫn đến cấp phát thừa tài nguyên rồi lại cắt giảm quá tay. Một thuật toán giao dịch gửi lệnh mua, chưa thấy phản hồi xác nhận khớp do độ trễ mạng liền gửi tiếp lệnh thứ hai và thứ ba, sẽ tích lũy vị thế gấp nhiều lần hạn mức rủi ro chỉ trong vài giây.</p>
+<figure class="theory-plate" style="margin: 24px 0;"><img src="assets/chapters/ch01-figs/image3.png" alt="Sơ đồ Chu kỳ Tick-to-Trade và Vòng đời Lệnh Quant - KRX. Chuỗi 8 bước khép kín từ (1) KRX phát dữ liệu Market Data qua ITCH/UDP Multicast -\&gt; (2) Hệ thống Quant tiếp nhận &amp; giải mã (\&lt; 1 ms) -\&gt; (3) Phát tín hiệu Alpha -\&gt; (4) Kiểm soát rủi ro trước giao dịch (Pre-Trade Risk Check \&lt; 50 microseconds) -\&gt; (5) Gửi lệnh qua cổng FIX (Tag 35=D) -\&gt; (6) Khớp lệnh tại Matching Engine -\&gt; (7) Nhận Execution Report (Tag 35=8) -\&gt; (8) Bù trừ &amp; thanh toán tại CCP/VSDC, đánh dấu các điểm phát sinh độ trễ τ." loading="lazy" /></figure>
+<p>Hình 1.3: Chu kỳ Tick-to-Trade và vòng đời lệnh Quant , KRX , Luồng xử lý tốc độ cao 8 bước từ dữ liệu thị trường đến khớp lệnh và bù trừ.</p>
+<p><em>Chuỗi 8 bước khép kín từ (1) KRX phát dữ liệu Market Data qua ITCH/UDP Multicast → (2) Hệ thống Quant tiếp nhận &amp; giải mã (\&lt; 1 ms) → (3) Phát tín hiệu Alpha → (4) Kiểm soát rủi ro trước giao dịch (Pre-Trade Risk Check \&lt; 50 μs) → (5) Gửi lệnh qua cổng FIX (Tag 35=D) → (6) Khớp lệnh tại Matching Engine → (7) Nhận Execution Report (Tag 35=8) → (8) Bù trừ &amp; thanh toán tại CCP/VSDC. Minh họa trực quan các điểm phát sinh độ trễ τ trong toàn bộ vòng lặp điều khiển.</em></p>
+<h4>Ma trận Đánh đổi khi xử lý Độ trễ (Trade-offs &amp; Boundary Conditions)</h4>
+<p><em>Bảng 1.3: Ma trận đánh đổi khi can thiệp và xử lý Độ trễ (τ)</em></p>
+<p>Không phải lúc nào giảm độ trễ xuống mức tối thiểu cũng là phương án tối ưu. Mọi quyết định điều chỉnh độ trễ đều đi kèm một đánh đổi rõ ràng:</p>
+<div class="table-scroll"><table class="book-table"><thead><tr>
+<th>Hướng can thiệp Độ trễ</th>
+<th>Lợi ích kỹ thuật</th>
+<th>Đánh đổi và Rủi ro ở tình huống biên</th>
+<th>Cách xử lý chuẩn kiến trúc</th>
+</tr></thead><tbody>
+<tr><td><strong>Nén độ trễ thông tin quá mức (quá nhạy)</strong></td><td>Phát hiện biến động nhanh, giảm rủi ro trượt giá khi đảo chiều mạnh</td><td>Phản ứng thái quá với nhiễu vi mô (microstructure noise), tăng chi phí giao dịch và phí bù trừ (2.550đ/HĐ VN30F), gây dao động liên tục</td><td>Kết hợp lọc nhiễu (Alternative Bars, vùng giảm tốc Deceleration Zones) và tách biệt độ nhạy giám sát rủi ro (cần nhanh) với độ nhạy tín hiệu giao dịch (cần bền)</td></tr>
+<tr><td><strong>Chấp nhận độ trễ lớn (chậm phản hồi)</strong></td><td>Giảm nhiễu, tiết kiệm tài nguyên tính toán và hạn mức API</td><td>Mất khả năng phanh kịp trước biến cố đuôi; phụ thuộc thụ động vào cơ chế phía sàn (như Cancel-on-Disconnect 55,96 giây) có thể gây lỗ vượt kiểm soát</td><td>Bắt buộc trang bị mạch giám sát nhịp tim (Heartbeat Watchdog), chốt chặn cứng trước giao dịch và Hard Kill Switch độc lập</td></tr>
+<tr><td><strong>Bỏ qua độ trễ trong bộ mô phỏng (τ = 0)</strong></td><td>Mã nguồn backtest đơn giản, chạy nhanh trên dữ liệu dạng vectơ</td><td>Phá vỡ tính đồng cấu giữa nghiên cứu và thực thi; kết quả mô phỏng ảo đẹp nhưng thất bại hoàn toàn khi chạy tiền thật</td><td>Mô hình hóa tường minh độ trễ khớp lệnh, độ trễ công bố Bitemporal và chạy bài kiểm tra trễ tín hiệu 1 kỳ (1-Period Lag Check)</td></tr>
+</tbody></table></div>
+<p>Như vậy, quản trị Kho dự trữ, Dòng chảy và Độ trễ không phải là bài toán tối ưu hóa cực đoan một biến số đơn lẻ, mà là bài toán cân bằng động lực học. Ở Tiểu mục 1.3 tiếp theo, ta sẽ đặt ba phần tử này vào trong hai cơ chế nối mạch quyết định toàn bộ số phận dài hạn của hệ thống: Vòng phản hồi âm và Vòng phản hồi dương.</p>
+<h3 id="sec-13">Câu hỏi phản biện và kiểm tra nhận thức (Mục 1.2)</h3>
+<ol>
+<li><strong>Mức độ Hiểu khái niệm:</strong> Hãy phân biệt Kho dự trữ (Stock) và Dòng chảy (Flow) thông qua một ví dụ cụ thể trong sổ lệnh chứng khoán, và giải thích vì sao khối lượng khớp lệnh (Flow) rất lớn không đồng nghĩa với việc thị trường đang có độ sâu thanh khoản (Stock) an toàn.</li>
+</ol>
+<ol>
+<li><strong>Mức độ Thiết kế/Mô hình hóa:</strong> Khi thiết kế OMS cho một hệ thống giao dịch đồng thời cổ phiếu cơ sở trên HOSE (T+2) và hợp đồng tương lai VN30F trên HNX (T+0) sau mốc KRX 05/05/2025, bạn cần tách bạch những Kho dự trữ trạng thái nào và gắn những độ trễ vật lý/thông tin nào vào từng kho?</li>
+</ol>
+<ol>
+<li><strong>Mức độ Phản biện sự cố:</strong> Một đội kỹ thuật phát hiện độ trễ phản hồi từ Broker API tăng từ 50 ms lên 2 giây và quyết định đặt ngưỡng timeout xuống 500 ms kèm cơ chế tự động gửi lại lệnh (retry) ngay lập tức để &quot;giảm độ trễ&quot;. Dựa trên cơ chế Kho – Dòng – Độ trễ, hãy chỉ ra kịch bản sụp đổ có thể xảy ra đối với vị thế tài khoản và hạn mức Rate Limit.</li>
+</ol>
+<h2 id="sec-14">1.3. Động lực học của Vòng phản hồi: Vòng phản hồi âm và Vòng phản hồi dương</h2>
+<h3 id="sec-15">1.3.1. Cơ chế khép kín mạch điều khiển và Quy ước Sơ đồ Vòng nhân quả (CLD)</h3>
+<p>Nếu Kho dự trữ (Stock), Dòng chảy (Flow) và Độ trễ (Delay) là phần &quot;giải phẫu tĩnh&quot; của hệ thống, thì <strong>Vòng phản hồi (Feedback Loop)</strong> chính là &quot;hệ thần kinh&quot; tạo nên hành vi động theo thời gian. Một vòng phản hồi hình thành khi sự thay đổi trong trạng thái của một Kho dự trữ S(t) được truyền qua một chuỗi liên kết thông tin (luôn đi kèm độ trễ τ) và quay ngược lại tác động vào chính Dòng vào (Inflow) hoặc Dòng ra (Outflow) của kho đó.</p>
+<p>Để mô hình hóa tường minh các chuỗi nhân quả trước khi viết dòng mã kiến trúc đầu tiên, khoa học hệ thống sử dụng <strong>Sơ đồ Vòng nhân quả (Causal Loop Diagram — CLD)</strong> theo quy ước đã khóa tại Phụ lục B:</p>
+<ul>
+<li>Mũi tên gắn dấu <strong>(+)</strong> biểu thị quan hệ <strong>cùng chiều</strong>: biến nguyên nhân tăng kéo theo biến kết quả tăng (hoặc cùng giảm), giả định các yếu tố khác không đổi.</li>
+</ul>
+<ul>
+<li>Mũi tên gắn dấu <strong>(−)</strong> biểu thị quan hệ <strong>ngược chiều</strong>: biến nguyên nhân tăng làm biến kết quả giảm (và ngược lại).</li>
+</ul>
+<ul>
+<li>Bản chất của cả một vòng khép kín được xác định bằng số lượng liên kết dấu (−) trong vòng: số dấu (−) <strong>lẻ</strong> tạo thành <strong>Vòng phản hồi âm (Balancing / Negative Feedback Loop — ký hiệu B)</strong>; số dấu (−) <strong>chẵn</strong> (bao gồm 0) tạo thành <strong>Vòng phản hồi dương (Reinforcing / Positive Feedback Loop — ký hiệu R)</strong>.</li>
+</ul>
+<h3 id="sec-16">1.3.2. Vòng phản hồi âm (Balancing Feedback Loop): Cơ chế tự ổn định và điều kiện biên</h3>
+<p><strong>Vòng phản hồi âm (Vòng cân bằng , B)</strong> là cấu trúc tìm kiếm mục tiêu (goal-seeking). Nó liên tục so sánh trạng thái hiện tại của Kho dự trữ S(t) với một ngưỡng mục tiêu hoặc giới hạn an toàn S<em>, từ đó sinh ra hành động điều chỉnh Dòng chảy nhằm thu hẹp sai lệch (S</em> − S(t)). Trong kỹ nghệ phần mềm phân tán và hệ thống giao dịch chứng khoán, mọi cơ chế phòng thủ đáng tin cậy đều là hiện thân của Vòng phản hồi âm:</p>
+<ul>
+<li><strong>Bộ ngắt mạch (Circuit Breaker) và Phản hồi ngược (Backpressure):</strong> Khi tỷ lệ lỗi API tăng hoặc số lượt gọi còn lại (X-RATELIMIT-REMAINING trên SSI FastConnect V3) tụt xuống dưới ngưỡng an toàn, EMS lập tức giảm tốc độ đẩy lệnh hoặc tạm ngắt kênh gửi, cho phép hệ thống đích có thời gian hồi phục.</li>
+</ul>
+<ul>
+<li><strong>Chốt chặn cứng trước giao dịch (Pre-Trade Hard Blocks):</strong> Khi mức lỗ ghi nhận trong ngày tiến sát hạn mức rủi ro tối đa, Risk Engine chặn toàn bộ lệnh mở vị thế mới, ngăn Kho dự trữ &quot;thua lỗ tích lũy&quot; tiếp tục phình to.</li>
+</ul>
+<ul>
+<li><strong>Cơ chế ổn định vi cấu trúc sàn giao dịch:</strong> Biên độ dao động ngày tại Việt Nam (±7% HOSE, ±10% HNX, ±15% UPCOM) hay cơ chế tạm dừng 5 giây CME Stop Logic trong sự cố Flash Crash 2010 đều đóng vai trò vòng B cưỡng chế, buộc tốc độ khớp lệnh giảm về 0 để sổ lệnh kịp tái nạp thanh khoản.</li>
+</ul>
+<ul>
+<li><strong>Nhắm mục tiêu Biến động (Volatility Targeting):</strong> Khi độ biến động thị trường σ tăng cao, thuật toán định cỡ vị thế (theo Robert Carver) tự động thu hẹp quy mô lệnh tỷ lệ nghịch với σ nhằm giữ rủi ro danh mục ổn định quanh mục tiêu.</li>
+</ul>
+<p><strong>Điều kiện biên và điểm gãy của Vòng phản hồi âm:</strong> Khi một vòng B kết hợp với <strong>Độ trễ thông tin hoặc thực thi τ quá lớn</strong>, tín hiệu sửa sai đến muộn khiến hệ thống liên tục vượt quá mục tiêu theo cả hai chiều (dao động tắt dần chậm hoặc dao động khuếch đại). Ngoài ra, nếu vòng B được thiết kế quá yếu (chỉ gửi email cảnh báo thay vì chặn cứng lệnh như 97 email bị bỏ qua tại Knight Capital năm 2012), nó sẽ bị vòng phản hồi dương nghiền nát trong vài giây.</p>
+<h3 id="sec-17">1.3.3. Vòng phản hồi dương (Reinforcing Feedback Loop): Động cơ khuếch đại và cấu trúc sụp đổ dây chuyền</h3>
+<p>Trái ngược với tính tự cân bằng của vòng B, <strong>Vòng phản hồi dương (Vòng khuếch đại , R)</strong> mang cơ chế tự củng cố (&quot;càng nhiều càng tạo thêm nhiều&quot;, hay cấu trúc <em>success to the successful</em>). Khi đảo chiều trong hạ tầng phần mềm và thị trường tài chính, vòng R trở thành cơ chế gây sụp đổ phi tuyến theo cấp số nhân. Hai chuỗi CLD điển hình ở hai tầng của hệ thống giao dịch gồm:</p>
+<p><strong>Chuỗi CLD 1 , Vòng xoáy Bão thử lại (Retry Storm) trong hạ tầng phần mềm [Vòng R1]:</strong></p>
+<p>Lưu lượng vào (Inflow) tăng (+) → Độ sâu hàng đợi (Queue Depth) tăng (+) → Độ trễ đuôi (p99) tăng (+) → Tỷ lệ yêu cầu vượt ngưỡng timeout tăng (+) → Client tự động gửi lại yêu cầu (Retry) tăng (+) → Lưu lượng vào (Inflow) tiếp tục tăng (+).</p>
+<p>Hệ quả: Ngay cả khi sự cố mạng ban đầu đã chấm dứt, vòng R1 tự bơm tải ảo vào chính nó, đẩy hệ thống vào trạng thái Thông lượng tổng (Throughput) đạt 100% nhưng Thông lượng hữu ích (Goodput) rơi về 0 , tiền đề trực tiếp của <strong>Lỗi Siêu bền (Metastable Failures)</strong> sẽ được giải phẫu sâu ở Chương 5\.</p>
+<p><strong>Chuỗi CLD 2 , Vòng xoáy Bán tháo dây chuyền và Cạn thanh khoản trên thị trường [Vòng R2]:</strong></p>
+<p>Áp lực bán tăng (+) → Giá khớp lệnh giảm (+) → Số vị thế chạm ngưỡng cắt lỗ hoặc ngưỡng gọi ký quỹ (Margin Call / Force Sell) tăng (+) → Khối lượng lệnh bán cưỡng bức (MTL/ATC) đẩy vào sàn tăng (+) → Độ sâu thanh khoản bên mua trên sổ lệnh giảm (−) → Độ trượt giá (Slippage) tăng (+) → Giá khớp lệnh giảm sâu hơn (+).</p>
+<p>Tại Việt Nam, vòng R2 chịu tác động kép: trên phái sinh VN30F (T+0, đòn bẩy ký quỹ VSDC), vòng xoáy thanh lý cưỡng bức có thể kích hoạt chỉ trong vài phút biến động mạnh; còn trên cổ phiếu cơ sở, ràng buộc khóa tồn kho T+2 (chậm nhất 13h00 ngày T+2) khiến nhà đầu tư bị kẹt hàng không thể thoát dần mà dễ dồn bán tháo đồng loạt vào phiên chiều ngày hàng về.</p>
+<h3 id="sec-18">1.3.4. Chuyển dịch Thống trị (Shifting Dominance) và Ma trận Đánh đổi Thiết kế</h3>
+<p>Mọi hệ thống thực tế đều là mạng lưới đan xen giữa nhiều vòng B và vòng R hoạt động đồng thời. <strong>Chuyển dịch Thống trị (Shifting Dominance)</strong> xảy ra khi trong 99% thời gian bình thường các vòng B chiếm ưu thế và tạo ảo giác an toàn, nhưng chỉ cần một cú sốc vượt ngưỡng tới hạn (tipping point) , như mất Cache làm tải vượt Công suất ẩn C_hid hay lệnh bán lớn quét cạn sổ lệnh , quyền chi phối lập tức chuyển sang vòng R và hệ thống sụp đổ nhanh hơn tốc độ phản ứng của con người.</p>
+<p><em>Bảng 1.4: Đối chiếu Vòng phản hồi âm và Vòng phản hồi dương trong Kiến trúc Phần mềm &amp; Hệ thống Giao dịch tại Việt Nam (tính đến tháng 12/2026)</em></p>
+<div class="table-scroll"><table class="book-table"><thead><tr>
+<th>Tiêu chí so sánh</th>
+<th>Vòng phản hồi âm (Balancing , B)</th>
+<th>Vòng phản hồi dương (Reinforcing , R)</th>
+</tr></thead><tbody>
+<tr><td><strong>Bản chất động học</strong></td><td>Tự cân bằng, kéo Kho dự trữ về ngưỡng mục tiêu hoặc giữ trong miền an toàn.</td><td>Tự khuếch đại theo cấp số nhân (tăng trưởng bùng nổ hoặc sụp đổ dây chuyền).</td></tr>
+<tr><td><strong>Biểu hiện trong Kiến trúc Phần mềm</strong></td><td>Circuit Breaker, Backpressure theo header X-RATELIMIT, Bulkhead, Fail Fast, Timeout hợp lý không kèm retry vô hạn.</td><td>Bão thử lại (Retry Storm), rò rỉ bộ nhớ kéo dài thời gian dừng dọn rác (GC Pause), sụp đổ đồng loạt khi mất Cache.</td></tr>
+<tr><td><strong>Biểu hiện trên Thị trường &amp; Hệ thống Giao dịch VN</strong></td><td>Biên độ giá (±7%/10%/15%), chốt chặn Pre-Trade Hard Blocks, Hard Kill Switch, Volatility Targeting, chặn lệnh đối ứng theo TT 08/2026.</td><td>Vòng xoáy cắt lỗ / Force Sell trên VN30F, bán tháo dồn ứ vào phiên chiều ngày T+2 về tài khoản, thuật toán đẩy lệnh lặp khi thiếu đối soát OMS.</td></tr>
+<tr><td><strong>Đánh đổi thiết kế (Trade-off)</strong></td><td>Thiết kế quá chặt gây ngắt giả (false positives), bỏ lỡ cơ hội khớp lệnh; thiết kế quá lỏng hoặc độ trễ τ lớn sẽ không hãm kịp vòng R.</td><td>Không thể triệt tiêu hoàn toàn vòng R của thị trường; mục tiêu kiến trúc là phát hiện sớm chỉ số đặc trưng và đặt chốt chặn ngắt mạch vòng R nội bộ trước khi mất kiểm soát.</td></tr>
+</tbody></table></div>
+<h3 id="sec-19">Câu hỏi phản biện và kiểm tra nhận thức (Mục 1.3)</h3>
+<figure class="theory-plate" style="margin: 24px 0;"><img src="assets/chapters/ch01-figs/image4.png" alt="Sơ đồ Vòng Nhân quả (Causal Loop Diagram - CLD) đối chiếu Vòng phản hồi âm (Balancing Loop B) và Vòng phản hồi dương (Reinforcing Loop R). Vòng B thể hiện cơ chế tự ổn định (Circuit Breaker, Backpressure theo X-RATELIMIT, Pre-Trade Risk Check). Vòng R thể hiện cơ chế tự khuếch đại sụp đổ dây chuyền (Bão thử lại Retry Storm trong hạ tầng phần mềm và Vòng xoáy bán tháo/Force Sell cạn thanh khoản trên thị trường)." loading="lazy" /></figure>
+<p>Hình 1.3b: Sơ đồ Vòng Nhân quả (CLD) , Phân biệt động lực học tự cân bằng của Vòng B (Circuit Breaker, Pre-Trade Risk Check) và động lực học khuếch đại sụp đổ của Vòng R (Retry Storm, Bán tháo dây chuyền).</p>
+<ol>
+<li><strong>Mức độ Hiểu khái niệm:</strong> Tại sao trong Sơ đồ Vòng nhân quả (CLD), một vòng khép kín có đúng hai liên kết mang dấu (−) lại hoạt động như một Vòng phản hồi dương (R) chứ không phải Vòng phản hồi âm (B)? Hãy minh họa bằng một ví dụ ngắn trong hệ thống giao dịch.</li>
+</ol>
+<ol>
+<li><strong>Mức độ Thiết kế/Mô hình hóa:</strong> Hãy mô tả chuỗi liên kết (+)/(−) của cơ chế Backpressure trên EMS khi kết nối với SSI FastConnect V3 (sử dụng header X-RATELIMIT-REMAINING) để chứng minh nó tạo thành một Vòng phản hồi âm (B) bảo vệ kênh đặt lệnh.</li>
+</ol>
+<ol>
+<li><strong>Mức độ Phản biện sự cố:</strong> Biên độ dao động ±7% trên sàn HOSE là một vòng phản hồi âm ở cấp độ toàn thị trường. Tuy nhiên, đối với một hệ thống giao dịch cổ phiếu cơ sở đang nắm giữ vị thế mua (chịu ràng buộc T+2), cơ chế này tạo ra rủi ro biên gì khi thị trường giảm sốc và kiến trúc quản trị rủi ro cần chuẩn bị gì để không phụ thuộc ảo vào lệnh cắt lỗ (stop-loss)?</li>
+</ol>
+<h2 id="sec-20">1.4. Thang đo 12 Điểm đòn bẩy của Donella Meadows</h2>
+<h3 id="sec-21">1.4.1. Cái bẫy của Điểm #12 (Hằng số, tham số) và giới hạn của Điểm #11 (Bộ đệm)</h3>
+<p>Khi đối mặt với một hệ thống vận hành kém hiệu quả, phản xạ tự nhiên của con người là điều chỉnh những thứ dễ chạm tới và dễ định lượng nhất: các con số. Trong công trình kinh điển về <strong>12 Điểm đòn bẩy (Leverage Points)</strong> , những vị trí trong một hệ thống phức tạp mà một tác động nhỏ tại đó có thể tạo ra thay đổi lớn trong hành vi toàn cục , Donella Meadows xếp <strong>Hằng số, tham số và con số (Điểm #12)</strong> ở vị trí cuối cùng, tức là điểm can thiệp <strong>yếu nhất</strong>. Bà ví việc tranh cãi và tinh chỉnh tham số bề mặt giống như hành động &quot;sắp xếp lại những chiếc ghế trên boong tàu Titanic&quot;: các con số thay đổi, nhưng hướng đi và cấu trúc sụp đổ của con tàu vẫn giữ nguyên.</p>
+<p>Một bài phân tích vận dụng học thuyết Meadows ước lượng theo kinh nghiệm thực hành rằng con người tiêu tốn tới 99% nỗ lực can thiệp vào Điểm #12. Trong kỹ nghệ phần mềm tài chính và giao dịch định lượng, cái bẫy này biểu hiện rất rõ:</p>
+<ul>
+<li><strong>Ở tầng hạ tầng phần mềm:</strong> Kỹ sư liên tục tinh chỉnh kích thước nhóm luồng (thread pool), ngưỡng chờ quá hạn (timeout), số lần thử lại (retry) hoặc bộ nhớ cấp phát JVM mà không sửa cấu trúc hàng đợi không giới hạn hay vòng phản hồi Bão thử lại (Retry Storm).</li>
+</ul>
+<ul>
+<li><strong>Ở tầng chiến lược định lượng:</strong> Nhà giao dịch dành hàng tháng tối ưu hóa chu kỳ đường trung bình động, ngưỡng RSI hay tỷ lệ cắt lỗ từ 5% lên 7%. Hành động này không chỉ kém hiệu quả về mặt cấu trúc mà còn đẩy nhanh quá trình <strong>Quá khớp (Overfitting)</strong> trên dữ liệu quá khứ, làm suy giảm mạnh hiệu suất ngoài mẫu (out-of-sample).</li>
+</ul>
+<p>Nhích lên một bậc là <strong>Kích thước bộ đệm và các kho ổn định (Điểm #11)</strong>. Nới rộng hàng đợi tin nhắn, tăng dung lượng bộ nhớ đệm (Cache) hay giữ thêm tiền mặt dự phòng trong tài khoản ký quỹ có thể giúp hệ thống hấp thụ các cú sốc ngắn hạn. Tuy nhiên, như đã phân tích ở Mục 1.2.3, Điểm #11 mang giới hạn vật lý và đánh đổi rõ rệt: bộ đệm càng lớn thì hệ thống càng trở nên chậm chạp, cồng kềnh, khó phản ứng khi chế độ thị trường đổi chiều và che giấu sự cố cho tới khi tràn ngưỡng. Điểm #11 chỉ mua thêm thời gian; nó không bao giờ thay thế được cấu trúc kiểm soát.</p>
+<h3 id="sec-22">1.4.2. Vùng quyền lực của kiến trúc sư: Độ trễ (#9), Vòng phản hồi âm (#8), Luồng thông tin (#6) và Luật chơi cứng (#5)</h3>
+<p>Nếu tầng đáy (#12–#11) là nơi tiêu tốn công sức vô ích và tầng đỉnh (#3–#1) đòi hỏi sự chuyển dịch về tư duy chiến lược, thì <strong>vùng trung tâm từ Điểm #9 đến Điểm #5 chính là vùng quyền lực thực chiến lớn nhất của kiến trúc sư hệ thống và kỹ sư giao dịch</strong>. Tại đây, chi phí thay đổi kỹ thuật thường không lớn, nhưng tác động bảo vệ lên độ bền của hệ thống mang tính quyết định:</p>
+<ul>
+<li><strong>Điều chỉnh Độ trễ tương đối (#9):</strong> Rút ngắn độ trễ thông tin bằng cách chuyển từ hỏi định kỳ (polling REST) sang nhận luồng đẩy (WebSocket), hoặc ngược lại , chủ động <em>chèn thêm độ trễ có chủ đích</em> (như cơ chế tạm dừng khớp lệnh 5 giây CME Stop Logic đã chặn đứng Flash Crash ngày 06/05/2010 hay vùng giảm tốc Deceleration Zones trong autoscaling) để ngăn bộ điều khiển dao động quá đà.</li>
+</ul>
+<ul>
+<li><strong>Gia cố Vòng phản hồi âm (#8) và Hãm hệ số khuếch đại Vòng phản hồi dương (#7):</strong> Xây dựng các cơ chế tự cân bằng mạnh mẽ như Circuit Breaker, Backpressure theo header X-RATELIMIT và Nhắm mục tiêu Biến động (Volatility Targeting); đồng thời chủ động làm suy yếu các vòng khuếch đại nguy hiểm bằng cách loại bỏ cơ chế retry vô hạn, giới hạn đòn bẩy và triệt tiêu các quy tắc gấp thếp rủi ro.</li>
+</ul>
+<ul>
+<li><strong>Tái thiết kế Cấu trúc Luồng thông tin (#6):</strong> Meadows nhấn mạnh rằng khôi phục một luồng thông tin bị đứt gãy thường rẻ hơn rất nhiều và hiệu quả hơn gấp bội so với việc xây lại hạ tầng vật lý (#10). Trong thảm họa <strong>Knight Capital ngày 01/08/2012</strong>, hệ thống đã tự động gửi tới 97 email cảnh báo lỗi cấu hình trước giờ mở cửa, nhưng luồng thông tin đó đi vào hộp thư không gắn với cơ chế ra quyết định, dẫn đến khoản lỗ thực tế hơn 460 triệu USD trong 45 phút. Trong một hệ thống giao dịch chuẩn sản xuất, Điểm #6 đòi hỏi xây dựng hệ thống <strong>Khả năng quan sát (Observability)</strong> đo trực tiếp độ trễ đuôi (p99), độ sâu hàng đợi, độ lệch đối soát vị thế (Reconciliation) và kết nối thẳng luồng dữ liệu đó vào cơ chế cảnh báo và ngắt tự động.</li>
+</ul>
+<ul>
+<li><strong>Áp đặt Luật chơi cứng của hệ thống (#5):</strong> Luật chơi định nghĩa ranh giới quyền hạn và các bất biến không thể bị vi phạm bởi bất kỳ thành phần nào bên trong. Ở cấp độ pháp lý, Quy tắc 15c3-5 (Market Access Rule) của SEC hay quy định chặn lệnh đối ứng mua–bán trong cùng đợt khớp lệnh định kỳ theo Thông tư 08/2026/TT-BTC là các luật chơi cứng ở tầng thị trường. Ở cấp độ kiến trúc phần mềm giao dịch, Điểm #5 được hiện thực hóa bằng <strong>Chốt chặn cứng trước giao dịch (Pre-Trade Hard Blocks)</strong> trong Risk Engine (chặn lệnh fat-finger, khóa hạn mức lỗ tối đa trong ngày), quy tắc chỉ duy nhất OMS được quyền ghi nhận vị thế, và <strong>Công tắc Ngắt khẩn cấp Độc lập (Hard Kill Switch)</strong>. Một luật chơi cứng được viết đúng chỗ triệt tiêu tận gốc các biến cố hủy diệt mà mọi nỗ lực tinh chỉnh tham số (#12) không bao giờ ngăn được.</li>
+</ul>
+<h3 id="sec-23">1.4.3. Tầng Tiến hóa (#4), Mục tiêu (#3), Hệ hình (#2–#1) và Bảng Ánh xạ 12 Điểm đòn bẩy</h3>
+<p>Bốn điểm đòn bẩy cao nhất quyết định khả năng tồn tại dài hạn của hệ thống trước một thị trường không ngừng đồng tiến hóa:</p>
+<ul>
+<li><strong>Khả năng Tự tổ chức và Tiến hóa cấu trúc (#4):</strong> Thiết kế hệ thống theo <strong>Khối nguyên khối mô-đun hóa (Modular Monolith)</strong> kết hợp <strong>Kiến trúc Lục giác (Hexagonal / Ports &amp; Adapters)</strong> giúp tách biệt lõi nghiệp vụ khỏi giao thức bên ngoài. Khi quy định sàn KRX thay đổi hoặc khi cần chuyển đổi giữa SSI FastConnect V3, DNSE LightSpeed API và BSC OpenAPIs, kiến trúc sư chỉ cần thay thế lớp Adapter mà không phải đập bỏ toàn bộ lõi hệ thống.</li>
+</ul>
+<ul>
+<li><strong>Mục tiêu của hệ thống (#3):</strong> Mục tiêu sai sẽ lái toàn bộ vòng phản hồi và đội ngũ đi sai hướng. Một hệ thống được lập trình với mục tiêu &quot;tối đa hóa tỷ suất sinh lời trên dữ liệu backtest&quot; tất yếu sẽ sinh ra Quá khớp và sụp đổ ngoài thực tế. Mục tiêu đúng của một hệ thống giao dịch chuyên nghiệp phải là <strong>bảo toàn vốn trước biến cố đuôi, duy trì hiệu suất điều chỉnh rủi ro ổn định ngoài mẫu (out-of-sample) và bảo đảm tính nhất quán giữa nghiên cứu với thực thi</strong>.</li>
+</ul>
+<ul>
+<li><strong>Hệ hình tư duy (#2) và Khả năng vượt lên trên hệ hình (#1):</strong> Hệ hình nền tảng của cuốn sách này là xem thị trường chứng khoán như một <strong>Hệ thống Thích ứng Phức hợp (CAS)</strong> phi tuyến, phản xạ và luôn biến đổi, thay vì một cỗ máy tuyến tính ở trạng thái cân bằng tĩnh. Điểm #1 nhắc nhở người nghiên cứu giữ tinh thần hoài nghi khoa học tuyệt đối: mọi mô hình toán học hay kiến trúc kỹ thuật đều chỉ là xấp xỉ tạm thời, luôn phải sẵn sàng kiểm định lại và loại bỏ khi chế độ thị trường hoặc hạ tầng thay đổi.</li>
+</ul>
+<figure class="theory-plate" style="margin: 24px 0;"><img src="assets/chapters/ch01-figs/image5.png" alt="Sơ đồ Kiến trúc Hệ thống Quant Trading kết nối Hạ tầng KRX. Mô phỏng luồng xử lý mô-đun hóa end-to-end từ Tầng tiếp nhận dữ liệu (Feed Handler, Low-Latency Data Pipeline) -\&gt; Xử lý &amp; Tính toán đặc trưng (Feature Engine, Alpha Signal Generation, Backtesting) -\&gt; Động cơ Chiến lược &amp; Quản trị Rủi ro (Quant Strategy Engine, Pre-Trade Risk Management, Portfolio &amp; Position Manager) -\&gt; Động cơ Thực thi (Execution Algorithms, Smart Order Router, Order State Machine) -\&gt; Cổng kết nối FIX/Binary tới Matching Engine KRX. Đánh dấu vị trí các Điểm đòn bẩy #6 (Luồng thông tin), #5 (Luật chơi cứng) và #4 (Khả năng tiến hóa mô-đun)." loading="lazy" /></figure>
+<p>Hình 1.4: Kiến trúc hệ thống Quant Trading kết nối hạ tầng KRX , Luồng xử lý khép kín từ Tiếp nhận dữ liệu, Tính toán đặc trưng, Động cơ chiến lược &amp; Quản trị rủi ro đến Thực thi lệnh.</p>
+<p><em>Sơ đồ kiến trúc mô-đun hóa end-to-end từ tầng Tiếp nhận dữ liệu (Feed Handler, Low-Latency Data Pipeline) → Xử lý &amp; Tính toán đặc trưng (Feature Engine, Alpha Signal Generation, Backtesting &amp; Simulation) → Động cơ Chiến lược &amp; Quản trị rủi ro (Quant Strategy Engine, Pre-Trade Risk Management, Portfolio &amp; Position Manager) → Động cơ Thực thi (Execution Algorithms, Smart Order Router, Order State Machine) → Cổng kết nối FIX/Binary tới Matching Engine của KRX. Minh họa cách hiện thực hóa Điểm đòn bẩy #6 (Luồng thông tin), #5 (Luật chơi cứng) và #4 (Kiến trúc tiến hóa mô-đun).</em></p>
+<p><em>Bảng 1.5: Ánh xạ 12 Điểm đòn bẩy của Donella Meadows sang Kiến trúc Phần mềm và Hệ thống Giao dịch tại Việt Nam (sắp xếp theo hiệu lực tăng dần từ #12 đến #1)</em></p>
+<div class="table-scroll"><table class="book-table"><thead><tr>
+<th>Bậc</th>
+<th>Điểm đòn bẩy (Meadows)</th>
+<th>Biểu hiện trong Kiến trúc Phần mềm</th>
+<th>Biểu hiện trong Hệ thống Giao dịch &amp; Bối cảnh VN (Hậu KRX)</th>
+<th>Mức độ ưu tiên kiến trúc</th>
+</tr></thead><tbody>
+<tr><td><strong>#12</strong></td><td>Hằng số, tham số, con số</td><td>Chỉnh thread pool, timeout, số lần retry, kích thước heap.</td><td>Tối ưu chu kỳ chỉ báo, chỉnh ngưỡng cắt lỗ 5% sang 7%.</td><td>Thấp nhất (tránh sa đà, dễ Overfitting).</td></tr>
+<tr><td><strong>#11</strong></td><td>Kích thước bộ đệm (Buffers)</td><td>Tăng dung lượng hàng đợi, mở rộng kích thước Cache.</td><td>Tăng tỷ lệ tiền mặt dự phòng, nới biên ký quỹ phái sinh VN30F.</td><td>Hỗ trợ giảm xóc ngắn hạn; tránh bộ đệm vô hạn.</td></tr>
+<tr><td><strong>#10</strong></td><td>Cấu trúc Kho và Dòng vật lý</td><td>Cấu trúc mạng, phân vùng CSDL (PACELC), đặt máy chủ gần sàn.</td><td>Lựa chọn phân khúc thanh khoản (VN30, VN30F T+0 vs. cơ sở T+2).</td><td>Nền tảng cố định, chi phí thay đổi cao.</td></tr>
+<tr><td><strong>#9</strong></td><td>Độ dài độ trễ (Delays — τ)</td><td>Chuyển polling sang WebSocket; thêm vùng giảm tốc autoscaling.</td><td>Mô hình hóa độ trễ khớp lệnh, độ trễ công bố BCTC, 5s CME Stop Logic.</td><td><strong>Vùng quyền lực cao</strong> của kỹ sư hệ thống.</td></tr>
+<tr><td><strong>#8</strong></td><td>Sức mạnh Vòng phản hồi âm</td><td>Circuit Breaker, Backpressure (X-RATELIMIT), Fail Fast.</td><td>Volatility Targeting, đối soát tự động OMS–Broker (Reconciliation).</td><td><strong>Vùng quyền lực cao</strong> bảo vệ ổn định.</td></tr>
+<tr><td><strong>#7</strong></td><td>Hệ số Vòng phản hồi dương</td><td>Loại bỏ retry vô hạn chống Bão thử lại (Retry Storm).</td><td>Cấm chiến lược gấp thếp (Martingale), kiểm soát đòn bẩy ký quỹ.</td><td><strong>Vùng quyền lực cao</strong> chặn sụp đổ dây chuyền.</td></tr>
+<tr><td><strong>#6</strong></td><td>Cấu trúc Luồng thông tin</td><td>Observability (độ trễ p99, độ sâu hàng đợi, log tập trung).</td><td>Nhật ký thử nghiệm (Trial Ledger), tín hiệu room ngoại tức thời KRX, cảnh báo gắn hành động.</td><td><strong>Đòn bẩy cực cao</strong> với chi phí thấp.</td></tr>
+<tr><td><strong>#5</strong></td><td>Luật chơi cứng của hệ thống</td><td>Ranh giới mô-đun cưỡng chế lúc biên dịch; quy tắc Fail-Closed.</td><td>Pre-Trade Hard Blocks, Hard Kill Switch, quy tắc KRX &amp; TT 08/2026, Bộ quy tắc &quot;4 Không , 4 Có&quot;.</td><td><strong>Đòn bẩy cốt lõi</strong> triệt tiêu thảm họa.</td></tr>
+<tr><td><strong>#4</strong></td><td>Tự tổ chức &amp; Tiến hóa cấu trúc</td><td>Modular Monolith + Hexagonal Architecture (Ports &amp; Adapters).</td><td>Khả năng thay Broker Adapter (SSI/DNSE/BSC) và đón đầu CCP/T+1 mà không viết lại lõi.</td><td>Quyết định tuổi thọ và khả năng mở rộng.</td></tr>
+<tr><td><strong>#3</strong></td><td>Mục tiêu của hệ thống</td><td>Tối ưu Thông lượng hữu ích (Goodput) và độ tin cậy thay vì tốc độ bề mặt.</td><td>Tối đa hóa hiệu suất điều chỉnh rủi ro ngoài mẫu (DSR) và bảo toàn vốn thay vì lợi nhuận backtest.</td><td>Định hướng toàn bộ quyết định thiết kế.</td></tr>
+<tr><td><strong>#2</strong></td><td>Hệ hình tư duy (Paradigm)</td><td>Tư duy phòng thủ (Crash-Only, phòng chống Lỗi Siêu bền).</td><td>Xem thị trường là CAS phi tuyến, phản xạ và thích nghi (AMH) thay vì cân bằng tĩnh.</td><td>Định hình kiến trúc tri thức và phương pháp luận.</td></tr>
+<tr><td><strong>#1</strong></td><td>Vượt lên trên các hệ hình</td><td>Không giáo điều công nghệ (tránh Microservices hay ML theo phong trào).</td><td>Kỷ luật khoa học sẵn sàng bác bỏ mô hình cũ khi cấu trúc thị trường gãy vỡ.</td><td>Cấp độ cao nhất của năng lực nghiên cứu.</td></tr>
+</tbody></table></div>
+<h3 id="sec-24">1.4.4. Đánh đổi và Điều kiện biên khi can thiệp vào Điểm đòn bẩy cao</h3>
+<p>Một ngộ nhận nguy hiểm khi đọc thang đo của Meadows là cho rằng kỹ sư có thể bỏ qua hoàn toàn tầng dưới (#12–#10) và chỉ cần tập trung vào tầng trên (#5–#1). Thực tế kỹ thuật đặt ra hai <strong>điều kiện biên (Boundary Conditions)</strong> quan trọng:</p>
+<ol>
+<li><strong>Đòn bẩy càng cao, sức cản hệ thống và rủi ro thao tác sai càng lớn:</strong> Sửa một tham số (#12) mất vài giây và ít gây xáo trộn; nhưng thay đổi Luật chơi cứng (#5) hoặc Mục tiêu tổ chức (#3) đòi hỏi kỷ luật vận hành nghiêm ngặt, đồng thuận cao và dễ gặp phản kháng từ thói quen cũ. Hơn nữa, nếu một luật chơi cứng (#5) bị lập trình sai logic (ví dụ: chốt chặn rủi ro tính sai đơn vị số nguyên cố định Fixed-Point), nó có thể khóa cứng toàn bộ hệ thống giao dịch hoặc cho lọt lệnh lỗi nghiêm trọng.</li>
+</ol>
+<ol>
+<li><strong>Tầng trên định hướng tầng dưới, nhưng tầng dưới vẫn phải đủ chính xác:</strong> Một hệ hình đúng (#2) và bộ luật chơi cứng chuẩn mực (#5) không thể bù đắp cho một cấu hình tham số (#12) phi thực tế , chẳng hạn đặt hạn mức gọi API vượt quá giới hạn thực tế của SSI FastConnect V3 hay đặt sai bước giá HOSE (10/50/100đ). Tư duy hệ thống chuẩn mực không phải là &quot;bỏ rơi tham số&quot;, mà là <strong>chỉ tinh chỉnh tham số sau khi đã khóa chặt cấu trúc luật chơi (#5), luồng thông tin (#6) và vòng phản hồi (#7–#9)</strong>.</li>
+</ol>
+<h3 id="sec-25">Câu hỏi phản biện và kiểm tra nhận thức (Mục 1.4)</h3>
+<ol>
+<li><strong>Mức độ Hiểu khái niệm:</strong> Dựa trên thang đo 12 Điểm đòn bẩy của Donella Meadows, hãy giải thích vì sao việc bổ sung một chỉ báo mới hoặc tối ưu lại tham số cắt lỗ (#12) không thể cứu được một hệ thống giao dịch đang thiếu cơ chế đối soát vị thế (#6) và thiếu chốt chặn lỗ tối đa trong ngày (#5).</li>
+</ol>
+<ol>
+<li><strong>Mức độ Thiết kế/Mô hình hóa:</strong> Giả sử bạn được giao rà soát một hệ thống giao dịch phái sinh VN30F đang chạy ổn trên dữ liệu lịch sử nhưng liên tục bị trượt giá nặng và gặp lỗi từ chối lệnh (HTTP 429) khi thị trường biến động mạnh. Hãy đề xuất 3 can thiệp cụ thể nằm trong vùng đòn bẩy từ #9 đến #5 (ghi rõ từng bậc) thay vì chỉnh tham số chiến lược.</li>
+</ol>
+<ol>
+<li><strong>Mức độ Phản biện sự cố:</strong> Nhìn lại sự cố Knight Capital (01/08/2012) đã nêu ngắn gọn ở Mục 1.4.2 (và sẽ giải phẫu sâu ở Chương 5), hãy chỉ rõ sự sụp đổ hơn 460 triệu USD trong 45 phút bắt nguồn từ những điểm đòn bẩy nào bị đứt gãy, và liệu việc tăng thêm vốn dự phòng (#11) có ngăn được thảm họa đó hay không?</li>
+</ol>
+<h2 id="sec-26">1.5. Khung Bản địa hóa Việt Nam, Bất biến Hệ thống &amp; Bài tập 3 cấp độ</h2>
+<h3 id="sec-27">1.5.1. Khung Bản địa hóa Việt Nam (Vietnam KRX,FTSE,CCP Box , Tính đến tháng 12/2026)</h3>
+<p><em>Bảng 1.6: Khung Bản địa hóa Việt Nam (Vietnam KRX,FTSE,CCP Box , Tính đến tháng 12/2026)</em></p>
+<p>Để áp dụng ngay khung tư duy hệ thống của Chương 1 vào môi trường vận hành thực tế tại Việt Nam, người thiết kế hệ thống cần khóa chặt 4 điểm đối chiếu giữa quy định <strong>đã có hiệu lực</strong> và <strong>lộ trình dự kiến</strong>:</p>
+<div class="table-scroll"><table class="book-table"><thead><tr>
+<th>Hạng mục bản địa hóa</th>
+<th>Trạng thái (tháng 12/2026)</th>
+<th>Quy tắc cấu trúc cốt lõi</th>
+<th>Điểm đòn bẩy Meadows tương ứng</th>
+</tr></thead><tbody>
+<tr><td><strong>Vi cấu trúc KRX (HOSE/HNX/UPCOM/VN30F)</strong></td><td>Đã hiệu lực (từ 05/05/2025)</td><td>Trừ/cộng room ngoại tức thời khi đặt/hủy; sửa giảm khối lượng LO giữ ưu tiên, sửa tăng hoặc sửa giá mất ưu tiên; lệnh MTL thay MP; lệnh VN30F không tự giải tỏa sau 14h45; phí bù trừ 2.550đ/HĐ khớp.</td><td>#10 (Cấu trúc Kho,Dòng), #6 (Luồng thông tin), #5 (Luật chơi)</td></tr>
+<tr><td><strong>Nâng hạng FTSE Russell &amp; Dòng vốn ngoại</strong></td><td>Đã hiệu lực (từ 21/09/2026)</td><td>Giải ngân thụ động theo 4 đợt đến tháng 09/2027, tập trung vào 27 cổ phiếu theo dõi FTSE Global All Cap; nhịp điều chỉnh ngắn hạn sau nâng hạng minh họa rõ tương tác phi tuyến và độ trễ thông tin.</td><td>#9 (Độ trễ), #2 (Hệ hình CAS phi tuyến)</td></tr>
+<tr><td><strong>Chặn lệnh đối ứng &amp; Non-Prefunding</strong></td><td>Đã hiệu lực (TT 68/2024 &amp; TT 08/2026)</td><td>Nghiêm cấm đặt lệnh đối ứng mua,bán trong cùng đợt khớp lệnh định kỳ (ATO/ATC); bắt buộc cài đặt kiểm tra chặn cứng ở Risk Engine trước khi đẩy lệnh qua Open API.</td><td>#5 (Luật chơi cứng , Pre-Trade Hard Blocks)</td></tr>
+<tr><td><strong>Thanh toán T+2, CCP và Giao dịch điện tử</strong></td><td>T+2 đang áp dụng; CCP (Q1/2027) &amp; TT GDĐT 2026 là lộ trình/dự thảo</td><td>OMS phải khóa tồn kho cổ phiếu cơ sở đến 13h00 ngày T+2, đồng thời thiết kế mở theo Kiến trúc Lục giác để sẵn sàng nâng cấp sang CCP, T+1/T+0 và tuân thủ quy định kiểm soát API/Rate Limit mới.</td><td>#4 (Khả năng tiến hóa cấu trúc), #8 (Vòng phản hồi âm)</td></tr>
+</tbody></table></div>
+<h3 id="sec-28">1.5.2. Tóm tắt 5 Bất biến Hệ thống cốt lõi của Chương 1 (Key Invariants)</h3>
+<ol>
+<li><strong>Bất biến Quán tính Kho dự trữ:</strong> Mọi kho dự trữ trọng yếu (vị thế ròng, tiền mặt, hàng đợi lệnh, hạn mức API) đều mang quán tính tích phân và bắt buộc phải có đúng một Nguồn sự thật duy nhất (Single Source of Truth) tại OMS.</li>
+</ol>
+<ol>
+<li><strong>Bất biến Tách biệt Lưu lượng và Thanh khoản:</strong> Khối lượng khớp lệnh lớn (Flow) không bao giờ đồng nghĩa với độ sâu thanh khoản an toàn (Stock); bộ đệm vô hạn không tăng công suất thực mà chỉ che giấu quá tải cho tới khi hệ thống sụp đổ.</li>
+</ol>
+<ol>
+<li><strong>Bất biến Độ trễ và Dao động:</strong> Bất kỳ bộ điều khiển nào hành động nhanh hơn độ trễ phản hồi τ của hệ thống đều sẽ sinh ra Dao động Quá đà (Overshoot &amp; Oscillation); mọi mô phỏng bỏ qua độ trễ vật lý/thông tin (τ = 0) đều mất tính đồng cấu.</li>
+</ol>
+<ol>
+<li><strong>Bất biến Chuyển dịch Thống trị:</strong> Trạng thái phẳng lặng 99% thời gian chỉ phản ánh sự tạm thời thắng thế của vòng phản hồi âm; kiến trúc phòng thủ phải được thiết kế cho 1% khoảnh khắc vòng phản hồi dương (Bão thử lại, Bán tháo dây chuyền) giành quyền chi phối.</li>
+</ol>
+<ol>
+<li><strong>Bất biến Ưu tiên Điểm đòn bẩy:</strong> Không bao giờ sa đà tinh chỉnh tham số (#12) trước khi khóa chặt Luật chơi cứng (#5 — Pre-Trade Hard Blocks, Hard Kill Switch), Luồng thông tin (#6 — Observability, Reconciliation, Trial Ledger) và Vòng phản hồi (#7–#9).</li>
+</ol>
+<figure class="theory-plate" style="margin: 24px 0;"><img src="assets/chapters/ch01-figs/image6.png" alt="Sơ đồ minh họa Khung Bản địa hóa Việt Nam (Vietnam KRX–FTSE–CCP Box) và 5 Bất biến Hệ thống cốt lõi. Sơ đồ tổng hợp mối liên kết giữa Vi cấu trúc KRX, Nâng hạng FTSE Russell, Chặn lệnh đối ứng/Non-Prefunding và Thanh toán T+2/CCP với các Điểm đòn bẩy Meadows (#10, #9, #8, #6, #5, #4, #2) cùng 5 Bất biến Hệ thống thực chiến tại Việt Nam." loading="lazy" /></figure>
+<p>Hình 1.5: Khung Bản địa hóa Việt Nam (Vietnam KRX,FTSE,CCP Box) và 5 Bất biến Hệ thống cốt lõi , Tổng hợp các điểm đòn bẩy và quy tắc kiến trúc thực chiến tại thị trường Việt Nam.</p>
+<h3 id="sec-29">1.5.3. Bài tập Tổng hợp 3 Cấp độ cuối Chương 1</h3>
+<ol>
+<li><strong>Cấp độ A — Hiểu khái niệm (Conceptual):</strong> Phân biệt rõ sự khác nhau về bản chất và tác động giữa Điểm đòn bẩy #12 (Tham số), #11 (Bộ đệm), #6 (Luồng thông tin) và #5 (Luật chơi cứng). Vì sao một hệ thống giao dịch có thể thắng lớn trên backtest nhưng vẫn thất bại nặng nề ngoài thực tế nếu chỉ tối ưu ở Điểm #12?</li>
+</ol>
+<ol>
+<li><strong>Cấp độ B , Thiết kế và Mô hình hóa (Architectural Design):</strong> Thiết kế sơ đồ Kho-Dòng-Độ trễ và ít nhất hai vòng phản hồi (một vòng B, một vòng R) cho một hệ thống giao dịch tự động phái sinh VN30F kết nối qua Open API (SSI FastConnect V3 hoặc DNSE LightSpeed API). Chỉ rõ vị trí đặt ba chốt chặn thuộc Điểm đòn bẩy #6 và #5 để bảo vệ tài khoản khi xảy ra nghẽn mạng kéo dài 30 giây trong phiên biến động mạnh.</li>
+</ol>
+<h3 id="sec-30">1.5.4. Tài liệu Đọc thêm Chuẩn mực (Selected References)</h3>
+<p><strong>Cấp 1 (Tài liệu gốc &amp; Văn bản quản lý):</strong></p>
+<ul>
+<li>Forrester, J. W. (1961). <em>Industrial Dynamics</em>. MIT Press.</li>
+</ul>
+<ul>
+<li>Meadows, D. H. (1999). <em>Leverage Points: Places to Intervene in a System</em>. The Sustainability Institute.</li>
+</ul>
+<ul>
+<li>U.S. Securities and Exchange Commission (SEC). (2010). <em>Rule 15c3-5: Risk Management Controls for Brokers or Dealers with Market Access</em>; và <em>Rule 15c6-1 (T+1 Settlement Cycle Amendments, 2023–2024)</em>.</li>
+</ul>
+<ul>
+<li>Bộ Tài chính Việt Nam. <em>Thông tư 68/2024/TT-BTC</em> và <em>Thông tư 08/2026/TT-BTC</em> (hiệu lực 03/02/2026) về giao dịch không yêu cầu đủ tiền trước (Non-Prefunding) và kiểm soát lệnh đối ứng.</li>
+</ul>
+<p><strong>Cấp 2 (Chuyên khảo &amp; Báo cáo định chế):</strong></p>
+<ul>
+<li>Meadows, D. H. (2008). <em>Thinking in Systems: A Primer</em> (D. Wright, Ed.). Chelsea Green Publishing.</li>
+</ul>
+<ul>
+<li>Swift Institute. (2024). <em>Impact of T+1 Settlement on Cross-Border Post-Trade Operations</em>.</li>
+</ul>
+<ul>
+<li>Dragon Capital. (2026). <em>Báo cáo đánh giá lộ trình giải ngân dòng vốn thụ động hậu nâng hạng FTSE Russell (21/09/2026)</em>.</li>
+</ul>
+
+      <aside class="chapter-end-cta">
+        <h3>Tiếp tục khám phá trọn bộ 12 Chương SYSQUANT</h3>
+        <p style="margin-bottom: 18px;">Bạn vừa hoàn thành bản đọc thử Chương 1. Hãy quay lại trang chủ để đặt trước bản in bìa cứng / Ebook hoặc đọc các Working Papers về vi cấu trúc KRX và quản trị rủi ro tiền giao dịch.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+          <a href="index.html#books" class="btn btn-primary">Đặt trước Sách SYSQUANT</a>
+          <a href="index.html#research" class="btn btn-outline">Xem Thư viện Nghiên cứu</a>
+        </div>
+      </aside>
+    </article>
+  </main>
+
+  <script>
+    const prose = document.getElementById('book-prose');
+    const fontMd = document.getElementById('font-md');
+    const fontLg = document.getElementById('font-lg');
+    const themeBtn = document.getElementById('theme-toggle');
+    const progress = document.getElementById('reading-progress');
+
+    fontMd.addEventListener('click', () => {
+      prose.classList.remove('size-lg');
+      fontMd.classList.add('is-active');
+      fontLg.classList.remove('is-active');
+    });
+
+    fontLg.addEventListener('click', () => {
+      prose.classList.add('size-lg');
+      fontLg.classList.add('is-active');
+      fontMd.classList.remove('is-active');
+    });
+
+    themeBtn.addEventListener('click', () => {
+      const isNight = document.body.classList.toggle('theme-night');
+      themeBtn.classList.toggle('is-active', isNight);
+    });
+
+    window.addEventListener('scroll', () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+      progress.style.width = pct + '%';
+    }, { passive: true });
+  </script>
+  <script src="chat-widget.js"></script>
+</body>
+</html>

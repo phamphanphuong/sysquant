@@ -1,0 +1,217 @@
+/* ==========================================================================
+   SYSQUANT — AI Knowledge Assistant Widget (Mobile-First)
+   ========================================================================== */
+
+(() => {
+  // Điền URL Cloudflare Worker của bạn sau khi triển khai (xem worker/README_CHAT.md)
+  const WORKER_URL = 'https://sysquant-chatbot.oscarpham656.workers.dev/';
+
+  let knowledgeBase = [];
+  const chatHistory = [];
+
+  const FALLBACK_KB = [
+    {
+      title: 'Giới thiệu SYSQUANT & Tác giả Phạm Phan Phương',
+      url: 'index.html#author',
+      keywords: ['sysquant', 'tác giả', 'phạm phan phương', 'là gì', 'giới thiệu'],
+      content: 'SYSQUANT là nền tảng xuất bản sách chuyên khảo và nghiên cứu liên ngành về Tư duy Hệ thống, Kiến trúc Phần mềm Chịu lỗi và Tài chính Định lượng do tác giả Phạm Phan Phương sáng lập.'
+    },
+    {
+      title: 'Tủ sách Chuyên khảo & Giá bán',
+      url: 'index.html#books',
+      keywords: ['sách', 'mua sách', 'giá', 'bìa cứng', 'ebook', 'đặt mua'],
+      content: 'Ấn bản trọng tâm SYSQUANT (12 chương): Bìa cứng 480.000₫, Ebook 240.000₫. Ngoài ra có Ebook 45 Phút Bốc hơi 460 Triệu Đô (150.000₫) và Tài liệu Kỹ thuật Kiến trúc KRX & T+1 (360.000₫).'
+    },
+    {
+      title: 'Chương 1: Tư duy Hệ thống, KRX & 12 Điểm Đòn bẩy',
+      url: 'chuong-1.html',
+      keywords: ['chương 1', 'krx', 'ftse', '12 điểm đòn bẩy', 'meadows', 'kho dự trữ', 'dòng chảy', 'độ trễ'],
+      content: 'Chương 1 trình bày Động lực học Hệ thống (Kho–Dòng–Độ trễ τ), Vòng phản hồi âm/dương (CLD), Thang đo 12 Điểm Đòn bẩy của Donella Meadows và 6 thay đổi vi cấu trúc KRX từ 05/05/2025.'
+    },
+    {
+      title: 'Kiến trúc End-to-End 7 Phân hệ OMS/EMS',
+      url: 'index.html#architecture',
+      keywords: ['kiến trúc', 'oms', 'ems', 'risk', 'adapters', 'kill switch'],
+      content: 'Chuỗi luồng sự kiện khép kín gồm: Venue & Broker Adapters → DataEngine → Strategy Engine → Pre-Trade Risk Engine → OMS → EMS cùng tầng an toàn Event Store, Reconciliation Loop và Kill Switch.'
+    }
+  ];
+
+  async function loadKnowledge() {
+    if (knowledgeBase.length > 0) return knowledgeBase;
+    try {
+      const res = await fetch('assets/knowledge.json');
+      if (res.ok) knowledgeBase = await res.json();
+    } catch (_) {
+      knowledgeBase = FALLBACK_KB;
+    }
+    if (knowledgeBase.length === 0) knowledgeBase = FALLBACK_KB;
+    return knowledgeBase;
+  }
+
+  function retrieveContext(query, items) {
+    const q = query.toLowerCase();
+    const tokens = q.split(/\s+/).filter((w) => w.length > 1);
+    const scored = items.map((item) => {
+      const hay = `${item.title} ${item.keywords.join(' ')} ${item.content}`.toLowerCase();
+      let score = 0;
+      for (const kw of item.keywords) {
+        if (q.includes(kw.toLowerCase())) score += 4;
+      }
+      for (const t of tokens) {
+        if (hay.includes(t)) score += 1;
+      }
+      return { item, score };
+    });
+    scored.sort((a, b) => b.score - a.score);
+    const top = scored.filter((s) => s.score > 0).slice(0, 3).map((s) => s.item);
+    return top.length > 0 ? top : items.slice(0, 2);
+  }
+
+  function buildWidget() {
+    const wrapper = document.createElement('div');
+    wrapper.className = 'sq-chat-root';
+    wrapper.innerHTML = `
+      <button type="button" class="sq-chat-launcher" id="sq-chat-toggle" aria-expanded="false" aria-controls="sq-chat-panel" aria-label="Mở Trợ lý Tri thức SYSQUANT">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+        </svg>
+        <span>Hỏi đáp SYSQUANT</span>
+      </button>
+
+      <section class="sq-chat-panel" id="sq-chat-panel" role="dialog" aria-label="Trợ lý Tri thức SYSQUANT" hidden>
+        <header class="sq-chat-header">
+          <div>
+            <strong>Trợ lý Tri thức SYSQUANT</strong>
+            <span>Hỏi đáp về sách, Chương 1 &amp; kiến trúc</span>
+          </div>
+          <button type="button" class="sq-chat-close" id="sq-chat-close" aria-label="Đóng cửa sổ chat">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </header>
+
+        <div class="sq-chat-messages" id="sq-chat-messages" aria-live="polite">
+          <div class="sq-msg sq-msg-bot">
+            <p>Xin chào. Tôi hỗ trợ tra cứu nội dung sách <strong>SYSQUANT</strong>, Chương 1, các Working Papers và kiến trúc OMS/EMS. Bạn muốn tìm hiểu nội dung nào?</p>
+            <div class="sq-quick-prompts">
+              <button type="button" class="sq-prompt-chip" data-sq-prompt="Hệ thống KRX 05/05/2025 ảnh hưởng gì đến backtesting?">KRX &amp; Backtest</button>
+              <button type="button" class="sq-prompt-chip" data-sq-prompt="12 Điểm Đòn bẩy của Donella Meadows là gì?">12 Điểm Đòn bẩy</button>
+              <button type="button" class="sq-prompt-chip" data-sq-prompt="Sách SYSQUANT có những ấn phẩm và giá bán nào?">Giá sách SYSQUANT</button>
+            </div>
+          </div>
+        </div>
+
+        <form class="sq-chat-form" id="sq-chat-form">
+          <label class="sr-only" for="sq-chat-input">Nhập câu hỏi của bạn</label>
+          <input id="sq-chat-input" class="sq-chat-input" type="text" placeholder="Đặt câu hỏi về sách, KRX, OMS/EMS..." maxlength="500" autocomplete="off" required />
+          <button type="submit" class="sq-chat-send" id="sq-chat-send" aria-label="Gửi câu hỏi">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="22" y1="2" x2="11" y2="13" />
+              <polygon points="22 2 15 22 11 13 2 9 22 2" />
+            </svg>
+          </button>
+        </form>
+      </section>
+    `;
+    document.body.appendChild(wrapper);
+  }
+
+  function appendMessage(role, html) {
+    const list = document.getElementById('sq-chat-messages');
+    const div = document.createElement('div');
+    div.className = `sq-msg ${role === 'user' ? 'sq-msg-user' : 'sq-msg-bot'}`;
+    div.innerHTML = html;
+    list.appendChild(div);
+    list.scrollTop = list.scrollHeight;
+    return div;
+  }
+
+  function formatReplyText(text) {
+    return text
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\n/g, '<br />');
+  }
+
+  async function handleAsk(question) {
+    const input = document.getElementById('sq-chat-input');
+    const sendBtn = document.getElementById('sq-chat-send');
+    const q = question.trim();
+    if (!q) return;
+
+    appendMessage('user', `<p>${formatReplyText(q)}</p>`);
+    input.value = '';
+    sendBtn.disabled = true;
+
+    const loadingEl = appendMessage('bot', '<p style="opacity:0.7;">Đang tra cứu tài liệu SYSQUANT...</p>');
+    const kb = await loadKnowledge();
+    const matched = retrieveContext(q, kb);
+    const contextText = matched.map((m) => `[${m.title} | ${m.url}]\n${m.content}`).join('\n\n');
+
+    if (!WORKER_URL) {
+      const best = matched[0];
+      loadingEl.innerHTML = best
+        ? `<p><strong>${best.title}:</strong> ${best.content}</p><p style="margin-top:8px;font-size:0.8rem;"><a href="${best.url}" style="color:var(--cobalt);font-weight:600;">Xem chi tiết tại đây →</a></p>`
+        : '<p>Tôi chưa tìm thấy nội dung khớp trực tiếp với câu hỏi này. Bạn có thể đọc <a href="chuong-1.html" style="color:var(--cobalt);font-weight:600;">Chương 1</a>, xem <a href="index.html#books" style="color:var(--cobalt);font-weight:600;">Tủ sách</a> hoặc liên hệ <code>research@sysquant.vn</code> để được hỗ trợ.</p>';
+      sendBtn.disabled = false;
+      return;
+    }
+
+    try {
+      const res = await fetch(WORKER_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: q, context: contextText, history: chatHistory })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Lỗi kết nối AI');
+
+      chatHistory.push({ role: 'user', text: q }, { role: 'model', text: data.reply });
+      if (chatHistory.length > 8) chatHistory.splice(0, 2);
+
+      const linksHtml = matched
+        .slice(0, 2)
+        .map((m) => `<a href="${m.url}" style="color:var(--cobalt);font-weight:600;">${m.title}</a>`)
+        .join(' · ');
+
+      loadingEl.innerHTML = `<p>${formatReplyText(data.reply)}</p><p style="margin-top:8px;font-size:0.78rem;color:var(--ink-muted);">Nguồn: ${linksHtml}</p>`;
+    } catch (err) {
+      const fallback = matched[0];
+      loadingEl.innerHTML = fallback
+        ? `<p><strong>${fallback.title}:</strong> ${fallback.content}</p><p style="margin-top:8px;font-size:0.8rem;"><a href="${fallback.url}" style="color:var(--cobalt);font-weight:600;">Xem chi tiết tại đây →</a></p>`
+        : '<p>Hiện chưa thể kết nối trợ lý AI. Bạn có thể tham khảo <a href="chuong-1.html" style="color:var(--cobalt);font-weight:600;">Chương 1</a> hoặc liên hệ <code>research@sysquant.vn</code>.</p>';
+    } finally {
+      sendBtn.disabled = false;
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    buildWidget();
+    const toggle = document.getElementById('sq-chat-toggle');
+    const panel = document.getElementById('sq-chat-panel');
+    const closeBtn = document.getElementById('sq-chat-close');
+    const form = document.getElementById('sq-chat-form');
+
+    function setOpen(open) {
+      panel.hidden = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+      if (open) document.getElementById('sq-chat-input').focus();
+    }
+
+    toggle.addEventListener('click', () => setOpen(panel.hidden));
+    closeBtn.addEventListener('click', () => setOpen(false));
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      handleAsk(document.getElementById('sq-chat-input').value);
+    });
+
+    panel.addEventListener('click', (e) => {
+      const chip = e.target.closest('[data-sq-prompt]');
+      if (chip) handleAsk(chip.dataset.sqPrompt);
+    });
+  });
+})();
