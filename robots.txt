@@ -1,0 +1,24 @@
+User-agent: *
+Allow: /
+
+# AI Search & Answer Engines
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://www.sysquant.io.vn/sitemap.xml
+# LLM-friendly knowledge index: https://www.sysquant.io.vn/llms.txt

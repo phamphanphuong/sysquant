@@ -1,0 +1,36 @@
+# SYSQUANT — Knowledge & Research Press
+
+> Nền tảng xuất bản sách chuyên khảo và công trình nghiên cứu liên ngành về Tư duy Hệ thống, Kiến trúc Phần mềm Chịu lỗi và Tài chính Định lượng tại Việt Nam.
+
+- **Tác giả / Người sáng lập:** Phạm Phan Phương
+- **Website chính thức:** https://www.sysquant.io.vn/
+- **Mã nguồn & Lưu trữ:** https://github.com/phamphanphuong/sysquant
+- **Ngôn ngữ chính:** Tiếng Việt (`vi-VN`)
+- **Liên hệ học thuật:** research@sysquant.vn
+
+## Triết lý Cốt lõi: Open-Core Knowledge Firewall
+- **Tầng 1 (Open-Core — Công khai):** Phương pháp luận Động lực học Hệ thống (Donella Meadows), Điều khiển học (Conant–Ashby), Hệ thống Thích nghi Phức hợp (John Holland), Định luật Gall & Conway, vi cấu trúc thị trường KRX (05/05/2025), FTSE Russell (21/09/2026), kiến trúc Ports & Adapters, và 7 phân hệ OMS/EMS/Risk Hard-Blocks.
+- **Tầng 2 (Protected — Khoanh vùng):** Tín hiệu giao dịch đang sinh lời (Alpha sống) và tham số thực thi riêng biệt, tách khỏi phạm vi xuất bản công khai để ngăn ngừa Alpha Decay.
+
+## Tủ sách Chuyên khảo
+1. **SYSQUANT: Tư duy Hệ thống và Ứng dụng Định lượng trong Thị trường Tài chính Hiện đại** (Bản thảo 2027, 12 chương; Chương 1 hoàn thành bản thảo 12/2026; Phụ lục B, C, D). Bản in: 480.000₫ | Ebook: 240.000₫.
+2. **Giải phẫu Sự sụp đổ: 45 Phút Bốc hơi 460 Triệu Đô & Risk Hard-Blocks** (Case study Knight Capital & Quy tắc SEC 15c3-5, 180 trang). Bản in: 290.000₫ | Ebook: 150.000₫.
+3. **Kiến trúc Giao dịch Xác định cho Thị trường KRX & Kỷ nguyên T+1** (Event Store, Time-Travel Debugging, Fixed-Point 128-bit, Crash-Only Design, 290 trang). Bản in: 360.000₫ | Ebook: 190.000₫.
+
+## Working Papers & Case Studies
+- `WP-2026-01`: 45 Phút Bốc hơi 460 Triệu Đô — Bài học về Hard-Block Risk Engine & Vòng lặp Vô hạn.
+- `WP-2026-02`: Hạ tầng KRX (05/05/2025) & Nâng hạng FTSE Russell (21/09/2026) — Khoảng trống Nghiên cứu Vi cấu trúc tại Việt Nam.
+- `WP-2026-03`: Đơn luồng Xác định & Time-Travel Debugging trong Kiến trúc Ports & Adapters.
+- `WP-2026-04`: Số nguyên Dấu phẩy Cố định (Fixed-Point) & Thiết kế Chỉ-Sập (Crash-Only Design).
+
+## Kiến trúc 7 Phân hệ Chuẩn Sản xuất
+1. Venue & Broker Adapters (Ports & Adapters)
+2. Market Data Feed Handler & DataEngine (WebSocket Push + Gap Detection)
+3. Strategy Engine (Thuần túy ý định giao dịch, tách biệt mạng)
+4. Pre-Trade Risk Engine (Hard-blocks: fat-finger, rate limit, vị thế)
+5. Order Management System — OMS (System of Record, FSM)
+6. Execution Management System — EMS (TWAP/VWAP/Iceberg, không retry vô hạn)
+7. Safety Plane (Event Store, Reconciliation Loop, Independent Kill Switch)
+
+## Lưu ý Pháp lý
+Nội dung tại SYSQUANT phục vụ mục đích xuất bản sách, nghiên cứu khoa học và giáo dục công nghệ; không cấu thành tư vấn đầu tư tài chính hay cung cấp tín hiệu giao dịch.
