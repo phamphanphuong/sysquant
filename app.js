@@ -5,7 +5,7 @@
 const THEORIES = {
   meadows: {
     title: 'Động lực học Hệ thống & 12 Điểm Đòn bẩy (Donella Meadows)',
-    image: 'assets/chapters/ch01_system_dynamics.png',
+    image: 'assets/chapters/ch01_system_dynamics.webp',
     caption: 'Minh họa Chương 01 — Kho dự trữ (Stocks), Dòng chảy (Flows) và Vòng phản hồi có độ trễ τ.',
     summary:
       'Mọi hệ thống phức tạp đều vận hành qua Kho dự trữ (Stocks), Dòng chảy (Flows), Độ trễ (Delays) và các vòng phản hồi âm/dương. Can thiệp vào tham số bề mặt (#12) gần như không tạo ra thay đổi bền vững nếu bỏ qua cấu trúc luồng thông tin (#6) và luật chơi cứng (#5).',
@@ -18,7 +18,7 @@ const THEORIES = {
   },
   ashby: {
     title: 'Điều khiển học & Định lý Bộ điều tiết Tốt (Conant–Ashby)',
-    image: 'assets/chapters/ch02_cybernetics_conant_ashby.png',
+    image: 'assets/chapters/ch02_cybernetics_conant_ashby.webp',
     caption: 'Minh họa Chương 02 — Tính đồng cấu (Isomorphism) giữa Bộ điều tiết nội tại và Thị trường.',
     summary:
       'Năm 1970, Roger Conant và W. Ross Ashby chứng minh toán học rằng: mọi bộ điều tiết tối ưu của một hệ thống phải chứa một mô hình đồng cấu (isomorphic model) với chính hệ thống bị điều tiết.',
@@ -31,7 +31,7 @@ const THEORIES = {
   },
   holland: {
     title: 'Hệ thống Thích nghi Phức hợp (CAS — John Holland)',
-    image: 'assets/chapters/ch03_complex_adaptive_systems.png',
+    image: 'assets/chapters/ch03_complex_adaptive_systems.webp',
     caption: 'Minh họa Chương 03 — Tác nhân tự chủ, tương tác phi tuyến và sóng thanh khoản quanh sổ lệnh.',
     summary:
       'Thị trường chứng khoán không phải cỗ máy cơ khí tĩnh mà là Hệ thống Thích nghi Phức hợp với 4 đặc tính (kết tập, phi tuyến, dòng chảy, đa dạng) và 3 cơ chế (nhãn, mô hình nội tại, khối xây dựng).',
@@ -44,7 +44,7 @@ const THEORIES = {
   },
   gall: {
     title: 'Quy luật Kỹ thuật–Xã hội: Định luật Gall & Định luật Conway',
-    image: 'assets/chapters/ch05_08_ports_adapters_oms_ems.png',
+    image: 'assets/chapters/ch05_08_ports_adapters_oms_ems.webp',
     caption: 'Minh họa Chương 05–08 — Tiến hóa từ nhân xác định đơn luồng đến kiến trúc Ports & Adapters.',
     summary:
       'Một hệ thống phức tạp vận hành tốt luôn tiến hóa từ một hệ thống đơn giản từng chạy ổn (Gall). Đồng thời, kiến trúc phần mềm luôn phản ánh cấu trúc giao tiếp của tổ chức tạo ra nó (Conway).',
@@ -68,7 +68,7 @@ const BOOKS = [
     desc: 'Công trình nền tảng kết nối Động lực học Hệ thống, Điều khiển học, Vi cấu trúc Thị trường hậu KRX (05/05/2025) & FTSE Russell (21/09/2026) với Kiến trúc OMS/EMS xác định đơn luồng.',
     printPrice: 480000,
     ebookPrice: 240000,
-    coverImage: 'assets/book-cover.png',
+    coverImage: 'assets/book-cover.webp',
     coverAlt: 'Bìa sách SYSQUANT — Tư duy Hệ thống và Ứng dụng Định lượng trong Thị trường Tài chính Hiện đại',
     toc: [
       'Chương 01: Tư duy Hệ thống & 12 Điểm Đòn bẩy (Đã phát hành đọc thử)',
@@ -91,7 +91,7 @@ const BOOKS = [
     desc: 'Phân tích kỹ thuật chuyên sâu thảm họa Knight Capital (2012), lỗi triển khai cờ hiệu cũ và thiết kế tầng kiểm soát rủi ro tiền giao dịch theo chuẩn SEC 15c3-5.',
     printPrice: 290000,
     ebookPrice: 150000,
-    coverImage: 'assets/book-knight-cover.jpg',
+    coverImage: 'assets/book-knight-cover.webp',
     coverAlt: 'Bìa sách Giải phẫu Sự sụp đổ: 45 Phút Bốc hơi 460 Triệu Đô & Risk Hard-Blocks',
     toc: [
       'Chương 01: Diễn biến 45 phút định mệnh tại sàn NYSE (01/08/2012)',
@@ -113,7 +113,7 @@ const BOOKS = [
     desc: 'Sổ tay kỹ thuật xây dựng Event Store bất biến, Time-Travel Debugging, đối soát tự động (Reconciliation Loop) và thích ứng chu kỳ thanh toán rút ngắn.',
     printPrice: 360000,
     ebookPrice: 190000,
-    coverImage: 'assets/book-krx-cover.jpg',
+    coverImage: 'assets/book-krx-cover.webp',
     coverAlt: 'Bìa sách Kiến trúc Giao dịch Xác định cho Thị trường KRX & Kỷ nguyên T+1',
     toc: [
       'Chương 01: Tác động của chu kỳ T+1 toàn cầu (SEC 15c6-1) tới hạ tầng đối soát',
@@ -367,25 +367,25 @@ const CHAPTER_PLATES = [
   {
     code: 'CHƯƠNG 01',
     title: 'Động lực học Hệ thống & 12 Điểm Đòn bẩy',
-    image: 'assets/chapters/ch01_system_dynamics.png',
+    image: 'assets/chapters/ch01_system_dynamics.webp',
     desc: 'Mô hình Kho dự trữ (Stocks), Dòng chảy (Flows) và Vòng phản hồi có độ trễ τ trong hệ thống phần mềm và sổ lệnh.'
   },
   {
     code: 'CHƯƠNG 02',
     title: 'Điều khiển học & Định lý Conant–Ashby',
-    image: 'assets/chapters/ch02_cybernetics_conant_ashby.png',
+    image: 'assets/chapters/ch02_cybernetics_conant_ashby.webp',
     desc: 'Yêu cầu đồng cấu (isomorphism) giữa bộ mô phỏng backtest/OMS và cơ chế khớp lệnh thực tế trên sàn.'
   },
   {
     code: 'CHƯƠNG 03',
     title: 'Hệ thống Thích nghi Phức hợp (CAS)',
-    image: 'assets/chapters/ch03_complex_adaptive_systems.png',
+    image: 'assets/chapters/ch03_complex_adaptive_systems.webp',
     desc: 'Tương tác phi tuyến giữa các tác nhân tự chủ và hiện tượng rút cạn thanh khoản đột ngột.'
   },
   {
     code: 'CHƯƠNG 04',
     title: 'Vi cấu trúc Thị trường KRX & Kỷ nguyên T+1',
-    image: 'assets/chapters/ch04_krx_microstructure_t1.png',
+    image: 'assets/chapters/ch04_krx_microstructure_t1.webp',
     desc: 'Chuẩn hóa độ sâu sổ lệnh giới hạn (Limit Order Book) và quy trình đối soát tự động theo chu kỳ thanh toán rút ngắn.'
   }
 ];
