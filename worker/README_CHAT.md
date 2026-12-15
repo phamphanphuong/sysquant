@@ -1,6 +1,6 @@
 # Hướng dẫn Kích hoạt Trợ lý AI SYSQUANT (Cloudflare Workers + Gemini API)
 
-Website đã được tích hợp sẵn **Chat Widget** và kho tri thức `assets/knowledge.json`. Khi chưa gắn `WORKER_URL`, khung chat tự động tra cứu trực tiếp trong `knowledge.json`. Để bật chế độ trả lời thông minh bằng **Gemini 2.5 Flash**, bạn làm theo 3 bước sau (miễn phí):
+Website đã được tích hợp sẵn **Chat Widget** và kho tri thức `assets/knowledge.json`. Khi chưa gắn `WORKER_URL`, khung chat tự động tra cứu trực tiếp trong `knowledge.json`. Để bật chế độ trả lời thông minh bằng **Gemini 3.5 Flash Lite**, bạn làm theo 3 bước sau (miễn phí):
 
 ## Bước 1: Lấy Gemini API Key
 1. Truy cập Google AI Studio (`https://aistudio.google.com/apikey`).

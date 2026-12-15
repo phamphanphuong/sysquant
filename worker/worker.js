@@ -72,23 +72,38 @@ export default {
 
       contents.push({ role: 'user', parts: [{ text: userPrompt }] });
 
-      const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${env.GEMINI_API_KEY}`;
-      const apiRes = await fetch(geminiUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          system_instruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
-          contents,
-          generationConfig: {
-            temperature: 0.45,
-            maxOutputTokens: 1200
-          }
-        })
-      });
+      const models = ['gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-2.5-flash-lite'];
+      let data = null;
+      let ok = false;
 
-      const data = await apiRes.json();
-      if (!apiRes.ok) {
-        return new Response(JSON.stringify({ error: data.error?.message || 'Gemini API error' }), { status: 502, headers });
+      for (const model of models) {
+        const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${env.GEMINI_API_KEY}`;
+        const apiRes = await fetch(geminiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            system_instruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
+            contents,
+            generationConfig: {
+              temperature: 0.45,
+              maxOutputTokens: 1200
+            }
+          })
+        });
+
+        data = await apiRes.json();
+        if (apiRes.ok) {
+          ok = true;
+          break;
+        }
+        // Retry next model on temporary overload (429 / 503) or unavailable model (404)
+        if (![429, 503, 404, 400].includes(apiRes.status)) {
+          break;
+        }
+      }
+
+      if (!ok) {
+        return new Response(JSON.stringify({ error: data?.error?.message || 'Gemini API error' }), { status: 502, headers });
       }
 
       const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || 'Xin lỗi, tôi chưa thể tạo câu trả lời lúc này.';

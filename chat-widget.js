@@ -162,7 +162,13 @@
     input.value = '';
     sendBtn.disabled = true;
 
-    const loadingEl = appendMessage('bot', '<p style="opacity:0.7;">Đang tra cứu tài liệu SYSQUANT...</p>');
+    const loadingEl = appendMessage(
+      'bot',
+      `<div class="sq-typing-wrap" role="status" aria-label="Đang trả lời">
+        <span class="sq-typing-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+      </div>`
+    );
+
     const kb = await loadKnowledge();
     const matched = retrieveContext(q, kb);
     const contextText = matched.map((m) => `[${m.title} | ${m.url}]\n${m.content}`).join('\n\n');
