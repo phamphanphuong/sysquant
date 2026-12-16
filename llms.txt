@@ -6,6 +6,8 @@
 - **Tác giả:** Phạm Phan Phương
 - **Website chính thức:** [SYSQUANT Knowledge & Research Press](https://www.sysquant.io.vn/)
 - **Điện thoại / Zalo liên hệ:** 0915514419
+- **Facebook chính thức:** [facebook.com/sysquant](https://www.facebook.com/sysquant)
+- **YouTube chính thức:** [Danh sách video SYSQUANT](https://www.youtube.com/playlist?list=PLJK9YNrTz_MI57fhhGPQootDGzhyW9Dh-)
 - **Mã nguồn & Lưu trữ:** [GitHub Repository](https://github.com/phamphanphuong/sysquant)
 - **Sơ đồ trang:** [XML Sitemap](https://www.sysquant.io.vn/sitemap.xml)
 
@@ -14,7 +16,6 @@
 - [Triết lý Open-Core Knowledge Firewall & 4 Học thuyết](https://www.sysquant.io.vn/#philosophy): Công khai phương pháp luận và kiến trúc chịu lỗi ở Tầng 1, bảo vệ tín hiệu Alpha sống ở Tầng 2.
 - [Tủ sách Chuyên khảo SYSQUANT](https://www.sysquant.io.vn/#books): Danh mục 3 ấn phẩm chuyên khảo và tài liệu kỹ thuật.
 - [Thư viện Nghiên cứu & Case Studies](https://www.sysquant.io.vn/#research): Các bài nghiên cứu WP-2026-01 đến WP-2026-04 (Knight Capital, KRX, Ports & Adapters, Fixed-Point & Crash-Only).
-- [Bản thiết kế Kiến trúc End-to-End OMS/EMS](https://www.sysquant.io.vn/#architecture): Đặc tả 7 phân hệ chuẩn sản xuất.
 - [Hồ sơ Tác giả & Liên hệ](https://www.sysquant.io.vn/#author): Định hướng học thuật và đăng ký nhận chương mẫu.
 
 ## Lưu ý Pháp lý
