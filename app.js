@@ -104,8 +104,10 @@ const CONTENT = {
         coverW: 720,
         coverH: 1054,
         waitlistOnly: true,
-        waitlistLabel: 'Đăng ký nhận bản đọc thử',
-        waitlistNote: 'Chưa công bố giá · Có bản đọc thử 10 truyện'
+        previewUrl: 'assets/100-truyen-tham-nho-doc-thu.pdf',
+        previewLabel: 'Đọc thử 10 truyện (PDF)',
+        waitlistLabel: 'Đăng ký nhận bản đầy đủ →',
+        waitlistNote: 'Bản đọc thử miễn phí · Giá phát hành sẽ công bố sau'
       }
     ],
     papers: [
@@ -325,8 +327,10 @@ const CONTENT = {
         coverW: 720,
         coverH: 1054,
         waitlistOnly: true,
-        waitlistLabel: 'Request 10-story sample',
-        waitlistNote: 'Price TBA · 10-story preview available'
+        previewUrl: 'assets/100-truyen-tham-nho-doc-thu.pdf',
+        previewLabel: 'Read 10-story sample (PDF)',
+        waitlistLabel: 'Notify me on launch →',
+        waitlistNote: 'Free sample · Launch price TBA'
       }
     ],
     papers: [
@@ -640,6 +644,9 @@ function renderBooks() {
   const data = activeData();
   container.innerHTML = data.books.map((book) => {
     if (book.waitlistOnly) {
+      const sampleBtn = book.previewUrl
+        ? `<a href="${book.previewUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">${book.previewLabel}</a>`
+        : '';
       return `
         <article class="edition-item">
           <img class="edition-cover" src="${book.coverImage}" alt="${book.coverAlt}" width="${book.coverW}" height="${book.coverH}" loading="lazy" />
@@ -648,9 +655,10 @@ function renderBooks() {
             <h3>${book.title}</h3>
             <p>${book.desc}</p>
             <div class="edition-controls">
-              <a href="#author" class="btn btn-outline">${book.waitlistLabel}</a>
-              <span style="font-size: 0.84rem; color: var(--ink-muted);">${book.waitlistNote}</span>
+              ${sampleBtn}
+              <a href="#author" class="btn-text">${book.waitlistLabel}</a>
             </div>
+            <p style="font-size: 0.8rem; color: var(--ink-muted); margin: 10px 0 0;">${book.waitlistNote}</p>
           </div>
         </article>
       `;
