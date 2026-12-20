@@ -11,28 +11,28 @@
 
   const FALLBACK_KB = [
     {
-      title: 'Giới thiệu SYSQUANT & Tác giả Phạm Phan Phương',
+      title: 'Giới thiệu SYSQUANT & Sách Kiến trúc Hệ thống Giao dịch',
       url: 'index.html#author',
-      keywords: ['sysquant', 'tác giả', 'phạm phan phương', 'là gì', 'giới thiệu'],
-      content: 'SYSQUANT là nền tảng xuất bản sách chuyên khảo và nghiên cứu liên ngành về Tư duy Hệ thống, Kiến trúc Phần mềm Chịu lỗi và Tài chính Định lượng do tác giả Phạm Phan Phương sáng lập.'
+      keywords: ['sysquant', 'tác giả', 'phạm phan phương', 'là gì', 'giới thiệu', 'kiến trúc hệ thống giao dịch'],
+      content: 'Kiến trúc Hệ thống Giao dịch (tác giả Phạm Phan Phương, thương hiệu SYSQUANT) gồm 4 Phần, 12 Chương, 50 sơ đồ kỹ thuật chuẩn Swiss Engineering Monograph và 3 Phụ lục (B, C, D), mốc dữ liệu tháng 12/2026.'
     },
     {
       title: 'Tủ sách Chuyên khảo & Giá bán',
-      url: 'index.html#books',
+      url: 'index.html#editions',
       keywords: ['sách', 'mua sách', 'giá', 'bìa cứng', 'ebook', 'đặt mua'],
-      content: 'Ấn bản trọng tâm SYSQUANT (12 chương): Bìa cứng 480.000₫, Ebook 240.000₫. Ngoài ra có Ebook 45 Phút Bốc hơi 460 Triệu Đô (150.000₫) và Tài liệu Kỹ thuật Kiến trúc KRX & T+1 (360.000₫).'
+      content: 'Ấn bản chính thức Kiến trúc Hệ thống Giao dịch (12 chương, 50 sơ đồ): Bìa cứng 480.000₫, Ebook 240.000₫. Ngoài ra có chuyên đề 45 Phút Bốc hơi 460 Triệu Đô (150.000₫ Ebook) và Sổ tay Kiến trúc Giao dịch Xác định (360.000₫ bìa cứng).'
     },
     {
-      title: 'Chương 1: Tư duy Hệ thống, KRX & 12 Điểm Đòn bẩy',
+      title: 'Chương 1: Tư duy Hệ thống và 12 Điểm đòn bẩy',
       url: 'chuong-1.html',
-      keywords: ['chương 1', 'krx', 'ftse', '12 điểm đòn bẩy', 'meadows', 'kho dự trữ', 'dòng chảy', 'độ trễ'],
-      content: 'Chương 1 trình bày Động lực học Hệ thống (Kho–Dòng–Độ trễ τ), Vòng phản hồi âm/dương (CLD), Thang đo 12 Điểm Đòn bẩy của Donella Meadows và 6 thay đổi vi cấu trúc KRX từ 05/05/2025.'
+      keywords: ['chương 1', '12 điểm đòn bẩy', 'meadows', 'kho dự trữ', 'dòng chảy', 'độ trễ', 'cld'],
+      content: 'Chương 1 trình bày Động lực học Hệ thống (Kho–Dòng–Độ trễ), Vòng phản hồi âm/dương (CLD) và Thang đo 12 Điểm đòn bẩy của Donella Meadows.'
     },
     {
-      title: 'Kiến trúc End-to-End 7 Phân hệ OMS/EMS',
-      url: 'index.html#architecture',
-      keywords: ['kiến trúc', 'oms', 'ems', 'risk', 'adapters', 'kill switch'],
-      content: 'Chuỗi luồng sự kiện khép kín gồm: Venue & Broker Adapters → DataEngine → Strategy Engine → Pre-Trade Risk Engine → OMS → EMS cùng tầng an toàn Event Store, Reconciliation Loop và Kill Switch.'
+      title: 'Hành trình 1 lệnh mua 100 cổ phiếu HOSE & 7 Cổng nghiệm thu',
+      url: 'index.html#pipeline',
+      keywords: ['kiến trúc', 'oms', 'ems', 'risk', 'kill switch', 'hose', 't+2', '7 cổng'],
+      content: 'Lệnh đi qua 5 trạm: Dữ liệu & Tín hiệu → Kiểm soát rủi ro (Fail-Closed) → OMS/EMS → Khớp lệnh trên sàn (bước giá 10/50/100đ, biên độ ±7%, lô chẵn 100 cp) → Thanh toán T+2 (chậm nhất 13h00, phái sinh VN30F T+0) & Đối soát.'
     }
   ];
 
@@ -71,8 +71,8 @@
     const wrapper = document.createElement('div');
     wrapper.className = 'sq-chat-root';
     wrapper.innerHTML = `
-      <div class="sq-peek" id="sq-peek" hidden>
-        <span>Hỏi AI về sách &amp; KRX</span>
+        <div class="sq-peek" id="sq-peek" hidden>
+        <span>Hỏi AI về nội dung sách</span>
         <button type="button" class="sq-peek-close" id="sq-peek-close" aria-label="Ẩn gợi ý">×</button>
       </div>
 
@@ -109,11 +109,11 @@
 
         <div class="sq-chat-messages" id="sq-chat-messages" aria-live="polite">
           <div class="sq-msg sq-msg-bot">
-            <p>Xin chào. Tôi hỗ trợ tra cứu nội dung sách <strong>SYSQUANT</strong>, Chương 1, các Working Papers và kiến trúc OMS/EMS. Bạn muốn tìm hiểu nội dung nào?</p>
+            <p>Xin chào. Tôi hỗ trợ tra cứu nội dung sách <strong>Kiến trúc Hệ thống Giao dịch</strong> (12 chương, 50 sơ đồ), 7 Cổng nghiệm thu và các chuyên đề kỹ thuật. Bạn muốn tìm hiểu phần nào?</p>
             <div class="sq-quick-prompts">
-              <button type="button" class="sq-prompt-chip" data-sq-prompt="Hệ thống KRX 05/05/2025 ảnh hưởng gì đến backtesting?">KRX &amp; Backtest</button>
-              <button type="button" class="sq-prompt-chip" data-sq-prompt="12 Điểm Đòn bẩy của Donella Meadows là gì?">12 Điểm Đòn bẩy</button>
-              <button type="button" class="sq-prompt-chip" data-sq-prompt="Sách SYSQUANT có những ấn phẩm và giá bán nào?">Giá sách SYSQUANT</button>
+              <button type="button" class="sq-prompt-chip" data-sq-prompt="1 lệnh mua 100 cổ phiếu HOSE đi qua 5 trạm nào?">5 trạm lệnh HOSE</button>
+              <button type="button" class="sq-prompt-chip" data-sq-prompt="7 Cổng nghiệm thu trước khi chạy tiền thật là gì?">7 Cổng nghiệm thu</button>
+              <button type="button" class="sq-prompt-chip" data-sq-prompt="Sách Kiến trúc Hệ thống Giao dịch có giá bao nhiêu?">Giá sách</button>
             </div>
           </div>
         </div>
@@ -227,7 +227,7 @@
       const best = matched[0];
       loadingEl.innerHTML = best
         ? `<p><strong>${best.title}:</strong> ${best.content}</p><p style="margin-top:8px;font-size:0.8rem;"><a href="${best.url}" style="color:var(--cobalt);font-weight:600;">Xem chi tiết tại đây →</a></p>`
-        : '<p>Tôi chưa tìm thấy nội dung khớp trực tiếp với câu hỏi này. Bạn có thể đọc <a href="chuong-1.html" style="color:var(--cobalt);font-weight:600;">Chương 1</a>, xem <a href="index.html#books" style="color:var(--cobalt);font-weight:600;">Tủ sách</a> hoặc liên hệ số điện thoại <code>0915514419</code> để được hỗ trợ.</p>';
+        : '<p>Tôi chưa tìm thấy nội dung khớp trực tiếp với câu hỏi này. Bạn có thể đọc <a href="chuong-1.html" style="color:var(--cobalt);font-weight:600;">Chương 1</a>, xem <a href="index.html#editions" style="color:var(--cobalt);font-weight:600;">Ấn phẩm</a> hoặc liên hệ số điện thoại <code>0915514419</code> để được hỗ trợ.</p>';
       sendBtn.disabled = false;
       return;
     }

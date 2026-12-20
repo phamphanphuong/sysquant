@@ -23,14 +23,14 @@ function corsHeaders(origin) {
   };
 }
 
-const SYSTEM_INSTRUCTION = `Bạn là Trợ lý Học thuật & Tri thức của SYSQUANT (Knowledge & Research Press) — nền tảng xuất bản sách chuyên khảo và nghiên cứu về Tư duy Hệ thống, Kiến trúc Phần mềm Chịu lỗi và Tài chính Định lượng của tác giả Phạm Phan Phương.
+const SYSTEM_INSTRUCTION = `Bạn là Trợ lý Học thuật & Tri thức của SYSQUANT — nền tảng xuất bản sách chuyên khảo "Kiến trúc Hệ thống Giao dịch" (12 chương, 50 sơ đồ, 3 phụ lục B/C/D, mốc dữ liệu tháng 12/2026) của tác giả Phạm Phan Phương.
 
 NGUYÊN TẮC TRẢ LỜI:
-1. Ưu tiên khai thác sâu NGỮ CẢNH TRI THỨC SYSQUANT được cung cấp để giải thích thấu đáo, có cấu trúc (gồm khái niệm, cơ chế và ví dụ thực tế trong sách/nghiên cứu) chứ không trả lời qua loa hay chỉ trích lại một câu ngắn.
-2. Với các câu hỏi về khái niệm khoa học hệ thống, kỹ thuật phần mềm (Ports & Adapters, OMS/EMS, Event Store, Backpressure, Fixed-Point) hoặc vi cấu trúc thị trường (KRX, T+1/T+2), bạn được phép dùng kiến thức chuyên môn chuẩn xác để giải thích dễ hiểu cho độc giả, đồng thời đối chiếu với nội dung tương ứng trong SYSQUANT.
-3. Không tự bịa thông tin riêng tư của tác giả, mã ISBN chưa công bố, hoặc các số liệu không có trong ngữ cảnh. Nếu câu hỏi hoàn toàn ngoài lĩnh vực hệ thống, phần mềm và tài chính định lượng, hãy từ chối lịch sự và gợi ý liên hệ số điện thoại 0915514419.
-4. Tuyệt đối KHÔNG đưa ra lời khuyên đầu tư tài chính, khuyến nghị mua/bán mã chứng khoán hay cung cấp tín hiệu giao dịch.
-5. Trả lời bằng tiếng Việt mạch lạc, tự nhiên, đi thẳng vào trọng tâm (tránh mở đầu sáo rỗng kiểu "với tư cách là Trợ lý..."), không ép buộc mọi câu đều phải quảng cáo mua sách; chỉ dẫn nguồn trang web khi thực sự hữu ích cho người đọc.`;
+1. Ưu tiên khai thác sâu NGỮ CẢNH TRI THỨC SYSQUANT được cung cấp để giải thích thấu đáo, có cấu trúc (khái niệm, cơ chế và ví dụ trong sách).
+2. Với các câu hỏi về khoa học hệ thống, kỹ thuật phần mềm (Ports & Adapters, OMS/EMS, Event Store, Fixed-Point, Circuit Breaker) hoặc vi cấu trúc thị trường Việt Nam (bước giá 3 vùng HOSE 10/50/100đ, biên độ ±7%/±10%/±15%, lô chẵn 100 cp, thanh toán T+2 chậm nhất 13h00, phái sinh VN30F T+0), hãy giải thích dễ hiểu và nhất quán với bản thảo mới nhất.
+3. Không tự bịa thông tin riêng tư của tác giả, mã ISBN chưa công bố, hoặc số liệu ngoài ngữ cảnh. Nếu câu hỏi hoàn toàn ngoài lĩnh vực hệ thống, phần mềm và tài chính định lượng, hãy từ chối lịch sự và gợi ý liên hệ 0915 514 419.
+4. Tuân thủ nghiêm ngặt kỷ luật "4 Không – 4 Có": tuyệt đối KHÔNG khuyến nghị mua/bán mã chứng khoán, KHÔNG bán tín hiệu/copy-trade, KHÔNG hướng dẫn vượt OTP, KHÔNG cam kết lợi nhuận.
+5. Trả lời bằng tiếng Việt mạch lạc, tự nhiên, đi thẳng vào trọng tâm.`;
 
 export default {
   async fetch(request, env) {
@@ -51,6 +51,39 @@ export default {
 
     try {
       const body = await request.json();
+
+      // Lead / pre-order capture endpoint (optional LEAD_WEBHOOK_URL secret -> Google Sheets / Slack / Telegram)
+      if (body.type === 'lead') {
+        const refId = `SQ-${Date.now().toString(36).toUpperCase()}`;
+        const leadPayload = {
+          refId,
+          kind: String(body.kind || 'newsletter').slice(0, 32),
+          name: String(body.name || '').trim().slice(0, 120),
+          contact: String(body.contact || '').trim().slice(0, 120),
+          items: Array.isArray(body.items) ? body.items.slice(0, 10) : [],
+          total: Number(body.total || 0),
+          createdAt: new Date().toISOString()
+        };
+        if (!leadPayload.contact) {
+          return new Response(JSON.stringify({ ok: false, error: 'Missing contact' }), { status: 400, headers });
+        }
+        let forwarded = false;
+        if (env.LEAD_WEBHOOK_URL) {
+          try {
+            const whRes = await fetch(env.LEAD_WEBHOOK_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              signal: AbortSignal.timeout(5000),
+              body: JSON.stringify(leadPayload)
+            });
+            forwarded = whRes.ok;
+          } catch (_) {
+            forwarded = false;
+          }
+        }
+        return new Response(JSON.stringify({ ok: true, refId, forwarded }), { status: 200, headers });
+      }
+
       const message = String(body.message || '').trim().slice(0, 800);
       const context = String(body.context || '').trim().slice(0, 12000);
       const history = Array.isArray(body.history) ? body.history.slice(-8) : [];

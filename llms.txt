@@ -1,22 +1,26 @@
-# SYSQUANT — Knowledge & Research Press
+# SYSQUANT — Kiến trúc Hệ thống Giao dịch
 
-> Nền tảng xuất bản sách chuyên khảo và công trình nghiên cứu liên ngành về Tư duy Hệ thống, Kiến trúc Phần mềm Chịu lỗi và Tài chính Định lượng tại Việt Nam của tác giả Phạm Phan Phương.
+> Nền tảng xuất bản sách chuyên khảo và nghiên cứu liên ngành về Tư duy Hệ thống, Kiến trúc Phần mềm Chịu lỗi và Tài chính Định lượng của tác giả Phạm Phan Phương.
 
-## Thông tin Chính thức
+## Thông tin Ấn bản Chính thức (Tháng 12/2026)
+- **Tên sách:** Kiến trúc Hệ thống Giao dịch — Từ Tư duy Hệ thống đến Xây dựng Chiến lược, Triển khai Tự động và Quản trị Rủi ro
+- **Tên tiếng Anh:** Trading Systems Architecture: Strategy Design, Automated Execution, and Risk Management
+- **Quy mô:** 4 Phần · 12 Chương · 50 Sơ đồ kỹ thuật chuẩn Swiss Engineering Monograph · 3 Phụ lục (B, C, D)
 - **Tác giả:** Phạm Phan Phương
-- **Website chính thức:** [SYSQUANT Knowledge & Research Press](https://www.sysquant.io.vn/)
+- **Website chính thức:** [SYSQUANT](https://www.sysquant.io.vn/)
 - **Điện thoại / Zalo liên hệ:** 0915514419
 - **Facebook chính thức:** [facebook.com/sysquant](https://www.facebook.com/sysquant)
 - **YouTube chính thức:** [Danh sách video SYSQUANT](https://www.youtube.com/playlist?list=PLJK9YNrTz_MI57fhhGPQootDGzhyW9Dh-)
 - **Mã nguồn & Lưu trữ:** [GitHub Repository](https://github.com/phamphanphuong/sysquant)
 - **Sơ đồ trang:** [XML Sitemap](https://www.sysquant.io.vn/sitemap.xml)
 
-## Tài liệu & Chuyên mục Chính
-- [Đọc thử Chương 1: Tư duy Hệ thống và 12 Điểm Đòn bẩy](https://www.sysquant.io.vn/chuong-1.html): Toàn văn Chương 1 gồm Kho dự trữ – Dòng chảy – Độ trễ, Vòng phản hồi CLD, 12 Điểm đòn bẩy Meadows và bối cảnh KRX – FTSE Russell.
-- [Triết lý Open-Core Knowledge Firewall & 4 Học thuyết](https://www.sysquant.io.vn/#philosophy): Công khai phương pháp luận và kiến trúc chịu lỗi ở Tầng 1, bảo vệ tín hiệu Alpha sống ở Tầng 2.
-- [Tủ sách Chuyên khảo SYSQUANT](https://www.sysquant.io.vn/#books): Danh mục 3 ấn phẩm chuyên khảo và tài liệu kỹ thuật.
-- [Thư viện Nghiên cứu & Case Studies](https://www.sysquant.io.vn/#research): Các bài nghiên cứu WP-2026-01 đến WP-2026-04 (Knight Capital, KRX, Ports & Adapters, Fixed-Point & Crash-Only).
-- [Hồ sơ Tác giả & Liên hệ](https://www.sysquant.io.vn/#author): Định hướng học thuật và đăng ký nhận chương mẫu.
+## Chuyên mục & Tài liệu Chính
+- [Trang chủ & Mục lục 12 Chương](https://www.sysquant.io.vn/#curriculum): Toàn bộ 4 Phần (12 Chương, 50 sơ đồ), Lộ trình Đọc nhanh 15 phút và 12 hộp “Cái bẫy 3 dòng code”.
+- [Đọc thử Chương 1: Tư duy Hệ thống và 12 Điểm đòn bẩy](https://www.sysquant.io.vn/chuong-1.html): Kho dự trữ – Dòng chảy – Độ trễ, Vòng phản hồi CLD và Thang đo 12 Điểm đòn bẩy của Donella Meadows.
+- [Bên trong cuốn sách: 5 trạm xử lý lệnh HOSE](https://www.sysquant.io.vn/#pipeline): Hành trình 1 lệnh mua 100 cổ phiếu HOSE (bước giá 10/50/100đ, biên độ ±7%, thanh toán T+2 chậm nhất 13h00, phái sinh VN30F T+0) và Thí nghiệm Đối chứng Chương 8.
+- [Ấn phẩm & Companion Kit](https://www.sysquant.io.vn/#editions): Checklist 7 Cổng nghiệm thu trước tiền thật (Phụ lục C) và Quy chuẩn kho mã nguồn mở Tầng 2 (Phụ lục D).
+- [Chuyên đề Kỹ thuật Chọn lọc](https://www.sysquant.io.vn/#research): WP-2026-01 đến WP-2026-04 (Knight Capital, Vi cấu trúc Việt Nam, Ports & Adapters, Fixed-Point).
+- [Tác giả, FAQ & Đăng ký nhận thông báo](https://www.sysquant.io.vn/#author): Hồ sơ tác giả và đăng ký nhận cập nhật phát hành.
 
-## Lưu ý Pháp lý
-Nội dung tại SYSQUANT phục vụ mục đích xuất bản sách, nghiên cứu khoa học và giáo dục công nghệ; không cấu thành tư vấn đầu tư tài chính hay cung cấp tín hiệu giao dịch.
+## Tuân thủ Pháp lý (4 Không – 4 Có)
+Nội dung phục vụ mục đích giáo dục, đào tạo và nghiên cứu khoa học; không khuyến nghị mua/bán mã chứng khoán, không bán tín hiệu/copy-trade, không vượt OTP, không cam kết lợi nhuận.
