@@ -17,10 +17,10 @@
       content: 'Kiến trúc Hệ thống Giao dịch (tác giả Phạm Phan Phương, thương hiệu SYSQUANT) gồm 4 Phần, 12 Chương, 50 sơ đồ kỹ thuật chuẩn Swiss Engineering Monograph và 3 Phụ lục (B, C, D), mốc dữ liệu tháng 12/2026.'
     },
     {
-      title: 'Tủ sách Chuyên khảo & Giá bán',
+      title: 'Tủ sách Chuyên khảo & Ấn phẩm đồng hành',
       url: 'index.html#editions',
-      keywords: ['sách', 'mua sách', 'giá', 'bìa cứng', 'ebook', 'đặt mua'],
-      content: 'Ấn bản chính thức Kiến trúc Hệ thống Giao dịch (12 chương, 50 sơ đồ): Bìa cứng 480.000₫, Ebook 240.000₫. Ngoài ra có chuyên đề 45 Phút Bốc hơi 460 Triệu Đô (150.000₫ Ebook) và Sổ tay Kiến trúc Giao dịch Xác định (360.000₫ bìa cứng).'
+      keywords: ['sách', 'mua sách', 'giá', 'bìa cứng', 'ebook', 'đặt mua', 'thâm nho', '100 truyện'],
+      content: 'Ấn bản chính thức Kiến trúc Hệ thống Giao dịch (12 chương, 50 sơ đồ): Bìa cứng 480.000₫, Ebook 240.000₫. Ấn phẩm phụ: 100 Truyện Thâm Nho (100 ngụ ngôn triết lý 3 lớp, góc nhìn người làm hệ thống — đăng ký nhận bản đọc thử 10 truyện tại trang chủ).'
     },
     {
       title: 'Chương 1: Tư duy Hệ thống và 12 Điểm đòn bẩy',

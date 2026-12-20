@@ -95,28 +95,17 @@ const CONTENT = {
         previewUrl: 'chuong-1.html'
       },
       {
-        id: 'knight-45min',
-        tag: 'Chuyên đề Rủi ro · 180 trang',
-        title: 'Giải phẫu Sự sụp đổ: 45 Phút Bốc hơi 460 Triệu Đô & Risk Hard-Blocks',
-        desc: 'Phân tích sự cố Knight Capital (2012) và thiết kế tầng kiểm soát rủi ro tiền giao dịch theo chuẩn SEC 15c3-5.',
-        printPrice: 290000,
-        ebookPrice: 150000,
-        coverImage: 'assets/book-knight-cover.webp',
-        coverAlt: 'Bìa sách Giải phẫu Sự sụp đổ: 45 Phút Bốc hơi 460 Triệu Đô',
-        coverW: 480,
-        coverH: 640
-      },
-      {
-        id: 'deterministic-arch',
-        tag: 'Sổ tay Kỹ thuật · 290 trang',
-        title: 'Kiến trúc Giao dịch Xác định & Hệ thống Thanh toán T+2 / T+0',
-        desc: 'Xây dựng Event Store bất biến, Time-Travel Debugging và vòng đối soát tự động (Reconciliation Loop).',
-        printPrice: 360000,
-        ebookPrice: 190000,
-        coverImage: 'assets/book-krx-cover.webp',
-        coverAlt: 'Bìa sách Kiến trúc Giao dịch Xác định',
-        coverW: 480,
-        coverH: 640
+        id: 'tham-nho-100',
+        tag: 'Ấn phẩm phụ · 100 truyện · Sách giấy & Ebook',
+        title: '100 Truyện Thâm Nho',
+        desc: 'Góc nhìn lạnh của người làm hệ thống trước những bài toán muôn thuở. 100 ngụ ngôn cổ kim cô đọng theo 3 lớp: Cốt truyện · Giải mã & Góc nhìn · Câu hỏi soi chiếu cho người đi làm, quản lý và các bậc làm cha mẹ.',
+        coverImage: 'assets/book-tham-nho-cover.webp',
+        coverAlt: 'Bìa sách 100 Truyện Thâm Nho — Phạm Phan Phương',
+        coverW: 720,
+        coverH: 1054,
+        waitlistOnly: true,
+        waitlistLabel: 'Đăng ký nhận bản đọc thử',
+        waitlistNote: 'Chưa công bố giá · Có bản đọc thử 10 truyện'
       }
     ],
     papers: [
@@ -327,28 +316,17 @@ const CONTENT = {
         previewUrl: 'chuong-1.html'
       },
       {
-        id: 'knight-45min',
-        tag: 'Risk Monograph · 180 pages',
-        title: '45 Minutes: $460M Evaporated & Risk Hard-Blocks',
-        desc: 'Anatomy of the 2012 Knight Capital disaster and pre-trade risk gate engineering under SEC 15c3-5.',
-        printPrice: 290000,
-        ebookPrice: 150000,
-        coverImage: 'assets/book-knight-cover.webp',
-        coverAlt: '45 Minutes Risk Hard-Blocks book cover',
-        coverW: 480,
-        coverH: 640
-      },
-      {
-        id: 'deterministic-arch',
-        tag: 'Technical Handbook · 290 pages',
-        title: 'Deterministic Trading Architecture & Settlement Systems',
-        desc: 'Immutable event stores, time-travel debugging, and automated reconciliation loops.',
-        printPrice: 360000,
-        ebookPrice: 190000,
-        coverImage: 'assets/book-krx-cover.webp',
-        coverAlt: 'Deterministic Trading Architecture book cover',
-        coverW: 480,
-        coverH: 640
+        id: 'tham-nho-100',
+        tag: 'Companion Book · 100 fables · Print & Ebook',
+        title: '100 Truyện Thâm Nho',
+        desc: 'A systems builder’s cool lens on timeless human traps. 100 concise fables structured in three layers: Story · Analysis & Perspective · Reflective Question for professionals, leaders, and parents.',
+        coverImage: 'assets/book-tham-nho-cover.webp',
+        coverAlt: '100 Truyện Thâm Nho book cover — Pham Phan Phuong',
+        coverW: 720,
+        coverH: 1054,
+        waitlistOnly: true,
+        waitlistLabel: 'Request 10-story sample',
+        waitlistNote: 'Price TBA · 10-story preview available'
       }
     ],
     papers: [
@@ -470,7 +448,7 @@ const I18N_EN = {
   sec_curriculum: 'Complete Outline: 4 Parts · 12 Chapters · 50 Technical Diagrams',
   sec_curriculum_desc: 'All 12 chapters and 3 appendices (B, C, D) are finalized with 12 “3-Line Code Trap” callouts and monochrome-safe Swiss diagrams.',
   sec_editions: 'Editions & Companion Kit',
-  sec_editions_desc: 'Preview Chapter 1 online now or reserve the print/ebook editions alongside two companion titles.',
+  sec_editions_desc: 'Preview Chapter 1 online now or reserve the flagship edition alongside companion titles.',
   kit_title: 'Free Companion Reference Kit',
   kit_desc: 'Inspect two core appendices directly from the latest manuscript: the 7 Production Readiness Gates and Tier-2 Open-Core guidelines.',
   btn_view_7gates: 'View 7 Gates Checklist',
@@ -505,9 +483,7 @@ const I18N_VI = {};
 const state = {
   lang: 'vi',
   bookEditions: {
-    'monograph-2027': 'print',
-    'knight-45min': 'ebook',
-    'deterministic-arch': 'print'
+    'monograph-2027': 'print'
   },
   cart: []
 };
@@ -663,6 +639,22 @@ function renderBooks() {
   if (!container) return;
   const data = activeData();
   container.innerHTML = data.books.map((book) => {
+    if (book.waitlistOnly) {
+      return `
+        <article class="edition-item">
+          <img class="edition-cover" src="${book.coverImage}" alt="${book.coverAlt}" width="${book.coverW}" height="${book.coverH}" loading="lazy" />
+          <div class="edition-info">
+            <div class="edition-meta">${book.tag}</div>
+            <h3>${book.title}</h3>
+            <p>${book.desc}</p>
+            <div class="edition-controls">
+              <a href="#author" class="btn btn-outline">${book.waitlistLabel}</a>
+              <span style="font-size: 0.84rem; color: var(--ink-muted);">${book.waitlistNote}</span>
+            </div>
+          </div>
+        </article>
+      `;
+    }
     const ed = state.bookEditions[book.id] || 'print';
     const previewLink = book.previewUrl
       ? `<a href="${book.previewUrl}" class="btn-text">${state.lang === 'en' ? 'Read Ch. 1 →' : 'Đọc thử Chương 1 →'}</a>`
