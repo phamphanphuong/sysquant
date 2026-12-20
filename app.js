@@ -99,15 +99,16 @@ const CONTENT = {
         tag: 'Ấn phẩm phụ · 100 truyện · Sách giấy & Ebook',
         title: '100 Truyện Thâm Nho',
         desc: 'Góc nhìn lạnh của người làm hệ thống trước những bài toán muôn thuở. 100 ngụ ngôn cổ kim cô đọng theo 3 lớp: Cốt truyện · Giải mã & Góc nhìn · Câu hỏi soi chiếu cho người đi làm, quản lý và các bậc làm cha mẹ.',
+        printPrice: 189000,
+        ebookPrice: 99000,
+        printLabel: 'Sách giấy',
+        ebookLabel: 'Ebook',
         coverImage: 'assets/book-tham-nho-cover.webp',
         coverAlt: 'Bìa sách 100 Truyện Thâm Nho — Phạm Phan Phương',
         coverW: 720,
         coverH: 1054,
-        waitlistOnly: true,
         previewUrl: 'assets/100-truyen-tham-nho-doc-thu.pdf',
-        previewLabel: 'Đọc thử 10 truyện (PDF)',
-        waitlistLabel: 'Đăng ký nhận bản đầy đủ →',
-        waitlistNote: 'Bản đọc thử miễn phí · Giá phát hành sẽ công bố sau'
+        previewLabel: 'Đọc thử 10 truyện (PDF) →'
       }
     ],
     papers: [
@@ -319,18 +320,19 @@ const CONTENT = {
       },
       {
         id: 'tham-nho-100',
-        tag: 'Companion Book · 100 fables · Print & Ebook',
+        tag: 'Companion Book · 100 fables · Paperback & Ebook',
         title: '100 Truyện Thâm Nho',
         desc: 'A systems builder’s cool lens on timeless human traps. 100 concise fables structured in three layers: Story · Analysis & Perspective · Reflective Question for professionals, leaders, and parents.',
+        printPrice: 189000,
+        ebookPrice: 99000,
+        printLabel: 'Paperback',
+        ebookLabel: 'Ebook',
         coverImage: 'assets/book-tham-nho-cover.webp',
         coverAlt: '100 Truyện Thâm Nho book cover — Pham Phan Phuong',
         coverW: 720,
         coverH: 1054,
-        waitlistOnly: true,
         previewUrl: 'assets/100-truyen-tham-nho-doc-thu.pdf',
-        previewLabel: 'Read 10-story sample (PDF)',
-        waitlistLabel: 'Notify me on launch →',
-        waitlistNote: 'Free sample · Launch price TBA'
+        previewLabel: 'Read 10-story sample (PDF) →'
       }
     ],
     papers: [
@@ -487,7 +489,8 @@ const I18N_VI = {};
 const state = {
   lang: 'vi',
   bookEditions: {
-    'monograph-2027': 'print'
+    'monograph-2027': 'print',
+    'tham-nho-100': 'ebook'
   },
   cart: []
 };
@@ -643,29 +646,11 @@ function renderBooks() {
   if (!container) return;
   const data = activeData();
   container.innerHTML = data.books.map((book) => {
-    if (book.waitlistOnly) {
-      const sampleBtn = book.previewUrl
-        ? `<a href="${book.previewUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">${book.previewLabel}</a>`
-        : '';
-      return `
-        <article class="edition-item">
-          <img class="edition-cover" src="${book.coverImage}" alt="${book.coverAlt}" width="${book.coverW}" height="${book.coverH}" loading="lazy" />
-          <div class="edition-info">
-            <div class="edition-meta">${book.tag}</div>
-            <h3>${book.title}</h3>
-            <p>${book.desc}</p>
-            <div class="edition-controls">
-              ${sampleBtn}
-              <a href="#author" class="btn-text">${book.waitlistLabel}</a>
-            </div>
-            <p style="font-size: 0.8rem; color: var(--ink-muted); margin: 10px 0 0;">${book.waitlistNote}</p>
-          </div>
-        </article>
-      `;
-    }
     const ed = state.bookEditions[book.id] || 'print';
+    const pLabel = book.printLabel || data.ui.printLabel;
+    const eLabel = book.ebookLabel || data.ui.ebookLabel;
     const previewLink = book.previewUrl
-      ? `<a href="${book.previewUrl}" class="btn-text">${state.lang === 'en' ? 'Read Ch. 1 →' : 'Đọc thử Chương 1 →'}</a>`
+      ? `<a href="${book.previewUrl}" ${book.previewUrl.endsWith('.pdf') ? 'target="_blank" rel="noopener noreferrer"' : ''} class="btn-text">${book.previewLabel || (state.lang === 'en' ? 'Read Ch. 1 →' : 'Đọc thử Chương 1 →')}</a>`
       : '';
     return `
       <article class="edition-item">
@@ -677,10 +662,10 @@ function renderBooks() {
           <div class="edition-controls">
             <div class="edition-selector" role="group" aria-label="${book.title}">
               <button type="button" class="ed-choice ${ed === 'print' ? 'is-selected' : ''}" data-book-ed="${book.id}:print">
-                ${data.ui.printLabel} · <span class="tabular">${formatVND(book.printPrice)}</span>
+                ${pLabel} · <span class="tabular">${formatVND(book.printPrice)}</span>
               </button>
               <button type="button" class="ed-choice ${ed === 'ebook' ? 'is-selected' : ''}" data-book-ed="${book.id}:ebook">
-                ${data.ui.ebookLabel} · <span class="tabular">${formatVND(book.ebookPrice)}</span>
+                ${eLabel} · <span class="tabular">${formatVND(book.ebookPrice)}</span>
               </button>
             </div>
             <button type="button" class="btn btn-primary" data-add-book="${book.id}">${data.ui.buyBtn}</button>
@@ -734,7 +719,7 @@ function addToCart(bookId) {
   if (!book) return;
   const edition = state.bookEditions[bookId] || 'print';
   const price = edition === 'print' ? book.printPrice : book.ebookPrice;
-  const editionLabel = edition === 'print' ? data.ui.printLabel : `${data.ui.ebookLabel} PDF/EPUB`;
+  const editionLabel = edition === 'print' ? (book.printLabel || data.ui.printLabel) : `${book.ebookLabel || data.ui.ebookLabel} PDF/EPUB`;
 
   const existing = state.cart.find((c) => c.id === bookId && c.edition === edition);
   if (existing) existing.qty += 1;

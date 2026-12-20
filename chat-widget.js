@@ -20,7 +20,7 @@
       title: 'Tủ sách Chuyên khảo & Ấn phẩm đồng hành',
       url: 'index.html#editions',
       keywords: ['sách', 'mua sách', 'giá', 'bìa cứng', 'ebook', 'đặt mua', 'thâm nho', '100 truyện'],
-      content: 'Ấn bản chính thức Kiến trúc Hệ thống Giao dịch (12 chương, 50 sơ đồ): Bìa cứng 480.000₫, Ebook 240.000₫. Ấn phẩm phụ: 100 Truyện Thâm Nho (100 ngụ ngôn triết lý 3 lớp, góc nhìn người làm hệ thống — đăng ký nhận bản đọc thử 10 truyện tại trang chủ).'
+      content: 'Ấn bản chính thức Kiến trúc Hệ thống Giao dịch (12 chương, 50 sơ đồ): Bìa cứng 480.000₫, Ebook 240.000₫. Ấn phẩm phụ: 100 Truyện Thâm Nho (100 ngụ ngôn triết lý 3 lớp): Sách giấy 189.000₫, Ebook 99.000₫ — có bản đọc thử miễn phí 10 truyện.'
     },
     {
       title: 'Chương 1: Tư duy Hệ thống và 12 Điểm đòn bẩy',
