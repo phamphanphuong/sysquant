@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đọc thử 10 Truyện — 100 Truyện Thâm Nho | Phạm Phan Phương</title>
+  <meta name="description" content="Đọc thử 10 truyện đầu tiên trong sách 100 Truyện Thâm Nho của tác giả Phạm Phan Phương: ngụ ngôn triết lý và góc nhìn lạnh của người làm hệ thống." />
+  <meta name="author" content="Phạm Phan Phương" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://www.sysquant.io.vn/tham-nho-doc-thu.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:title" content="Đọc thử 10 Truyện — 100 Truyện Thâm Nho" />
+  <meta property="og:description" content="Công cụ có thể đổi qua từng thập kỷ. Logic của lòng người và cái giá của lựa chọn thì gần như không đổi." />
+  <meta property="og:url" content="https://www.sysquant.io.vn/tham-nho-doc-thu.html" />
+  <meta property="og:image" content="https://www.sysquant.io.vn/assets/book-tham-nho-cover.webp" />
+  <link rel="icon" type="image/webp" href="assets/sysquant-logo.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    :root { --plum: #7a2e4d; --plum-soft: #faf3f6; }
+    body.theme-night { --plum: #e599b5; --plum-soft: rgba(122, 46, 77, 0.16); }
+    .inline-icon { width: 16px; height: 16px; flex-shrink: 0; }
+    .reader-toolbar .btn-text { white-space: nowrap; color: var(--plum); }
+    .progress-bar-wrap { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 60; background: transparent; }
+    .progress-bar-fill { height: 100%; width: 0%; background: var(--plum); transition: width 80ms linear; }
+    .reader-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 12px; height: auto; min-height: 62px; padding-block: 10px; }
+    .reader-controls { display: inline-flex; border: 1px solid var(--rule); background: var(--surface); flex-wrap: wrap; }
+    .reader-ctrl-btn { min-height: 36px; padding: 0 10px; border: none; background: transparent; font-size: 0.76rem; font-weight: 600; color: var(--ink-body); }
+    .reader-ctrl-btn + .reader-ctrl-btn { border-left: 1px solid var(--rule); }
+    .reader-ctrl-btn.is-active { background: var(--ink); color: #fff; }
+    .chapter-hero { padding-block: 36px 28px; border-bottom: 1px solid var(--rule); background: var(--surface); }
+    .chapter-part { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.08em; color: var(--plum); font-weight: 600; margin-bottom: 8px; }
+    .chapter-title { font-family: var(--font-serif); font-size: clamp(1.75rem, 2.5vw + 1rem, 2.65rem); line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 14px; color: var(--ink); }
+    .chapter-meta { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.82rem; color: var(--ink-muted); }
+    .reader-shell { display: grid; grid-template-columns: 1fr; gap: 32px; padding-block: 36px 72px; }
+    .toc-box { border: 1px solid var(--rule); background: var(--surface); padding: 18px; }
+    .toc-box h2 { font-family: var(--font-mono); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-muted); margin: 0 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--rule); }
+    .toc-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+    .toc-list a { font-size: 0.85rem; color: var(--ink-body); line-height: 1.45; display: block; padding: 4px 0; }
+    .toc-list a:hover { color: var(--plum); font-weight: 600; }
+    .book-prose { max-width: 68ch; font-size: 1.02rem; line-height: 1.76; color: var(--ink-body); }
+    .book-prose.size-lg { font-size: 1.14rem; }
+    .book-prose h2 { font-family: var(--font-serif); font-size: clamp(1.35rem, 1.4vw + 0.9rem, 1.72rem); color: var(--ink); margin: 40px 0 14px; padding-top: 22px; border-top: 1px solid var(--rule); line-height: 1.25; }
+    .book-prose h2:first-child { margin-top: 0; padding-top: 0; border-top: none; }
+    .book-prose h4 { font-family: var(--font-mono); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; color: var(--plum); margin: 18px 0 6px; }
+    .book-prose p { margin: 0 0 14px; }
+    .reflection-box { margin: 16px 0 8px; padding: 14px 18px; background: var(--plum-soft); border: 1px solid var(--rule); border-radius: var(--radius-xs); }
+    .reflection-label { display: block; font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--plum); font-weight: 600; margin-bottom: 6px; }
+    .reflection-box p { margin: 0; font-family: var(--font-serif); font-style: italic; font-size: 1.04rem; color: var(--ink); line-height: 1.56; }
+    .chapter-end-cta { margin-top: 48px; padding: 28px; border: 1px solid var(--rule-strong); background: var(--surface); }
+    .chapter-end-cta h3 { font-family: var(--font-serif); font-size: 1.35rem; margin: 0 0 10px; color: var(--ink); }
+
+    body.theme-night { background: #0b1220; color: #e2e8f0; }
+    body.theme-night .site-header, body.theme-night .chapter-hero, body.theme-night .toc-box, body.theme-night .chapter-end-cta, body.theme-night .reader-controls { background: #111827; border-color: rgba(255,255,255,0.14); color: #e2e8f0; }
+    body.theme-night .chapter-title, body.theme-night .book-prose h2, body.theme-night .chapter-end-cta h3, body.theme-night .reflection-box p { color: #ffffff; }
+    body.theme-night .book-prose, body.theme-night .toc-list a, body.theme-night .reader-ctrl-btn { color: #cbd5e1; }
+    body.theme-night .reader-ctrl-btn.is-active { background: #f8fafc; color: #0b1120; }
+
+    /* Ebook Flipbook Reader */
+    .ebook-stage[hidden], .reader-shell[hidden] { display: none; }
+    .ebook-stage { padding-block: 24px 64px; }
+    .ebook-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    .ebook-nav-group { display: inline-flex; align-items: center; gap: 8px; }
+    .ebook-page-indicator { font-size: 0.84rem; font-weight: 600; color: var(--ink-muted); font-variant-numeric: tabular-nums; padding-inline: 6px; }
+    .ebook-viewport { perspective: 1600px; }
+    .ebook-spread { display: grid; grid-template-columns: 1fr; border: 1px solid var(--rule-strong); background: var(--surface); box-shadow: 0 18px 42px -12px rgba(11, 18, 32, 0.18); min-height: 64vh; }
+    .ebook-spread.is-flipping-next { animation: tnFlipNext 260ms var(--ease); }
+    .ebook-spread.is-flipping-prev { animation: tnFlipPrev 260ms var(--ease); }
+    .ebook-page { min-width: 0; padding: 24px 22px 32px; position: relative; display: flex; flex-direction: column; justify-content: space-between; background: var(--surface); overflow-x: hidden; }
+    .ebook-page-right { display: none; }
+    .ebook-page-head { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-muted); padding-bottom: 10px; margin-bottom: 14px; border-bottom: 1px solid var(--rule); display: flex; justify-content: space-between; gap: 8px; }
+    .ebook-page-body { flex: 1; min-width: 0; font-size: 0.96rem; line-height: 1.72; color: var(--ink-body); }
+    .ebook-page-body.size-lg { font-size: 1.08rem; }
+    .ebook-page-body h2 { font-family: var(--font-serif); font-size: 1.32rem; color: var(--ink); margin: 0 0 12px; line-height: 1.28; }
+    .ebook-page-body h4 { font-family: var(--font-mono); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--plum); margin: 14px 0 4px; }
+    .ebook-page-body p { margin: 0 0 12px; }
+    .ebook-page-body img { max-height: 360px; width: auto; max-width: 100%; margin: 12px auto 0; object-fit: contain; border-radius: 2px; box-shadow: 0 12px 28px -10px rgba(15, 23, 42, 0.25); }
+    .ebook-page-foot { margin-top: 16px; padding-top: 10px; border-top: 1px solid var(--surface-subtle); font-size: 0.76rem; color: var(--ink-muted); font-variant-numeric: tabular-nums; display: flex; justify-content: space-between; }
+    .ebook-bottom-nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-top: 16px; }
+    .ebook-toc-select { min-height: 40px; padding: 0 10px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); font-size: 0.84rem; max-width: 280px; }
+    body.theme-night .ebook-spread, body.theme-night .ebook-page { background: #111827; border-color: rgba(255,255,255,0.16); }
+    body.theme-night .ebook-page-body { color: #cbd5e1; }
+    body.theme-night .ebook-page-body h2 { color: #ffffff; }
+    body.theme-night .ebook-toc-select { background: #111827; color: #e2e8f0; border-color: rgba(255,255,255,0.2); }
+    @keyframes tnFlipNext { 0% { opacity: 0.7; transform: rotateY(-6deg) scale(0.99); } 100% { opacity: 1; transform: rotateY(0deg) scale(1); } }
+    @keyframes tnFlipPrev { 0% { opacity: 0.7; transform: rotateY(6deg) scale(0.99); } 100% { opacity: 1; transform: rotateY(0deg) scale(1); } }
+    @media (min-width: 900px) {
+      .ebook-spread { grid-template-columns: 1fr 1fr; }
+      .ebook-page { padding: 32px 36px 28px; min-height: 620px; }
+      .ebook-page-left { border-right: 1px solid var(--rule); box-shadow: inset -18px 0 28px -22px rgba(11, 18, 32, 0.22); }
+      .ebook-page-right { display: flex; box-shadow: inset 18px 0 28px -22px rgba(11, 18, 32, 0.16); }
+    }
+    @media (min-width: 1024px) {
+      .reader-shell { grid-template-columns: 280px 1fr; gap: 48px; align-items: start; }
+      .toc-box { position: sticky; top: 88px; }
+    }
+    @media print {
+      .site-header, .progress-bar-wrap, .toc-box, .ebook-stage, .chapter-end-cta, .sq-chat-root { display: none !important; }
+      .reader-shell { display: block !important; padding: 0 !important; }
+      .book-prose { max-width: 100% !important; font-size: 11pt !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar-wrap" aria-hidden="true"><div class="progress-bar-fill" id="reading-progress"></div></div>
+
+  <header class="site-header">
+    <div class="container nav-inner reader-toolbar">
+      <a href="index.html#editions" class="btn-text" style="gap: 6px;">
+        <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
+        Trang chủ SYSQUANT
+      </a>
+
+      <div class="reader-controls" role="group" aria-label="Tùy chỉnh chế độ đọc">
+        <button type="button" class="reader-ctrl-btn is-active" id="mode-ebook">Lật trang Ebook</button>
+        <button type="button" class="reader-ctrl-btn" id="mode-scroll">Đọc cuộn</button>
+        <button type="button" class="reader-ctrl-btn" id="font-lg">Chữ lớn</button>
+        <button type="button" class="reader-ctrl-btn" id="theme-toggle">Nền tối</button>
+        <a class="reader-ctrl-btn" href="assets/100-truyen-tham-nho-doc-thu.pdf" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;">Tải PDF</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="chapter-hero">
+    <div class="container">
+      <div class="chapter-part">CHƯƠNG I · BẢN ĐỌC THỬ CHÍNH THỨC (10 / 100 TRUYỆN)</div>
+      <h1 class="chapter-title">100 Truyện Thâm Nho</h1>
+      <div class="chapter-meta">
+        <span>Tác giả: Phạm Phan Phương</span>
+        <span>·</span>
+        <span>Góc nhìn lạnh của người làm hệ thống trước những bài toán muôn thuở</span>
+        <span>·</span>
+        <span>Ebook 99.000₫ · Sách giấy 189.000₫</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="container ebook-stage" id="ebook-stage" aria-label="Trình đọc sách lật trang">
+    <div class="ebook-bar">
+      <select class="ebook-toc-select" id="ebook-toc-jump" aria-label="Chuyển nhanh tới truyện"></select>
+      <div class="ebook-nav-group">
+        <button type="button" class="btn btn-outline" id="ebook-prev" style="min-height:40px;padding:0 14px;" aria-label="Trang trước">← Trang trước</button>
+        <span class="ebook-page-indicator" id="ebook-indicator">Trang 1 / 1</span>
+        <button type="button" class="btn btn-primary" id="ebook-next" style="min-height:40px;padding:0 14px;" aria-label="Trang sau">Trang sau →</button>
+      </div>
+    </div>
+
+    <div class="ebook-viewport" id="ebook-viewport">
+      <div class="ebook-spread" id="ebook-spread">
+        <article class="ebook-page ebook-page-left" id="ebook-page-left"></article>
+        <article class="ebook-page ebook-page-right" id="ebook-page-right"></article>
+      </div>
+    </div>
+
+    <div class="ebook-bottom-nav">
+      <span style="font-size:0.8rem;color:var(--ink-muted);">Mẹo: Dùng phím mũi tên ← / → hoặc vuốt ngang trên điện thoại để lật trang.</span>
+      <a href="index.html#editions" class="btn-text">Đặt trọn bộ 100 Truyện (99k / 189k) →</a>
+    </div>
+  </section>
+
+  <main class="container reader-shell" id="scroll-stage" hidden>
+    <aside class="toc-box" aria-label="Mục lục đọc thử 10 truyện">
+      <h2>Mục lục đọc thử</h2>
+      <ul class="toc-list" id="toc-list">
+        <li><a href="#preface">Lời tựa &amp; Cách đọc</a></li>
+        <li><a href="#truyen-01">Truyện 01: Đẽo cày giữa đường</a></li>
+        <li><a href="#truyen-02">Truyện 02: Thầy bói xem voi</a></li>
+        <li><a href="#truyen-03">Truyện 03: Mất rìu nghi hàng xóm</a></li>
+        <li><a href="#truyen-04">Truyện 04: Ôm cây đợi thỏ</a></li>
+        <li><a href="#truyen-05">Truyện 05: Vẽ rắn thêm chân</a></li>
+        <li><a href="#truyen-06">Truyện 06: Tự tương mâu thuẫn (Mâu và Thuẫn)</a></li>
+        <li><a href="#truyen-07">Truyện 07: Đếm cua trong lỗ</a></li>
+        <li><a href="#truyen-08">Truyện 08: Chữa bệnh nhầm chỗ</a></li>
+        <li><a href="#truyen-09">Truyện 09: Thả hổ về rừng</a></li>
+        <li><a href="#truyen-10">Truyện 10: Cõng rắn cắn gà nhà</a></li>
+      </ul>
+    </aside>
+
+    <article class="book-prose" id="book-prose">
+      <figure style="margin: 0 0 24px; text-align: center;">
+        <img src="assets/book-tham-nho-cover.webp" alt="Bìa sách 100 Truyện Thâm Nho — Phạm Phan Phương" style="max-width: 280px; margin: 0 auto;" />
+        <figcaption style="font-size: 0.82rem; color: var(--ink-muted); margin-top: 10px;">“Công cụ có thể đổi qua từng thập kỷ. Logic của lòng người và cái giá của lựa chọn thì gần như không đổi.”</figcaption>
+      </figure>
+
+      <h2 id="preface">Lời tựa &amp; Cách đọc</h2>
+      <p>Chúng ta đang sống trong một thời đại kỳ lạ: chỉ cần ba giây gõ một câu hỏi, trí tuệ nhân tạo có thể trả về hàng chục phương án tối ưu, lập kế hoạch kinh doanh lẫn thực đơn nuôi con. Khi câu trả lời trở nên rẻ và nhanh chưa từng có, thứ trở nên đắt giá nhất lại là khả năng dừng lại để hỏi: mình có đang giải đúng bài toán không?</p>
+      <p>Ngụ ngôn cổ kim tồn tại qua hàng nghìn năm không phải để dạy những điều cao siêu, mà để vạch trần những cái bẫy rất quen thuộc của lòng người: sự vội vã muốn đi đường tắt, nỗi sợ bị bỏ lại phía sau, thói quen phán xét người khác và ảo tưởng rằng công cụ mới sẽ tự động thay thế được bản lĩnh gốc rễ.</p>
+      <p>100 câu chuyện trong cuốn sách này được chắt lọc và cấu trúc lại cho người đi làm, người quản lý và các bậc làm cha mẹ. Mỗi truyện gồm ba lớp: Cốt truyện cô đọng để giữ nguyên sự sắc bén của ngụ ngôn; Giải mã &amp; Góc nhìn để đặt câu chuyện vào bối cảnh quản trị, công nghệ và gia đình hôm nay; và một Câu hỏi soi chiếu để bạn tự đối thoại với chính mình.</p>
+      <p>Xin đừng đọc một lèo hết cả trăm trang như đọc tin tức. Hãy xem cuốn sách này như một ấm trà sớm: mỗi ngày chỉ mở một truyện, đọc chậm trong hai phút, thử soi nó vào một quyết định đang treo trước mặt hoặc một cuộc trò chuyện tối nay với con, rồi gấp sách lại. Trí tuệ không nằm ở số trang bạn lướt qua, mà ở khoảnh khắc bạn kịp khựng lại trước khi mắc một sai lầm cũ.</p>
+
+      <h2 id="truyen-01">Truyện 01: Đẽo cày giữa đường</h2>
+      <h4>1. Cốt truyện</h4>
+      <p>Một người thợ mộc có khối gỗ lim quý, mang ra ngồi ngay vệ đường lớn để đẽo cày đem bán. Người thứ nhất đi qua chê lưỡi cày hơi to, cày đất cứng sẽ nặng sức. Anh ta gật gù đẽo bớt. Người thứ hai ghé nhìn lại bảo thân cày quá ngắn, khó lắp vào ách trâu. Anh ta lại gọt thêm. Kẻ thứ ba đi ngang phán cày này không hợp ruộng trũng vùng dưới. Cứ thế, hễ ai góp ý gì, người thợ cũng lập tức sửa theo vì sợ mất khách. Đến chiều tối, khúc gỗ lim chẳng thành hình cái cày nào mà chỉ còn là đống dăm bào vụn nát.</p>
+      <h4>2. Giải mã &amp; Góc nhìn</h4>
+      <p>Người thợ mộc thua vì anh ta mang bản thiết kế ra đặt giữa ngã ba đường rồi coi mọi người qua lại đều là giám đốc sản phẩm. Thời đại số còn ồn hơn ngã ba làng xưa gấp bội: chỉ cần lướt mạng mười phút là có hàng trăm lời khuyên về chiến lược công ty, cách học AI hay phương pháp dạy con. Khi cái gì cũng muốn thử theo số đông, thứ đầu tiên bạn gọt mất chính là bản sắc và trục năng lực của mình.</p>
+      <div class="reflection-box">
+        <span class="reflection-label">3. Câu hỏi soi chiếu</span>
+        <p>Nếu hôm nay buộc phải xóa sạch mọi lời khuyên từ bên ngoài, bản thiết kế gốc của bạn còn lại gì?</p>
+      </div>
+      <h2 id="truyen-02">Truyện 02: Thầy bói xem voi</h2>
+      <h4>1. Cốt truyện</h4>
+      <p>Năm ông thầy bói mù rủ nhau đi xem hình thù con voi ra sao. Mỗi người tiến đến sờ một bộ phận rồi quả quyết mình đã hiểu trọn vẹn con vật khổng lồ ấy. Ông sờ trúng vòi bảo con voi giống con đỉa khổng lồ. Ông ôm lấy chân khẳng định nó y hệt cái cột đình. Ông chạm vào tai cãi lại rằng voi chẳng khác gì cái quạt thóc. Ông sờ trúng đuôi lại khăng khăng nó giống cái chổi sể cùn. Chẳng ai chịu nhường ai, cả năm người lao vào cãi vã ầm ĩ vì ai cũng có bằng chứng thực tế từ chính đôi tay mình.</p>
+      <h4>2. Giải mã &amp; Góc nhìn</h4>
+      <p>Điều hài hước nhất ở năm ông thầy bói là không ai nói dối cả: cái vòi đúng là giống con đỉa, cái chân đúng là giống cột đình. Họ chỉ sai khi lấy một mảnh dữ liệu sờ được để đóng đinh cho cả con voi. Thời AI cũng thế: người chỉ thấy rủi ro thì đòi cấm tiệt màn hình, kẻ mới dùng thử vài câu lệnh hay đã tưởng công nghệ giải quyết được mọi vấn đề giáo dục. Dữ liệu cục bộ càng rõ nét, cái bẫy tự tin càng sâu.</p>
+      <div class="reflection-box">
+        <span class="reflection-label">3. Câu hỏi soi chiếu</span>
+        <p>Lần gần nhất bạn khẳng định chắc nịch về một người hay một xu hướng mới, bạn đã chạm được bao nhiêu phần trăm con voi?</p>
+      </div>
+      <h2 id="truyen-03">Truyện 03: Mất rìu nghi hàng xóm</h2>
+      <h4>1. Cốt truyện</h4>
+      <p>Một người đàn ông bị mất chiếc rìu đốn củi. Lục tìm khắp sân không thấy, ông lập tức nghi ngờ cậu con trai nhà hàng xóm đã lấy trộm. Từ giây phút ấy, ông quan sát cậu bé không rời mắt. Ông thấy dáng đi của cậu lấm lét y hệt kẻ gian, ánh mắt nhìn ngang liếc dọc đầy giấu giếm, đến cả giọng nói cũng ngập ngừng như đang chối tội. Vài hôm sau, khi dọn lại đống củi khô ở góc vườn, người đàn ông bỗng thấy chiếc rìu của mình nằm nguyên dưới lớp lá mục. Hôm sau gặp lại cậu bé hàng xóm, ông nhìn kiểu gì cũng thấy dáng đi và ánh mắt cậu vô cùng ngay thẳng, hiền lành.</p>
+      <h4>2. Giải mã &amp; Góc nhìn</h4>
+      <p>Cây rìu nằm nguyên dưới lớp lá mục, chỉ có ánh mắt của người chủ là tự động biến cậu bé hàng xóm thành kẻ trộm trong suốt mấy ngày. Một khi đã dán nhãn sẵn trong đầu, não bộ sẽ siêng năng đi tìm bằng chứng buộc tội và lờ đi mọi sự thật trái chiều. Trong công ty lẫn trong nhà, khi bạn đã mặc định nhân viên &quot;thiếu trách nhiệm&quot; hay con mình &quot;lười biếng&quot;, mọi cử động của họ đều vô tình khớp với bản án bạn đã tuyên trước.</p>
+      <div class="reflection-box">
+        <span class="reflection-label">3. Câu hỏi soi chiếu</span>
+        <p>Có ai quanh bạn đang phải gánh một &quot;bản án mất rìu&quot; mà bạn chưa từng kiểm chứng lại?</p>
+      </div>
+      <h2 id="truyen-04">Truyện 04: Ôm cây đợi thỏ</h2>
+      <h4>1. Cốt truyện</h4>
+      <p>Một người nông dân nước Tống đang cày ruộng thì thấy một con thỏ rừng hoảng loạn chạy vụt qua, tông thẳng đầu vào gốc cây lớn giữa bờ ruộng và chết ngay tại chỗ. Nhặt được con thỏ béo mà chẳng tốn chút công sức, anh ta vui mừng mang về đánh chén. Từ hôm sau, người nông dân bỏ hẳn cày cuốc, ngày nào cũng ra ngồi cạnh gốc cây ấy để chờ con thỏ khác tiếp tục lao đầu vào. Mùa vụ trôi qua, ruộng đồng bỏ hoang cỏ mọc um tùm, thỏ thì chẳng thấy đâu còn anh ta trở thành trò cười cho cả vùng.</p>
+      <h4>2. Giải mã &amp; Góc nhìn</h4>
+      <p>Một con thỏ đâm đầu vào gốc cây là món quà ngẫu nhiên của xác suất; ngồi ôm gốc cây cả đời để chờ con thứ hai lại là một mô hình kinh doanh thảm họa. Rất nhiều người thắng lớn nhờ một cơn sốt thị trường hay một công cụ mới nổi, rồi nhầm tưởng đó là năng lực cốt lõi của mình. Khi thủy triều rút và công cụ đổi chủ, kẻ bỏ cày chạy theo thỏ thường là người đói đầu tiên.</p>
+      <div class="reflection-box">
+        <span class="reflection-label">3. Câu hỏi soi chiếu</span>
+        <p>Thành quả lớn nhất năm qua của bạn đến từ chiếc cày bạn tự rèn, hay từ một con thỏ tình cờ chạy ngang?</p>
+      </div>
+      <h2 id="truyen-05">Truyện 05: Vẽ rắn thêm chân</h2>
+      <h4>1. Cốt truyện</h4>
+      <p>Một nhà quý tộc ở nước Sở ban cho đám gia nhân một bình rượu ngon. Rượu chỉ đủ cho một người uống say, cả nhóm bèn bày ra cuộc thi: ai vẽ xong con rắn trên đất nhanh nhất sẽ được uống trọn bình rượu. Một người vẽ thoăn thoắt chỉ chốc lát đã hoàn thành. Thấy mọi người xung quanh vẫn còn loay hoay chưa xong, anh ta đắc ý cầm que vẽ thêm bốn cái chân cho con rắn để khoe tài nhanh tay. Đúng lúc ấy, người vẽ xong thứ hai giật lấy bình rượu và nói thẳng: &quot;Rắn vốn không có chân, anh vẽ thêm chân thì đó đâu còn là con rắn nữa.&quot;</p>
+      <h4>2. Giải mã &amp; Góc nhìn</h4>
+      <p>Anh chàng vẽ nhanh nhất vẫn thua trắng tay chỉ vì muốn chứng tỏ mình còn dư sức vẽ thêm bốn cái chân cho con rắn. Trong làm sản phẩm, tính năng thừa thường giết chết trải nghiệm cốt lõi. Trong nuôi dạy con, sự &quot;nhiệt tình&quot; quá mức của người lớn cũng giống hệt nét mực thừa ấy: con đã tự làm xong việc của mình, nhưng cha mẹ vẫn phải nhảy vào sửa cho vừa mắt, vô tình tước luôn quyền sở hữu thành quả của trẻ.</p>
+      <div class="reflection-box">
+        <span class="reflection-label">3. Câu hỏi soi chiếu</span>
+        <p>Lần cuối bạn nhảy vào sửa việc giúp nhân viên hay giúp con, là vì việc đó hỏng thật hay vì cái tôi của bạn chưa chịu dừng tay?</p>
+      </div>
+      <h2 id="truyen-06">Truyện 06: Tự tương mâu thuẫn (Mâu và Thuẫn)</h2>
+      <h4>1. Cốt truyện</h4>
+      <p>Ở nước Sở có một người bán vũ khí vừa giơ chiếc khiên lên vừa khoe với đám đông: &quot;Chiếc khiên này của tôi cứng chắc vô song, không có mũi giáo nào trên đời đâm thủng được.&quot; Vừa dứt lời, anh ta lại rút thanh giáo bên cạnh lên và rao tiếp: &quot;Còn ngọn giáo này của tôi sắc bén tuyệt đỉnh, bất kỳ chiếc khiên nào trên thế gian cũng đều bị nó đâm xuyên.&quot; Một người đứng xem bình thản hỏi lại: &quot;Vậy nếu lấy chính ngọn giáo của anh đâm vào chiếc khiên của anh thì chuyện gì sẽ xảy ra?&quot; Người bán vũ khí cứng họng, không thốt nổi một lời.</p>
+      <h4>2. Giải mã &amp; Góc nhìn</h4>
+      <p>Chàng bán vũ khí thua ngay tại sạp hàng vì muốn bán cả hai thứ tuyệt đối đối nghịch nhau trong cùng một lời rao. Rất nhiều hệ thống gia đình và doanh nghiệp cũng đang vận hành theo kiểu &quot;mâu và thuẫn&quot; như vậy: miệng khuyến khích phản biện nhưng thái độ lại trừng phạt người nói trái ý; vừa cấm con đụng vào điện thoại vừa dán mắt vào màn hình suốt bữa cơm. Trẻ con không học từ quy định bạn treo trên tường, chúng sao chép đúng những gì bạn làm khi tưởng không ai để ý.</p>
+      <div class="reflection-box">
+        <span class="reflection-label">3. Câu hỏi soi chiếu</span>
+        <p>Trong những quy tắc bạn đang áp đặt cho người khác, có quy tắc nào chính bạn đang phá vỡ mỗi ngày?</p>
+      </div>
+      <h2 id="truyen-07">Truyện 07: Đếm cua trong lỗ</h2>
+      <h4>1. Cốt truyện</h4>
+      <p>Hai vợ chồng nhà nọ bắt được một con cua đồng dưới ruộng. Đem cua về đặt trong chiếc giỏ tre, người vợ hào hứng bàn tính: &quot;Con cua này đem bán chắc được vài đồng, ta mua lấy mấy quả trứng gà về ấp. Trứng nở thành gà, gà lớn lại đẻ thêm trứng, chẳng mấy chốc ta sẽ có cả đàn gà đầy sân.&quot; Người chồng nghe vậy liền tiếp lời: &quot;Bán đàn gà đi ta tậu một con lợn giống, nuôi lớn rồi bán lợn tậu trâu cày ruộng, đời mình từ nay hết khổ.&quot; Mải mê tranh luận xem sau này xây nhà hướng nào, cả hai không hay biết con cua đã bò thoát ra khỏi giỏ từ lúc nào.</p>
+      <h4>2. Giải mã &amp; Góc nhìn</h4>
+      <p>Con cua thoát mất ngay lúc người giữ giỏ đang bận đếm đàn bò trong tưởng tượng. Lập kế hoạch dài hạn là cần thiết, nhưng say sưa tính trước phần thưởng khi biến số đầu vào còn chưa kịp khóa chặt là căn bệnh rất dễ lây. Đáng ngại nhất là khi người lớn vẽ sẵn cả bản đồ du học, nghề nghiệp tương lai cho đứa trẻ lên mười, nhưng lại bỏ qua kỷ luật đọc sách và giờ đi ngủ ngay tối hôm nay.</p>
+      <div class="reflection-box">
+        <span class="reflection-label">3. Câu hỏi soi chiếu</span>
+        <p>Cái giỏ hiện tại của bạn đang thực sự có bao nhiêu con cua?</p>
+      </div>
+      <h2 id="truyen-08">Truyện 08: Chữa bệnh nhầm chỗ</h2>
+      <h4>1. Cốt truyện</h4>
+      <p>Một người lính bị mũi tên bắn trúng bả vai, cán tên gãy gập nhưng đầu mũi tên sắt vẫn cắm sâu trong thịt. Đau đớn dữ dội, anh ta vội tìm đến một thầy thuốc tự xưng là danh y. Thầy thuốc xem qua rồi lấy cưa sắc cắt phăng phần cán gỗ thò ra ngoài da, sau đó bôi thuốc cầm máu lên miệng vết thương và tuyên bố đã chữa xong. Người lính ngạc nhiên hỏi: &quot;Thế còn đầu mũi tên nằm sâu bên trong thì sao?&quot; Thầy thuốc thản nhiên đáp: &quot;Đó là việc của thầy thuốc nội khoa, phần của tôi ngoài da đến đây là hoàn tất.&quot;</p>
+      <h4>2. Giải mã &amp; Góc nhìn</h4>
+      <p>Cưa phăng đoạn cán tên thò ra ngoài giúp vết thương trông sạch sẽ tức thì, chỉ có điều đầu mũi tên sắt vẫn nằm nguyên trong thịt. Rất nhiều quyết định quản trị và dạy con hiện nay cũng chuộng kiểu &quot;cưa cán tên&quot; cho nhanh: nhân viên chán việc thì tăng phạt chấm công, con sa sút thì tịch thu điện thoại rồi thuê thêm hai gia sư. Vấn đề trông có vẻ yên ắng trên bề mặt, trong khi vết thương thật bên dưới vẫn âm thầm mưng mủ.</p>
+      <div class="reflection-box">
+        <span class="reflection-label">3. Câu hỏi soi chiếu</span>
+        <p>Giải pháp bạn vừa chọn đang rút đầu mũi tên ra, hay chỉ giúp bạn đỡ chướng mắt trong vài ngày?</p>
+      </div>
+      <h2 id="truyen-09">Truyện 09: Thả hổ về rừng</h2>
+      <h4>1. Cốt truyện</h4>
+      <p>Một người thợ săn bắt được một con hổ con lạc mẹ trong hang sâu. Thấy con vật nhỏ bé, bộ lông mềm mại lại kêu rên yếu ớt, anh ta động lòng thương mang về nuôi như thú cưng trong nhà. Hổ con lớn lên từng ngày bằng thịt tươi và sự nuông chiều của chủ. Nhiều người hàng xóm khuyên nên đưa nó vào cũi sắt chắc chắn, người thợ săn đều gạt đi vì tin rằng mình đã nuôi nó từ nhỏ nên nó sẽ mãi hiền lành. Một đêm nọ, khi bản năng săn mồi trỗi dậy sau cơn đói, con hổ trưởng thành đã quay lại tấn công chính người nuôi dưỡng mình.</p>
+      <h4>2. Giải mã &amp; Góc nhìn</h4>
+      <p>Con hổ không hề phản bội ân nhân; nó chỉ lớn lên đúng theo bản năng mà người nuôi đã cố tình làm ngơ lúc nó còn bé xíu. Mọi rắc rối lớn trong tổ chức hay gia đình đều từng có giai đoạn &quot;hổ con&quot; rất dễ thương và vô hại: một lần thỏa hiệp kỷ luật, một thói quen trì hoãn được bỏ qua vì thấy &quot;chưa đáng kể&quot;, hay việc cho trẻ lướt thuật toán giải trí để người lớn rảnh tay. Nuôi thói quen xấu bằng sự dễ dãi, đến lúc nó trưởng thành thì đừng trách sao mình không cản nổi.</p>
+      <div class="reflection-box">
+        <span class="reflection-label">3. Câu hỏi soi chiếu</span>
+        <p>Có &quot;chú hổ con&quot; nào bạn đang tặc lưỡi cho qua hôm nay chỉ vì hiện tại nó vẫn còn nằm gọn trong lòng bàn tay?</p>
+      </div>
+      <h2 id="truyen-10">Truyện 10: Cõng rắn cắn gà nhà</h2>
+      <h4>1. Cốt truyện</h4>
+      <p>Mùa đông giá rét, một người nông dân đi ngang bờ ruộng thấy một con rắn độc nằm cứng đờ vì cóng lạnh. Động lòng trắc ẩn, ông nhặt con rắn lên, ủ vào trong vạt áo ấm trước ngực mình để sưởi ấm cho nó. Hơi ấm cơ thể người dần đánh thức con rắn sau cơn tê cóng. Vừa tỉnh lại và lấy lại sức lực, bản năng tự vệ và săn mồi trỗi dậy, con rắn lập tức ngóc đầu cắn một nhát chí mạng vào đúng ngực người nông dân vừa cứu sống nó.</p>
+      <h4>2. Giải mã &amp; Góc nhìn</h4>
+      <p>Lòng tốt không đi kèm ranh giới an toàn thường tự đào hố chôn mình. Trong đời sống số, không ít người lớn đang vô tình &quot;ủ rắn vào ngực áo&quot; khi đưa chiếc điện thoại kết nối mạng không giới hạn vào phòng riêng của con như một phần thưởng hoặc công cụ giữ trật tự. Các thuật toán gây nghiện được thiết kế bởi những bộ óc hàng đầu thế giới; đặt chúng vào tay một đứa trẻ chưa đủ sức đề kháng mà không có hàng rào bảo vệ cũng chẳng khác nào trông chờ con rắn tự biết đường tri ân.</p>
+      <div class="reflection-box">
+        <span class="reflection-label">3. Câu hỏi soi chiếu</span>
+        <p>Bạn đang nắm quyền điều khiển công cụ trong nhà, hay đang giao phó sự chú ý của cả gia đình cho thuật toán dẫn dắt?</p>
+      </div>
+
+      <aside class="chapter-end-cta">
+        <h3>Bạn vừa đọc hết 10 / 100 truyện</h3>
+        <p style="margin-bottom: 18px;">Đặt trước bản đầy đủ <strong>100 Truyện Thâm Nho</strong> để sở hữu trọn bộ 100 ngụ ngôn 3 lớp kèm minh họa: <strong>Ebook 99.000₫</strong> hoặc <strong>Sách giấy 189.000₫</strong>.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+          <a href="index.html#editions" class="btn btn-primary">Đặt trước trọn bộ 100 Truyện</a>
+          <a href="assets/100-truyen-tham-nho-doc-thu.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Tải bản đọc thử PDF</a>
+        </div>
+      </aside>
+    </article>
+  </main>
+
+  <script>
+    const prose = document.getElementById('book-prose');
+    const scrollStage = document.getElementById('scroll-stage');
+    const ebookStage = document.getElementById('ebook-stage');
+    const modeEbookBtn = document.getElementById('mode-ebook');
+    const modeScrollBtn = document.getElementById('mode-scroll');
+    const fontLgBtn = document.getElementById('font-lg');
+    const themeBtn = document.getElementById('theme-toggle');
+    const progress = document.getElementById('reading-progress');
+
+    if (localStorage.getItem('sq_theme') === 'dark') {
+      document.body.classList.add('theme-night');
+      themeBtn.classList.add('is-active');
+    }
+
+    themeBtn.addEventListener('click', () => {
+      const isNight = document.body.classList.toggle('theme-night');
+      themeBtn.classList.toggle('is-active', isNight);
+      localStorage.setItem('sq_theme', isNight ? 'dark' : 'light');
+    });
+
+    // Build clean pages: Cover (0), Preface (1), then 1 story per page!
+    const pages = [];
+    const sectionToPage = {};
+    const children = Array.from(prose.children).filter((el) => !el.classList.contains('chapter-end-cta'));
+    let currentNodes = [];
+
+    function pushPage() {
+      if (currentNodes.length === 0) return;
+      pages.push(currentNodes.map((n) => n.outerHTML).join(''));
+      currentNodes = [];
+    }
+
+    children.forEach((el) => {
+      if (el.tagName === 'H2' && currentNodes.length > 0) {
+        pushPage();
+      }
+      if (el.id) sectionToPage[el.id] = pages.length;
+      currentNodes.push(el);
+    });
+    pushPage();
+
+    const tocSelect = document.getElementById('ebook-toc-jump');
+    document.querySelectorAll('#toc-list a').forEach((a) => {
+      const opt = document.createElement('option');
+      const secId = a.getAttribute('href').replace('#', '');
+      opt.value = sectionToPage[secId] ?? 0;
+      opt.textContent = a.textContent;
+      tocSelect.appendChild(opt);
+    });
+
+    let currentPage = 0;
+    const spreadEl = document.getElementById('ebook-spread');
+    const leftEl = document.getElementById('ebook-page-left');
+    const rightEl = document.getElementById('ebook-page-right');
+    const indicatorEl = document.getElementById('ebook-indicator');
+    const prevBtn = document.getElementById('ebook-prev');
+    const nextBtn = document.getElementById('ebook-next');
+    const isTwoPage = () => window.innerWidth >= 900;
+
+    function renderPageFrame(pageIdx, container) {
+      if (pageIdx >= pages.length) {
+        container.innerHTML = `
+          <div class="ebook-page-head"><span>100 TRUYỆN THÂM NHO</span><span>HẾT BẢN ĐỌC THỬ</span></div>
+          <div class="ebook-page-body" style="display:flex;flex-direction:column;justify-content:center;gap:14px;">
+            <h2>Bạn đã đọc hết 10 / 100 truyện</h2>
+            <p>Đặt trước bản đầy đủ để nhận trọn bộ 100 ngụ ngôn 3 lớp kèm minh họa: <strong>Ebook 99.000₫</strong> hoặc <strong>Sách giấy 189.000₫</strong>.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+              <a href="index.html#editions" class="btn btn-primary">Đặt trước trọn bộ</a>
+              <a href="assets/100-truyen-tham-nho-doc-thu.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Tải bản PDF</a>
+            </div>
+          </div>
+          <div class="ebook-page-foot"><span>Phạm Phan Phương</span><span>—</span></div>
+        `;
+        return;
+      }
+      const lgClass = prose.classList.contains('size-lg') ? 'size-lg' : '';
+      container.innerHTML = `
+        <div class="ebook-page-head"><span>100 TRUYỆN THÂM NHO</span><span>ĐỌC THỬ 10 TRUYỆN</span></div>
+        <div class="ebook-page-body ${lgClass}">${pages[pageIdx]}</div>
+        <div class="ebook-page-foot"><span>Phạm Phan Phương</span><span>Trang ${pageIdx + 1} / ${pages.length}</span></div>
+      `;
+    }
+
+    function renderSpread(dir = null) {
+      const two = isTwoPage();
+      if (two && currentPage % 2 !== 0) currentPage -= 1;
+      renderPageFrame(currentPage, leftEl);
+      if (two) renderPageFrame(currentPage + 1, rightEl);
+
+      const endLabel = two ? Math.min(pages.length, currentPage + 2) : currentPage + 1;
+      indicatorEl.textContent = two
+        ? `Trang ${currentPage + 1}–${endLabel} / ${pages.length}`
+        : `Trang ${currentPage + 1} / ${pages.length}`;
+
+      prevBtn.disabled = currentPage <= 0;
+      nextBtn.disabled = two ? currentPage + 2 >= pages.length : currentPage + 1 >= pages.length;
+      progress.style.width = ((endLabel / pages.length) * 100) + '%';
+
+      if (dir) {
+        spreadEl.classList.remove('is-flipping-next', 'is-flipping-prev');
+        void spreadEl.offsetWidth;
+        spreadEl.classList.add(dir === 'next' ? 'is-flipping-next' : 'is-flipping-prev');
+      }
+    }
+
+    function stepPage(delta) {
+      const step = isTwoPage() ? 2 : 1;
+      const nextIdx = currentPage + delta * step;
+      if (nextIdx < 0 || nextIdx >= pages.length) return;
+      currentPage = nextIdx;
+      renderSpread(delta > 0 ? 'next' : 'prev');
+    }
+
+    prevBtn.addEventListener('click', () => stepPage(-1));
+    nextBtn.addEventListener('click', () => stepPage(1));
+    tocSelect.addEventListener('change', () => {
+      currentPage = Number(tocSelect.value) || 0;
+      renderSpread('next');
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (ebookStage.hidden) return;
+      if (e.key === 'ArrowRight') stepPage(1);
+      if (e.key === 'ArrowLeft') stepPage(-1);
+    });
+
+    let touchStartX = 0;
+    spreadEl.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+    spreadEl.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(dx) > 48) stepPage(dx < 0 ? 1 : -1);
+    }, { passive: true });
+
+    fontLgBtn.addEventListener('click', () => {
+      const isLg = prose.classList.toggle('size-lg');
+      fontLgBtn.classList.toggle('is-active', isLg);
+      renderSpread();
+    });
+
+    modeEbookBtn.addEventListener('click', () => {
+      ebookStage.hidden = false;
+      scrollStage.hidden = true;
+      modeEbookBtn.classList.add('is-active');
+      modeScrollBtn.classList.remove('is-active');
+      renderSpread();
+    });
+
+    modeScrollBtn.addEventListener('click', () => {
+      ebookStage.hidden = true;
+      scrollStage.hidden = false;
+      modeScrollBtn.classList.add('is-active');
+      modeEbookBtn.classList.remove('is-active');
+    });
+
+    window.addEventListener('resize', () => { if (!ebookStage.hidden) renderSpread(); });
+    window.addEventListener('scroll', () => {
+      if (!ebookStage.hidden) return;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.width = (docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0) + '%';
+    }, { passive: true });
+
+    renderSpread();
+  </script>
+  <script src="chat-widget.js" defer></script>
+</body>
+</html>

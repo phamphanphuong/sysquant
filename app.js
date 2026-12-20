@@ -107,8 +107,8 @@ const CONTENT = {
         coverAlt: 'Bìa sách 100 Truyện Thâm Nho — Phạm Phan Phương',
         coverW: 720,
         coverH: 1054,
-        previewUrl: 'assets/100-truyen-tham-nho-doc-thu.pdf',
-        previewLabel: 'Đọc thử 10 truyện (PDF) →'
+        previewUrl: 'tham-nho-doc-thu.html',
+        previewLabel: 'Đọc thử 10 truyện →'
       }
     ],
     papers: [
@@ -331,8 +331,8 @@ const CONTENT = {
         coverAlt: '100 Truyện Thâm Nho book cover — Pham Phan Phuong',
         coverW: 720,
         coverH: 1054,
-        previewUrl: 'assets/100-truyen-tham-nho-doc-thu.pdf',
-        previewLabel: 'Read 10-story sample (PDF) →'
+        previewUrl: 'tham-nho-doc-thu.html',
+        previewLabel: 'Read 10-story preview →'
       }
     ],
     papers: [
